@@ -32,6 +32,7 @@ Why not hand-translate the race: 677 KB of game code plus Ipion cannot be tested
 | 18 | Public release 1.0.0: repositories, desktop builds, decompile archive, checksums. [`docs/releasing.md`](docs/releasing.md) | done |
 | 19 | Live at <https://games.nostalgiarealm.com/a2racer4/>. [`docs/hosting.md`](docs/hosting.md) | done |
 | 20 | The owner's `A2-Racer-4-Fixes` 1.5.4 parts 11 to 13 in the race, release 1.1.0. [`tools/recomp/owner-fixes/README.md`](tools/recomp/owner-fixes/README.md) | done |
+| 21 | Releases 1.1.1 to 1.2.0: icon, tick-blending fixes (shadows, wheels, lights), opaque canvas, HUD in spray, full-screen portrait and fewer touch buttons. [`CHANGELOG.md`](CHANGELOG.md) | done |
 
 ## Blockers
 

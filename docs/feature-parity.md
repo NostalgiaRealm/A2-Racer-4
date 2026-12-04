@@ -224,7 +224,7 @@ Every row with Implemented `partial` or `no`: 125 rows, 75 partial and 50 no, ge
 | x87 PC=01 before the step, PC=11 in Ipion | partial | not verified | Control word tracked for rounding only, `tools/recomp/lift.py`. Precision in the original not established |
 | x87 80-bit values | partial | not verified | f64 in `tools/recomp/lift.py`. Not bit-equal to Windows. Recorded: `docs/intentional-differences.md`, Numerics |
 | Keys 6, 7, 8, 9, 0 | partial | not verified | Keyboard only. No touch or pad button. Not in the manual |
-| Key 5 HUD mode `DAT_00712784`, manual: dashboard. Not a camera | partial | checked on Amsterdam: check-race-ui | Keyboard and touch (Dashboard behind Meer). No pad button on purpose: none is free. Value 0, 1, 0 read in the check |
+| Key 5 HUD mode `DAT_00712784`, manual: dashboard. Not a camera | partial | checked on Amsterdam: check-race-ui | Keyboard only since 1.2.0, which removed the touch button. No pad button on purpose: none is free. Value 0, 1, 0 was read through the touch button in the check up to 1.1.7; not checked since |
 
 ### Rendering: 13 partial, 11 no
 
@@ -263,8 +263,8 @@ Every row with Implemented `partial` or `no`: 125 rows, 75 partial and 50 no, ge
 | `OVL_PROGRESS_BAR`, frames `ovl_p00`..`ovl_p10` | partial | fix check: 11 frames on a contact sheet, rectangle measured at 308.5, 438, 288, 24 | Original art at the original rectangle as `bar-00..10.png`, not drawn by the game. `RaceRunner.showBar`. On the 8-bit path `bar8-NN.png` from `overlay.pcx`, `prepare_loading_bar_8`, not on the contact sheet |
 | Progress percent table | partial | not verified | On purpose: runs inside `race.boot()`, never painted. The bar follows downloads, then stands on the last frame |
 | Last load frame with the normal HUD | no | not verified | Not painted, because `race.boot()` blocks |
-| `5`, dashboard on/off | partial | checked on Amsterdam: check-race-ui | Keyboard and touch `Dashboard`. No pad button, on purpose: no free button is left. The check pressed the touch button: `0x712784` 0, 1, 0 |
-| `D`, overlay detail | partial | checked on Amsterdam: check-race-ui | Keyboard and touch `Detail`. No pad button, on purpose. The check pressed the touch button: `0x6fb924` 3, 0, 1 |
+| `5`, dashboard on/off | partial | not verified since 1.2.0 | Keyboard only: 1.2.0 removed the touch button. No pad button, on purpose. Up to 1.1.7 the check pressed the touch button: `0x712784` 0, 1, 0 |
+| `D`, overlay detail | partial | not verified since 1.2.0 | Keyboard only: 1.2.0 removed the touch button. No pad button, on purpose. Up to 1.1.7 the check pressed the touch button: `0x6fb924` 3, 0, 1 |
 | HUD clear of touch controls: game text | partial | not verified | Calculated: at 640x360 long texts run 8 to 37 CSS px under `Stop`. Clear at the other checked landscape sizes. Not among the check's rectangles |
 | HUD clear of touch controls: requestor | partial | not verified | Since 1.2.0 only Terugkijken stands at the right edge. Not among the check's rectangles |
 | HUD clear of touch controls: `Meer` open | n/a | | `Meer` was removed in 1.2.0 |
@@ -290,8 +290,8 @@ Every row with Implemented `partial` or `no`: 125 rows, 75 partial and 50 no, ge
 | Key 8, VK 0x38: view 8 | partial | not verified | Keyboard only, no touch or pad control; not in the manual |
 | Key 9, VK 0x39: view 9 | partial | not verified | Keyboard only, no touch or pad control; not in the manual |
 | Key 0, VK 0x30: view 10 | partial | not verified | Keyboard only, no touch or pad control; not in the manual |
-| Key 5, `CM_KEYB_5`, edge: `Dashboard aan/uit` | partial | checked on Amsterdam: check-race-ui | Keyboard and touch `Dashboard`. No pad button, on purpose: every standard button is in use. `touch: Meer shows Roepen, Dashboard and Detail, which work`: `0x712784` 0, 1, 0. The keyboard's 5 itself was not pressed |
-| Key D, `CM_KEYB_D`, edge: `overlay_detail` | partial | checked on Amsterdam: check-race-ui | Keyboard and touch `Detail`. No pad button, on purpose. The check pressed the touch button: `0x6fb924` 3, 0, 1 |
+| Key 5, `CM_KEYB_5`, edge: `Dashboard aan/uit` | partial | not verified since 1.2.0 | Keyboard only: 1.2.0 removed the touch button. No pad button, on purpose. Up to 1.1.7 the check read `0x712784` 0, 1, 0 through the touch button. The keyboard's 5 itself was not pressed |
+| Key D, `CM_KEYB_D`, edge: `overlay_detail` | partial | not verified since 1.2.0 | Keyboard only: 1.2.0 removed the touch button. No pad button, on purpose. Up to 1.1.7 the check pressed the touch button: `0x6fb924` 3, 0, 1 |
 | F9, F10, F11 while paused | no | not verified | On purpose: masked for the game (`MASKED`) |
 | CTRL+F10: screenshot `lvl%2.2d_%2.2d.bmp` | no | not verified | On purpose: F10 masked. [intentional-differences.md](intentional-differences.md), Debug keys |
 | F11 spin in `0x00419600` | no | not verified | On purpose: F11 masked, and it stays with the browser. `intentional-differences.md`, Debug keys |
@@ -306,8 +306,8 @@ Every row with Implemented `partial` or `no`: 125 rows, 75 partial and 50 no, ge
 | Digital path, `dwDevType` exactly 0x404 | no | not verified | On purpose: caps never report 0x404 (`chooseDevice`), so D-pad steering is full lock at once. input.md H4 lists it as an option |
 | Thrown input error ends in a fatal message | partial | not verified | A status line `Race gestopt door een fout` and back to the menu (`RaceRunner.frame`), not a message box and `ExitProcess`. No input error was provoked |
 | Caption accelerator | no | not verified | `TfrmException2` is an HTML panel; its `Details >>` button has no accelerator |
-| Cameras 6 to 0 on touch | no | not verified | Keys 6 to 0 stay keyboard only |
-| Dashboard, overlay detail on the pad | no | not verified | On purpose: no standard button is left free. They work on keyboard and touch |
+| Cameras on touch | no | not verified | 1.2.0 removed the Camera button: all camera keys are keyboard or pad only |
+| Dashboard, overlay detail on the pad and touch | no | not verified | On purpose: no standard button is left free, and 1.2.0 removed the touch buttons. Keyboard only |
 | Cameras 6 to 0 on the pad | no | not verified | Keys 6 to 0 stay keyboard only |
 | Connect during a race on DEVICE 1 | partial | checked on Amsterdam: check-race-ui | On purpose: the game binds its device once at load, so the pad cannot drive until the next race. Note `Gamepad werkt vanaf de volgende race`, then Start, Back, LB, L3 and D-pad up work. `gamepad: found in a keyboard race gives a note, lost pauses` |
 | macOS Ctrl+Left, Ctrl+Right note | partial | not verified | A documentation item: stated in `README.md` and the behaviour document, not in the game. `TfrmKeySettings` can rebind turbo |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1 — 2026-12-04
+
+The note before a race names the touch buttons of 1.2.0. [Release notes](docs/releases/1.2.1.md).
+
+### Fixed
+
+- The note before a race on a touch screen still named the buttons that 1.2.0 removed. It now names Claxon, Turbo, Handrem, Roepen and Terugkijken, and the two entries under the gear.
+- Documents: the touch rows in `docs/feature-parity.md`, `docs/validation.md`, `docs/reuse.md` and the README follow the 1.2.0 buttons.
+
 ## 1.2.0 — 2026-11-16
 
 The race fills the whole screen on a phone held upright, and the touch buttons are fewer. [Release notes](docs/releases/1.2.0.md).

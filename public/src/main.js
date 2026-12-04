@@ -35811,7 +35811,7 @@ var TfrmPlayer = class extends CoolDialog {
     await this.btn1Click(this.btn1);
   }
 };
-var TOUCH_NOTE = "Op een aanraakscherm: het stuur links op het scherm stuurt naar links en rechts, boven op het stuur is gas, onder is remmen en achteruit. Knoppen: Claxon, Turbo, Handrem, Camera, Terugkijken, Reset, Pauze, Stop, Roepen, Dashboard, Detail. Liggend staan de laatste drie onder Meer.";
+var TOUCH_NOTE = "Op een aanraakscherm: het stuur links op het scherm stuurt naar links en rechts, boven op het stuur is gas, onder is remmen en achteruit. Knoppen: Claxon, Turbo, Handrem, Roepen en Terugkijken. Onder het tandwiel: Auto terugzetten en Race stoppen.";
 var TOUCH_NOTE_FONT = { color: "#F1D240", bold: true };
 var TfrmStartInfo = class extends CoolDialog {
   static className = "TfrmStartInfo";

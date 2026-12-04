@@ -139,7 +139,7 @@ They do not start a server or bundle anything. Have `npm start` running in anoth
 | Command | What it does | Needs a server |
 |---|---|---|
 | `node tools/check-flow.mjs --speed 8 --timeout 400` | Real clicks from the intro through a whole bot race on Amsterdam to the results and back. Writes `evidence/flow/` | Yes |
-| `node tools/check-race-ui.mjs` | 76 named input, focus, settings and layout checks. Writes `evidence/race-ui/summary.json`. `--only touch,keyboard,touchsetting,results,gameover,gamepad,failure,intro` runs those sections | Yes |
+| `node tools/check-race-ui.mjs` | 75 named input, focus, settings and layout checks. Writes `evidence/race-ui/summary.json`. `--only touch,keyboard,touchsetting,results,gameover,gamepad,failure,intro` runs those sections | Yes |
 | `node tools/check-software.mjs` | The 8-bit path with real clicks: `3D kaart` off and on, a whole bot race at `RESOLUTION` 1, a short one at 0, back on with the 3D card. 17 named checks. Writes `evidence/software/flow/` | Yes |
 | `node tools/benchmark.mjs --gpu --throttle 8 --seconds 60 --warm 12 --out evidence/performance/final-8x.json` | The mobile performance measurement: 800x360, DPR 2, 8x CPU throttle. Without `--gpu` it uses software rendering | Yes |
 | `node tools/benchmark.mjs --gpu --throttle 8 --seconds 60 --warm 12 --url 'http://127.0.0.1:4180/?race=1&bot=1&bench=1&nostatic=1' --out evidence/performance/final-before-static-8x.json` | The same, without the static track vertices | Yes |

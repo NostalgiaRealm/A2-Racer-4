@@ -226,7 +226,7 @@ export class TfrmPlayer extends CoolDialog {
  * Port addition below the original art, docs/intentional-differences.md, Input. The labels are
  * the ones on the on-screen controls in source/index.html.
  */
-const TOUCH_NOTE = 'Op een aanraakscherm: het stuur links op het scherm stuurt naar links en rechts, boven op het stuur is gas, onder is remmen en achteruit. Knoppen: Claxon, Turbo, Handrem, Camera, Terugkijken, Reset, Pauze, Stop, Roepen, Dashboard, Detail. Liggend staan de laatste drie onder Meer.';
+const TOUCH_NOTE = 'Op een aanraakscherm: het stuur links op het scherm stuurt naar links en rechts, boven op het stuur is gas, onder is remmen en achteruit. Knoppen: Claxon, Turbo, Handrem, Roepen en Terugkijken. Onder het tandwiel: Auto terugzetten en Race stoppen.';
 const TOUCH_NOTE_FONT = { color: '#F1D240', bold: true };
 
 /** TfrmStartInfo, FormStartInfo 0x4975f0. The reminder before a race for joystick, gamepad or wheel. */
