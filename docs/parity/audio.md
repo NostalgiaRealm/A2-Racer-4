@@ -136,14 +136,14 @@ Registered by `0x0048ae80` with the parameters of `COMMUNICATOR_SOUND`, preload 
 
 ## Per-racer radio lists: `CCO`, `CPA`, `CBP`, 41 run-time types
 
-Built by `0x0041bde0`. Each list stops at the first missing index. Radio events 6, 7 and 8, which would read them, have no call site. The only live use is event 9, key T, on the `CPA` list of the player's racer. Audio.md 6, 11, 15.
+Built by `0x0041bde0`. In the original each list stops at the first missing index. In the port the `CPA` lists skip missing indices, as in the owner's patch 1.5.8 (22 types instead of 14, so 49 run-time types); `CCO` and `CBP` are as shipped. Radio events 6, 7 and 8 have no call site. The only live use is event 9, key T, on the `CPA` list of the player's racer. Audio.md 6, 11, 15.
 
 | Feature | Original evidence | Implemented | Verified | Notes |
 |---|---|---|---|---|
-| `CPA`, list +0xec, 14 types: `CPA00_00..04`, `CPA01_00`, `_01`, `CPA02_00`, `CPA03_00..05` | `0x0041b9d0`, `0x0044f09f`, `0x0041c150` states 0x15, 0x16 | yes (recompiled) | checked on Amsterdam: check-race-ui | See event 9. |
+| `CPA`, list +0xec. Original: 14 types, `CPA00_00..04`, `CPA01_00`, `_01`, `CPA02_00`, `CPA03_00..05`. Port: all 22, with `CPA01_04`, `_05`, `CPA02_03`, `_04`, `_07`, `CPA04_03..05` | `0x0041b9d0`, `0x0044f09f`, `0x0041c150` states 0x15, 0x16 | yes (recompiled, with the owner's part 19) | checked on Amsterdam: check-voices, check-race-ui | See event 9. |
 | `CCO`, list +0x7c, 21 types: `CCO00_00..04`, `CCO01_00..06`, `CCO03_00..06`, `CCO04_00`, `_01` | `0x0041b690`, no radio caller | n/a | boot only: boot-all | Registered only. The files also play through the communicator. |
 | `CBP`, list +0x15c, 6 types: `CBP01_00..04`, `CBP03_00` | `0x0041b9d0`, no radio caller | n/a | boot only: boot-all | Same. |
-| Files no list reaches: racer 0 `CBP`, racer 1 `CPA` from `_04`, racer 2 `CCO`, `CBP` and `CPA` from `_03`, racer 3 `CBP` from `_02`, racer 4 `CCO` from `_03`, `CPA`, `CBP`. `opgev*`, `achter*`, `aan*` | `0x0041bde0` | n/a | not verified | An earlier index is missing, or nothing names them. |
+| Files no list reaches: racer 0 `CBP`, racer 2 `CCO` and `CBP`, racer 3 `CBP` from `_02`, racer 4 `CCO` from `_03` and `CBP`; in the original also racer 1 `CPA` from `_04`, racer 2 `CPA` from `_03` and racer 4 `CPA`. `opgev*`, `achter*`, `aan*` | `0x0041bde0` | n/a | not verified | An earlier index is missing, or nothing names them. |
 
 ## Music in a race
 
@@ -172,7 +172,7 @@ Section 11 of audio.md.
 | Event 3, arrest | `0x004091af`, `0x0043a5cb` | yes (recompiled) | not verified | Arrest speech, ducked. |
 | Event 4, roadblock. Events 6, 7, 8 | `0x004088a7` in `0x00408520`, no static reference. No call site | n/a | not verified | Lists empty as well. Dead. |
 | Event 5, megaphone | `0x004083c5`, `0x004209e2` | yes (recompiled) | not verified | `MEGA_0..3`, ducked. |
-| Event 9, key T | `0x0044f09f`, while `0x6fb8c0` is set | yes (recompiled) | checked on Amsterdam: check-race-ui | Next `CPA` of the player's racer: racer 0 has 5, 1 has 2, 2 has 1, 3 has 6, others none. Keyboard, **Roepen** (behind **Meer** in landscape), pad D-pad up. "touch: Meer shows Roepen...", "gamepad: D-pad up calls...": the key only, not the speech. |
+| Event 9, key T | `0x0044f09f`, while `0x6fb8c0` is set | yes (recompiled, with the owner's part 19) | checked on Amsterdam: check-voices, check-race-ui | Next `CPA` of the player's racer. Original: racer 0 has 5, 1 has 2, 2 has 1, 3 has 6, others none, and only racer 0 on a chase. Port: 5, 4, 4, 6, 3, also on a chase. Keyboard, **Roepen** (behind **Meer** in landscape), pad D-pad up. "touch: Meer shows Roepen...", "gamepad: D-pad up calls...": the key only, not the speech. |
 | Event 10, communicator speech | `0x00489813` | yes (recompiled) | not verified | No duck. Starts only when idle or already on event 10. |
 | Radio tick once per main-loop pass | `0x0041c150`, from `Race.tick` | yes (recompiled) | not verified | 60 per second in the port. |
 | Empty lists `RACER_n`, `START_PURSUIT_%d`, `CSTAY_%d`, `BLOCK_%d`, `CBLOK_%d`; location list `CE<track>L<loc>` | no such types in `sound.ini`; `0x0041af00`, `0x0041c5f0` | n/a | not verified | Always the "already loaded" branch. No `CE*.wav`, no `COPRADIO` type. |

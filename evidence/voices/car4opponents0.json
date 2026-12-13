@@ -1,0 +1,56 @@
+{
+  "car": 4,
+  "etappe": 0,
+  "opponents": 0,
+  "nrOpponents": 0,
+  "passingCounts": [
+    5,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+  ],
+  "soundTypes": 357,
+  "presses": [
+    {
+      "radioStates": [
+        "0x16",
+        "0xa",
+        "0x0"
+      ],
+      "listIndex": 1,
+      "sample": 510
+    },
+    {
+      "radioStates": [
+        "0x16",
+        "0xa",
+        "0x0"
+      ],
+      "listIndex": 2,
+      "sample": 511
+    },
+    {
+      "radioStates": [
+        "0x16",
+        "0xa",
+        "0x0"
+      ],
+      "listIndex": 0,
+      "sample": 509
+    },
+    {
+      "radioStates": [
+        "0x16",
+        "0xa",
+        "0x0"
+      ],
+      "listIndex": 1,
+      "sample": 510
+    }
+  ],
+  "messages": [],
+  "raceRunningAtTick": 284
+}

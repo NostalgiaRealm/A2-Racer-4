@@ -257,6 +257,20 @@ KWin implements night light as a change of the output's white point and tells co
 
 So in 1.1.2 a wheel shrank and skewed between ticks and pulsed with the display. check-flow, check-race-ui and check-shadow pass on the change. No real display above 60 Hz was used.
 
+### The T key's remarks
+
+The owner's `A2-Racer-4-Fixes` 1.5.8, part 19, in the port's form: `tools/recomp/owner-fixes/README.md`. Checked on 2026-12-13, on Amsterdam.
+
+| Check | Covers | Result |
+|---|---|---|
+| `tools/check-voices.mjs` on the build before the change | Passing remarks per racer 0 to 4, and T as Barbarally | 5, 2, 1, 6, 0 with 385 sound types; the radio stays at state 0 on every press. With `--opponents 0`: 5, 0, 0, 0, 0. The numbers of the owner's notes for his game before 1.5.8 |
+| The same after it, `--car 4` | | 5, 4, 4, 6, 3 with 393 sound types. Four presses give radio states `0x16`, `0xa`, 0 and list entries 0, 1, 2, 0. `evidence/voices/car4.json` |
+| `--car 4 --opponents 0` | A stage without opponents, made by the setting, not a real chase stage | 5, 0, 0, 0, 3; T plays entries 1, 2, 0, 1. `evidence/voices/car4opponents0.json` |
+| `--car 1`, `--car 2`, `--car 0`, `--car 0 --opponents 0` | Tommy, James, Edgar | Each T press plays the next entry, 4 for Tommy and James. Edgar's 5 and his entries are as before the change |
+| `--car 5`, `--car 6 --opponents 0`, `--car 7 --etappe 9` | Cars without remarks | The radio stays at 0, as before |
+| One-off script in headless Chromium, `?race=1&car=4&bench=1`, key T three times | The same in the browser, with Web Audio | Sizes 5, 4, 4, 6, 3; the radio stays in state `0x16` for 1.32, 1.01 and 1.89 s, read every 25 ms, for samples that last 1.46, 1.16 and 2.04 s. No console errors or warnings |
+| Not checked | | Nobody has listened. A real chase stage. The other checks of this document were not rerun on this build |
+
 ### The owner's fixes
 
 `A2-Racer-4-Fixes` 1.5.4 parts 11, 12 and 13 in `spel.wasm` since 1.1.0: `tools/recomp/owner-fixes/README.md`. Checked on 2026-11-03.

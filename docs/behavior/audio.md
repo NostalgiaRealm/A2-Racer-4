@@ -526,7 +526,7 @@ Radio object at `0x5d3118`, tick `0x0041c150` once per main-loop pass, after `ha
 | 4 | `0x004088a7` in `0x00408520`, no static reference | lists empty |
 | 5 | `0x004083c5`, `0x004209e2` | `MEGA_0..3`, ducked, positional at the cop if one is on the player |
 | 6, 7, 8 | no call site | dead |
-| 9 | key T, `0x0044f09f`, after the race has started (`0x6fb8c0`) | next `CPA` of the player's racer, no duck |
+| 9 | key T, `0x0044f09f`, after the race has started (`0x6fb8c0`) | next `CPA` of the player's racer, no duck. Nothing when that list is empty |
 | 10 | communicator `0x00489813` | given sample, no duck |
 
 Arrest sample `0x0043a5e0` by times caught: 1 `ARREST_1A/1B`, 2 `ARREST_2A`, 3 `ARREST_3A/3B`. Skipped when `SFXVOLUME` is 0.
@@ -535,7 +535,7 @@ Duck `0x0041c0f0`: all groups except MUSIC and COPS go to `max(SFXVOLUME-30, 0)`
 
 The lists `RACER_n`, `START_PURSUIT_%d`, `CSTAY_%d`, `BLOCK_%d`, `CBLOK_%d` and the location list `CE<track>L<loc>` are empty in the shipped data. `0x0041c5f0` always takes the "already loaded" branch, and no `CE*.wav` or `COPRADIO` type exists.
 
-`CPA` sizes by racer: 0 has 5, 1 has 2, 2 has 1, 3 has 6, others none. Each list stops at the first missing index.
+`CPA` sizes by racer: 0 has 5, 1 has 2, 2 has 1, 3 has 6, others none. Each list stops at the first missing index: `0x0041be40`, `jne` back while `0x0041b9d0` finds the sample. The files are racer 0 `_00` to `_04`, racer 1 `_00 _01 _04 _05`, racer 2 `_00 _03 _04 _07`, racer 3 `_00` to `_05`, racer 4 (Barbarally) `_03 _04 _05`. So as Barbarally the T key does nothing in the original. The lists are made for the racers 0 to `NrOpponents` (`0x5d2ab0`), which `0x0042de60` sets to 0 when `OPPONENTS=0`, as the menu writes for a chase: there only racer 0 has lists.
 
 **Evidence**
 
@@ -550,12 +550,12 @@ The lists `RACER_n`, `START_PURSUIT_%d`, `CSTAY_%d`, `BLOCK_%d`, `CBLOK_%d` and 
 
 **Where the port implements it**
 
-- Runs as shipped in the recompiled code. `COP_RADIO` is called from `Race.tick` in `source/host/race.js`, in the original order after `handle_game`.
+- Runs as shipped in the recompiled code, except the `CPA` lists, which follow the owner's patch 1.5.8, part 19: the loop skips missing numbers (`PATCHES` in `tools/recomp/replacements.py`), and on a stage without opponents the `voiceLists` hook in `source/host/race.js` makes the player's list. Sizes in the port: 5, 4, 4, 6, 3. See `intentional-differences.md`, Sound. `COP_RADIO` is called from `Race.tick` in `source/host/race.js`, in the original order after `handle_game`.
 - The key reaches the game through `source/input/keyboard.js` (DIK 0x14). On touch the button **Roepen** sends VK 0x54 and DIK 0x14 (`#touch-taunt` in `source/index.html`): behind **Meer** in landscape, always shown in portrait. On a pad, D-pad up pulses VK 0x54 in `GamepadInput.pollRace`.
 
 **How it was compared with the original**
 
-Same machine code. The wait states depend on status from the virtual clock, so they advance with game time. check-race-ui asserts that DIK 0x14 is down while Roepen is held ("touch: Meer shows Roepen, Dashboard and Detail, which work") and that D-pad up pulses VK 0x54 through a stand-in pad ("gamepad: D-pad up calls, D-pad down and stick down brake"). No check asserts speech or ducking. Not compared with the original.
+Same machine code. The wait states depend on status from the virtual clock, so they advance with game time. check-race-ui asserts that DIK 0x14 is down while Roepen is held ("touch: Meer shows Roepen, Dashboard and Detail, which work") and that D-pad up pulses VK 0x54 through a stand-in pad ("gamepad: D-pad up calls, D-pad down and stick down brake"). `tools/check-voices.mjs` reads the list sizes and the radio's states after T, per car, with and without opponents; before the change it gave the original's sizes, 5, 2, 1, 6, 0. The owner's notes give the same numbers for his game under Wine before and after his patch (`README_technical_spel.dat.md`, part 19). No check asserts ducking. Nobody has listened.
 
 ## Audio: speech and the communicator
 

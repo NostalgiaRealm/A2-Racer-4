@@ -154,6 +154,7 @@ They do not start a server or bundle anything. Have `npm start` running in anoth
 | `node tools/check-pairing.mjs --etappe 7` | Every draw's pairing with the tick before against the nearest free draw of its mesh, per mesh | Yes |
 | `node tools/check-lights.mjs --etappe 7` | How the renderer pairs the car lights between ticks: lights paired with another light | Yes |
 | `node tools/check-tail-glow.mjs 165 7 20` | The player's tail-light glow against its car per presented frame, at a 165 Hz stand-in | Yes |
+| `node tools/check-voices.mjs --car 4` | The T key's remarks: how many each racer has, and the radio after four presses, read from memory. Also `--opponents 0` and other cars; `evidence/voices/` holds four runs | No |
 | `node tools/check-traffic.mjs --hz 60` | Traffic nose rise on the owner's method. Also `--hz 30` and `--whole-push`, one JSON line each; `evidence/traffic/nose-rise.jsonl` holds the four | No |
 | `node tools/run-bot.mjs` | A whole race in Node with opponents and traffic. Prints progress and what it writes to `game.ini` | No |
 | `node tools/build-race-lists.mjs` | Boots all 10 etappes with all 8 cars for 2 s, and all 10 at `RESOLUTION` 0 and 1, to list the files each race reads. Not a gameplay check | No |

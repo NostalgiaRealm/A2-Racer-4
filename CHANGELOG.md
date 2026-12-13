@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2 — 2026-12-13
+
+The T key (Roepen) works when you play as Barbarally. [Release notes](docs/releases/1.2.2.md).
+
+### Fixed
+
+- The T key (Roepen) did nothing when you play as Barbarally, as in the original game: it collects a racer's remarks by number and stopped at the first missing one, and hers are numbered 03 to 05. All remarks are now found, so Tommy and James have theirs complete too, and on the chase stages the key works for every racer. The same fix as part 19 of `A2-Racer-4-Fixes` 1.5.8. Checked with `tools/check-voices.mjs` and by key in headless Chromium; not listened to.
+
 ## 1.2.1 — 2026-12-04
 
 The note before a race names the touch buttons of 1.2.0. [Release notes](docs/releases/1.2.1.md).

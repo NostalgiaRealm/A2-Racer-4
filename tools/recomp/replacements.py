@@ -193,6 +193,9 @@ REPLACEMENTS = {
     0x0044CA80: {'hook': 'pauseBegin', 'pop': 0},
     # The HUD's draw call: the host marks the pass and moves groups to the screen edges.
     0x00484FC0: {'hook': 'hudDraw', 'pop': 0, 'keep_body': True},
+    # The radio's voice lists (FUN_0041bde0): on a stage without opponents the host adds the player's
+    # passing remarks, which the original leaves out there. See PATCHES below and source/host/race.js.
+    0x0041BDE0: {'hook': 'voiceLists', 'pop': 0, 'keep_body': True},
     # The player's shadow (FUN_00443770): the host hands the renderer the car's pose it is built from.
     0x00443770: {'hook': 'playerShadow', 'pop': 0, 'keep_body': True},
     0x0051E7A0: {'hook': 'setjmpGuardA', 'pop': 0, 'keep_body': True},
@@ -239,9 +242,16 @@ EXTRA_ROOTS = GUARDED + [0x00448CD0, 0x004580E0, 0x0044CF60, 0x0044CB80, 0x00451
 # numerator from a cell the host fills with min(1, tick seconds * 25), so traffic gets one whole
 # push per 1/25 s at any tick rate. Without it the nose of traffic lifts at 60 ticks per second:
 # docs/original-behavior.md, traffic pushes.
+#
+# Owner's T key fix from the same patch, part 19 of v1.5.8: the loop that collects a racer's passing
+# remarks, CPAnn_mm.WAV, stopped at the first number without a sample. Barbarally's are 03 to 05, so
+# she had none and the T key did nothing; Tommy had 2 of 4, James 1 of 4. The jump back is now
+# unconditional and the loop ends at its own limit of 16. The same bytes as the patch. Its second
+# half, the player's list on a stage without opponents, is the voiceLists hook, in the port's own form.
 TRAFFIC_SHARE = 0x003F1000
 PATCHES = [
     (0x004CD478, bytes.fromhex('6870'), bytes.fromhex('EBB6')),
+    (0x0041BE40, bytes.fromhex('75EA'), bytes.fromhex('EBEA')),
     (0x00416004, bytes.fromhex('18635700'), TRAFFIC_SHARE.to_bytes(4, 'little')),
     (0x00428991, bytes.fromhex('18635700'), TRAFFIC_SHARE.to_bytes(4, 'little')),
 ]

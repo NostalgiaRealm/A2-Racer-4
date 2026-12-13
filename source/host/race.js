@@ -13,7 +13,10 @@ const FN = {
   HANDLE_GAME: 0x0044cb80, FOG_ZOOM: 0x004517f0, COUNT_FRAME: 0x0044e180,
   PUMP: 0x00458020, COP_RADIO: 0x0041c150, EXIT_MAIN: 0x00458210,
 };
-const DATA = { RUNNING: 0x006fb89c, COP_RADIO_OBJ: 0x005d3118, SETTINGS_OBJ: 0x006fa558, PAUSE_KIND: 0x006fb8d8, OVERLAY_STATE: 0x0071277c, CLOCK: 0x007128b0, CLOCK_RING: 0x00712868, CLOCK_INDEX: 0x007128c0, TRAFFIC_SHARE: 0x003f1000 };
+const DATA = { RUNNING: 0x006fb89c, COP_RADIO_OBJ: 0x005d3118, SETTINGS_OBJ: 0x006fa558, PAUSE_KIND: 0x006fb8d8, OVERLAY_STATE: 0x0071277c, CLOCK: 0x007128b0, CLOCK_RING: 0x00712868, CLOCK_INDEX: 0x007128c0, TRAFFIC_SHARE: 0x003f1000, PLAYER_CAR: 0x006fba5c, NR_OPPONENTS: 0x005d2ab0 };
+// The radio's lists of passing remarks, CPAnn_mm.WAV: 7 of 16 bytes at +0xec of the radio object.
+const PASSING_LISTS = 0xec;
+const VOICE_LISTS = 7;
 // The ring's first two samples: the counter's value at clock init (0x004581c1, after the level
 // load at 0x004581aa), and the time from init to the first tick, 8.4 ms in the reference runs of
 // the original (evidence/reference-wine/results.md). Ticks 1 to 3 then read 0.1 and tick 4 does
@@ -105,6 +108,20 @@ export class Race {
       }
       const out = m.__call(0x00443770, esp, eax, ecx, edx);
       if (r && r.endPlayerShadow) r.endPlayerShadow();
+      return out;
+    });
+    // FUN_0041bde0 makes the radio's voice lists for the racers 0 to NrOpponents. A chase has no
+    // opponents, so there only racer 0 got lists and the T key was silent for the other four. As
+    // passing_voices does in the owner's patch 1.5.8, part 19: when that loop left the player's
+    // racer out, make its list of passing remarks the way the loop does, FUN_0041c660 for 16
+    // entries, then FUN_0041b9d0 for the numbers 0 to 15. Cars from 7 up have no list of their own.
+    m.bindRaw('hook!voiceLists', 0, (esp, ecx, edx, eax) => {
+      const out = m.__call(0x0041bde0, esp, eax, ecx, edx);
+      const car = m.view.getInt32(DATA.PLAYER_CAR, true);
+      if (car >= 0 && car < VOICE_LISTS && car > m.view.getInt32(DATA.NR_OPPONENTS, true)) {
+        m.call(0x0041c660, [16], ecx + PASSING_LISTS + car * 16);
+        for (let number = 0; number < 16; number++) m.call(0x0041b9d0, [car, number, 1], ecx);
+      }
       return out;
     });
     if (host.installHooks) host.installHooks(m, this);

@@ -21,6 +21,13 @@ The port runs the race at a fixed 60 ticks per second. The patch's notes measure
 
 Part 13's `frame_limit` hook is in, for the 25 Hz tick it keeps (`TICK`). Its wait for 1/240 s ends at once here, since every tick is 1/60 s of the port's clock.
 
+Part 19 of his 1.5.8, the T key, is in as well, in the port's own form. The files copied here stay at 1.5.4, and his code for that part lies in the patch's second block, in `.rdata`, which the port does not load:
+
+| Part | What | Without it |
+|---|---|---|
+| 19 | The loop that collects a racer's passing remarks, `CPAnn_mm.WAV`, no longer stops at the first number without a sample: the same byte change as his, `75 EA` to `EB EA` at `0x0041BE40`, through `PATCHES` in `replacements.py` | Barbarally, whose samples are numbered 03 to 05, has none and the T key does nothing; Tommy has 2 of his 4 and James 1 of his 4 |
+| 19 | On a stage without opponents the player's racer gets its list too. His `passing_voices` does that after `FUN_0041BDE0`; here the `voiceLists` hook on that function does the same in `source/host/race.js`, by the same rule and the same two calls. It writes no line to `debug.txt` | On the chase stages only racer 0 has a list, and the T key does nothing for the other four |
+
 ## What the port leaves out
 
 | Part | Why |
@@ -37,6 +44,7 @@ Part 13's `frame_limit` hook is in, for the 25 Hz tick it keeps (`TICK`). Its wa
 | 9: traffic mass | Already in, in the port's own form with the same rule: `TRAFFIC_SHARE`, `min(1, tick * 25)` |
 | 14: long Windows uptime | The port's `GetTickCount` counts from 1 to 101 s at the start of a race, so the 24.9 days are never reached |
 | 15: the launcher's wait under Wine | No launcher, no display change |
+| 16, 17, 18 (1.5.5 to 1.5.7): a refused Direct3D device, displays above 2048 pixels, the 8-bit palette on Windows 11 | All about Windows' own DirectDraw and Direct3D, which the host stands in for. Not in the 1.5.4 files copied here |
 
 ## What the recompiler needed for it
 
@@ -47,4 +55,4 @@ Part 13's `frame_limit` hook is in, for the 25 Hz tick it keeps (`TICK`). Its wa
 - Four hooks replace plain instructions and hand back results in `ecx`, `edx`, `esi` or `ebp`, which a call does not return in the port: `reset_unlink`, `reset_next_section`, `reset_previous_section`, `patrol_step`. Their code is spliced into the caller at their one call site (`OWNER_SPLICES`): the call becomes a jump in, the `ret` a jump back, with the stack as a call leaves it.
 - Original functions the added code calls through a register are lifted as roots: a hook can take a function's only direct call (`owner_call_targets` in `build.py`).
 
-Checks: [`docs/validation.md`](../../../docs/validation.md#the-owners-fixes).
+Checks: [`docs/validation.md`](../../../docs/validation.md#the-owners-fixes). For part 19: `node tools/check-voices.mjs`.
