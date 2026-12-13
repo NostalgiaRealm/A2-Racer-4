@@ -1,5 +1,6 @@
 import {app,BrowserWindow,Menu,dialog,protocol,session} from 'electron';
-import {mkdirSync} from 'node:fs';
+import {createWriteStream,mkdirSync} from 'node:fs';
+import {join} from 'node:path';
 import {assertGameRuntime,createGameProtocolHandler} from './game-protocol.mjs';
 import {APP_NAME,GAME_SCHEME,RENDERER_PREFERENCES,gamePaths,isGameNavigation,launchURL,userDataPath} from './runtime.mjs';
 
@@ -12,6 +13,25 @@ try{
   const profile=userDataPath(app.getPath('appData'),process.env.A2R4_USER_DATA);
   mkdirSync(profile,{recursive:true});app.setPath('userData',profile);app.setPath('sessionData',profile);
 }catch(error){console.error(error.message);app.exit(1);}
+
+if(process.platform==='win32'){
+  // DXVK can fail to create a DirectComposition swap chain under Wine.
+  // Keep GPU rendering and use the ordinary window presentation path.
+  if(process.env.WINECONFIGDIR||process.env.WINEPREFIX){
+    app.commandLine.appendSwitch('disable-direct-composition');
+  }
+  // KDE can pass Wine a journal socket that Node cannot open as a console
+  // stream. Catch the lazy getter before a startup warning uses it.
+  for(const name of ['stderr','stdout']){
+    try{void process[name];}catch(error){
+      if(error.code!=='EISDIR')throw error;
+      const log=createWriteStream(join(app.getPath('userData'),name+'.log'),{flags:'a'});
+      // Logging failures must not recurse through the broken console.
+      log.on('error',()=>{});
+      Object.defineProperty(process,name,{value:log,configurable:true,enumerable:true});
+    }
+  }
+}
 
 let mainWindow,runtimePaths;
 const startURL=launchURL(process.argv);
