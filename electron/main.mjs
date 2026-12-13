@@ -14,12 +14,13 @@ try{
   mkdirSync(profile,{recursive:true});app.setPath('userData',profile);app.setPath('sessionData',profile);
 }catch(error){console.error(error.message);app.exit(1);}
 
-if(process.platform==='win32'){
-  // DXVK can fail to create a DirectComposition swap chain under Wine.
-  // Keep GPU rendering and use the ordinary window presentation path.
-  if(process.env.WINECONFIGDIR||process.env.WINEPREFIX){
-    app.commandLine.appendSwitch('disable-direct-composition');
-  }
+const wine=process.platform==='win32'&&Boolean(process.env.WINECONFIGDIR||process.env.WINEPREFIX);
+if(wine){
+  // Under Wine, DXVK can reject DirectComposition. The fallback GPU
+  // compositor can then keep displaying the old frame after a resize.
+  // Composite in software while leaving WebGL on the graphics card.
+  app.commandLine.appendSwitch('disable-direct-composition');
+  app.commandLine.appendSwitch('disable-gpu-compositing');
   // KDE can pass Wine a journal socket that Node cannot open as a console
   // stream. Catch the lazy getter before a startup warning uses it.
   for(const name of ['stderr','stdout']){
@@ -35,6 +36,17 @@ if(process.platform==='win32'){
 
 let mainWindow,runtimePaths;
 const startURL=launchURL(process.argv);
+function toggleFullscreen(){
+  const window=mainWindow;
+  if(!window||window.isDestroyed())return;
+  if(!wine){window.setFullScreen(!window.isFullScreen());return;}
+  // A native toggle can leave the page in HTML fullscreen in a small window.
+  // Use the same setting as the first click, with the key/menu user gesture.
+  window.webContents.executeJavaScript(
+    "window.__app?.settings?.set('fullscreen', !document.fullscreenElement)",true
+  ).catch(error=>{if(!window.isDestroyed())console.error(error);});
+}
+
 function createWindow(paths){
   const window=new BrowserWindow({title:APP_NAME,icon:paths.icon,width:1280,height:720,
     minWidth:640,minHeight:360,backgroundColor:'#000000',show:false,
@@ -50,7 +62,7 @@ function createWindow(paths){
   window.webContents.on('will-attach-webview',event=>event.preventDefault());
   window.webContents.on('before-input-event',(event,input)=>{
     if(input.type==='keyDown'&&input.key==='F11'){
-      event.preventDefault();if(!input.isAutoRepeat)window.setFullScreen(!window.isFullScreen());
+      event.preventDefault();if(!input.isAutoRepeat)toggleFullscreen();
     }
   });
   window.loadURL(startURL).catch(error=>{
@@ -85,7 +97,8 @@ app.whenReady().then(async()=>{
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(mac?[{role:'appMenu',label:APP_NAME}]:[{label:'Spel',submenu:[{role:'quit',label:'Stoppen'}]}]),
     {label:'Bewerken',submenu:[{role:'undo'},{role:'redo'},{type:'separator'},{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]},
-    {label:'Beeld',submenu:[{role:'togglefullscreen',label:'Volledig scherm',accelerator:mac?'Control+Command+F':'F11'}]},
+    {label:'Beeld',submenu:[{label:'Volledig scherm',accelerator:mac?'Control+Command+F':'F11',
+      ...(wine?{click:toggleFullscreen}:{role:'togglefullscreen'})}]},
     ...(mac?[{role:'windowMenu'}]:[]),
   ]));
   runtimePaths=paths;
