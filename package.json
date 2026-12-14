@@ -1,6 +1,6 @@
 {
   "name": "autobahnraser3-port",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Browser and desktop port of Autobahn Raser III - Die Polizei schl\u00e4gt zur\u00fcck!, recompiled from the original race executable",

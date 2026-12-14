@@ -206,6 +206,9 @@ REPLACEMENTS = {
     F('pauseBegin'): {'hook': 'pauseBegin', 'pop': 0},
     # The HUD's draw call: the host marks the pass and moves groups to the screen edges.
     F('hudDraw'): {'hook': 'hudDraw', 'pop': 0, 'keep_body': True},
+    # The radio's voice lists (FUN_0041bec0, A2's FUN_0041bde0): on a stage without opponents the host adds the
+    # player's passing remarks, which the original leaves out there. See PATCHES below and source/host/race.js.
+    F('voiceLists'): {'hook': 'voiceLists', 'pop': 0, 'keep_body': True},
     # The player's shadow (FUN_00443770): the host hands the renderer the car's pose it is built from.
     F('playerShadow'): {'hook': 'playerShadow', 'pop': 0, 'keep_body': True},
     F('setjmpGuardA'): {'hook': 'setjmpGuardA', 'pop': 0, 'keep_body': True},
@@ -245,6 +248,12 @@ EXTRA_ROOTS = GUARDED + [int(r['addr'], 16) for r in CONFIG['extra_roots']]
 # The no-CD change of the owner's A2-Racer-4-Fixes part 7, translated to this build (config 'patches'): the disc
 # search ends in the fatal-error function when it finds no CD-ROM drive; the jump makes it take the function's
 # normal exit. The browser has no disc.
+#
+# The owner's T key fix, part 19 of A2-Racer-4-Fixes v1.5.8, translated the same way (0x0041BF20 here): the loop
+# that collects a racer's passing remarks, CPAnn_mm.WAV, stopped at the first number without a sample. The German
+# rcs.img numbers them as the Dutch one does: Barbarally's are 03 to 05, so she had none and the T key did nothing;
+# Tommy had 2 of 4, James 1 of 4. The jump back is now unconditional and the loop ends at its own limit of 16. Its
+# second half, the player's list on a stage without opponents, is the voiceLists hook, in the port's own form.
 TRAFFIC_SHARE = 0x003F1000
 PATCHES = [(int(p['addr'], 16), bytes.fromhex(p['original']), bytes.fromhex(p['replacement'])) for p in CONFIG['patches']]
 

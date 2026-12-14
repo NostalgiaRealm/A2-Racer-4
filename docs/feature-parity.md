@@ -18,7 +18,7 @@ Status per feature. **Implemented** means the port has it, from the original cod
 | Input | Keyboard (with the original key bindings), gamepad, touch wheel and buttons, simultaneous | A2's input layer | race-ui, phone flow; no real device |
 | Screen | Portrait, landscape, widescreen; HUD layout; safe areas; Auto/native resolution and 25–200% render scale, saved | A2's renderer, HUD layout, settings | race-ui (settings, layout), phone flow at 844x390 and 390x844 |
 | Timing | Fixed 60 ticks per second at any display rate, render interpolation | A2's runner | Benchmark at 60 Hz; reference run held to 60 ticks |
-| Owner's fixes | Parts 9 (traffic mass), 11, 12, 13 of `A2-Racer-4-Fixes` 1.5.4, and no-CD | Translated to Autobahn, every site checked | Whole bot races on all 10 etappes, state read |
+| Owner's fixes | Parts 9 (traffic mass), 11, 12, 13 of `A2-Racer-4-Fixes` 1.5.4, no-CD, and part 19 of 1.5.8 (the T key) | Translated to Autobahn, every site checked | Whole bot races on all 10 etappes, state read. Part 19: `tools/check-voices.mjs` on Amsterdam |
 
 ## Known incomplete
 

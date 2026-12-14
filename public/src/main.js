@@ -1901,7 +1901,9 @@ var FN = {
   COP_RADIO: 4309552,
   EXIT_MAIN: 4556528
 };
-var DATA = { RUNNING: 7693900, COP_RADIO_OBJ: 6479560, SETTINGS_OBJ: 7688968, PAUSE_KIND: 7693960, OVERLAY_STATE: 7787820, CLOCK: 7788128, CLOCK_RING: 7788056, CLOCK_INDEX: 7788144, TRAFFIC_SHARE: 4132864 };
+var DATA = { RUNNING: 7693900, COP_RADIO_OBJ: 6479560, SETTINGS_OBJ: 7688968, PAUSE_KIND: 7693960, OVERLAY_STATE: 7787820, CLOCK: 7788128, CLOCK_RING: 7788056, CLOCK_INDEX: 7788144, TRAFFIC_SHARE: 4132864, PLAYER_CAR: 7694348, NR_OPPONENTS: 6477920 };
+var PASSING_LISTS = 236;
+var VOICE_LISTS = 7;
 var INIT_TO_FIRST_TICK = 84e-4;
 var PAUSED_CLOCKS = [0, 3, 11];
 var VK = { P: 80, ESC: 27, J: 74, Y: 89, N: 78 };
@@ -1977,6 +1979,15 @@ var Race = class {
       }
       const out = m.__call(4471664, esp, eax, ecx, edx);
       if (r && r.endPlayerShadow) r.endPlayerShadow();
+      return out;
+    });
+    m.bindRaw("hook!voiceLists", 0, (esp, ecx, edx, eax) => {
+      const out = m.__call(4308672, esp, eax, ecx, edx);
+      const car = m.view.getInt32(DATA.PLAYER_CAR, true);
+      if (car >= 0 && car < VOICE_LISTS && car > m.view.getInt32(DATA.NR_OPPONENTS, true)) {
+        m.call(4310848, [16], ecx + PASSING_LISTS + car * 16);
+        for (let number = 0; number < 16; number++) m.call(4307632, [car, number, 1], ecx);
+      }
       return out;
     });
     if (host.installHooks) host.installHooks(m, this);

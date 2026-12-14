@@ -60,6 +60,12 @@
    "match": "function start, exact",
    "note": "hook: player shadow"
   },
+  "voiceLists": {
+   "addr": "0x0041BEC0",
+   "a2": "0x0041BDE0",
+   "match": "function start, exact",
+   "note": "hook: the radio's voice lists"
+  },
   "setjmpGuardA": {
    "addr": "0x00565360",
    "a2": "0x0051E7A0",
@@ -413,6 +419,57 @@
    "replacement": "EBB6",
    "jump_target": "0x004E9200",
    "jump_target_match": "instruction 36 of 004cd3b0->004e9180 (exact)"
+  },
+  {
+   "addr": "0x0041BF20",
+   "a2": "0x0041BE40",
+   "match": "instruction 39 of 0041bde0->0041bec0 (exact)",
+   "note": "owner's T key change (A2-Racer-4-Fixes part 19): the loop over a racer's passing remarks skips missing numbers",
+   "original": "75ea",
+   "replacement": "EBEA",
+   "jump_target": "0x0041BF0C",
+   "host": {
+    "newList": {
+     "addr": "0x0041C740",
+     "match": "function start, exact",
+     "a2": "0x0041C660"
+    },
+    "addSample": {
+     "addr": "0x0041BAB0",
+     "match": "function start, exact",
+     "a2": "0x0041B9D0"
+    },
+    "keys": {
+     "addr": "0x0044EF40",
+     "match": "function start, exact",
+     "a2": "0x0044EA60"
+    },
+    "radio": {
+     "addr": "0x0062DEC8",
+     "match": "operand",
+     "a2": "0x005D3118"
+    },
+    "playerCar": {
+     "addr": "0x0075680C",
+     "match": "operand",
+     "a2": "0x006FBA5C"
+    },
+    "nrOpponents": {
+     "addr": "0x0062D860",
+     "match": "operand",
+     "a2": "0x005D2AB0"
+    },
+    "raceRunning": {
+     "addr": "0x00756670",
+     "match": "operand",
+     "a2": "0x006FB8C0"
+    },
+    "soundTypes": {
+     "addr": "0x00756920",
+     "match": "operand",
+     "a2": "0x006FBB70"
+    }
+   }
   }
  ]
 }

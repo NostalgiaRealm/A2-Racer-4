@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 — 2026-12-14
+
+The T key (Rufen) works when you play as Ariane. [Release notes](docs/releases/1.0.1.md).
+
+### Fixed
+
+- The T key (Rufen) did nothing when you play as Ariane (car 4, Barbarally in A2 Racer 4), as in the original game: it collects a racer's remarks by number and stopped at the first missing one, and hers are numbered 03 to 05. All remarks are now found, so Jan (car 1) and Hagen (car 2) have theirs complete too, and on the chase stages the key works for every racer. The same fix as part 19 of `A2-Racer-4-Fixes` 1.5.8 and A2 Racer 4 1.2.2, at this build's own addresses. Checked with `tools/check-voices.mjs` and by key in headless Chromium; not listened to.
+
 ## 1.0.0 — 2026-12-01
 
 First release: the browser and desktop port of Autobahn Raser III – Die Polizei schlägt zurück! (German, 1.01) with both official updates, and the complete decompilation it is built on. [Release notes](docs/releases/1.0.0.md).

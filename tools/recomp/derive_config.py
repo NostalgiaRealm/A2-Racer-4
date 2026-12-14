@@ -41,7 +41,8 @@ FUNCS_A2 = {
     '_chkstk': (0x00559400, 'inline'), '__EH_prolog': (0x0055B39C, 'inline'), '__ftol': (0x00558524, 'inline'),
     'CxxThrowException': (0x005593C0, 'hook'), 'longjmp': (0x0055B100, 'hook'), 'updateClock': (0x004A6700, 'hook: frame clock'),
     'pauseBegin': (0x0044CA80, 'hook: pause and quit dialogs'), 'hudDraw': (0x00484FC0, 'hook: HUD draw'),
-    'playerShadow': (0x00443770, 'hook: player shadow'), 'setjmpGuardA': (0x0051E7A0, 'hook: qhull setjmp caller'),
+    'playerShadow': (0x00443770, 'hook: player shadow'), 'voiceLists': (0x0041BDE0, "hook: the radio's voice lists"),
+    'setjmpGuardA': (0x0051E7A0, 'hook: qhull setjmp caller'),
     'setjmpGuardB': (0x005251C0, 'hook: qhull setjmp caller'), 'WinMain': (0x00458270, 'hook: WinMain'),
     '_CIacos': (0x00558550, 'inline'), '_CIasin': (0x00559E50, 'inline'), '_CIpow': (0x00559960, 'inline'),
     '_memset': (0x0055B700, 'body'), '_memcpy': (0x005580E0, 'body'), '_memmove': (0x0055B3C0, 'body'),
@@ -79,7 +80,25 @@ rel = tgt - (b + 2)
 if not -128 <= rel < 0 or rd(tgt, 2) != bytes.fromhex('5e5b'):
     raise SystemExit('no-CD jump target differs')
 nocd.update(original=site[:2].hex(), replacement='EB%02X' % (rel & 0xFF), jump_target='0x%08X' % tgt, jump_target_match=how)
-cfg['patches'] = [nocd]
+# The T key (A2-Racer-4-Fixes 1.5.8 part 19, A2 port 1.2.2): A2 0x0041BE40 `jne` (75 EA) -> `jmp` (EB EA), the jump
+# back in the loop over a racer's passing remarks. Check this build's bytes: the call before it goes to the
+# function that adds one sample, with `push 1` (passing) three instructions earlier, and the jump lands on the
+# loop's `cmp edi, 0x10`.
+tkey = code(0x0041BE40, "owner's T key change (A2-Racer-4-Fixes part 19): the loop over a racer's passing remarks skips missing numbers")
+b = int(tkey['addr'], 16)
+add = int(code(0x0041B9D0, 'adds one passing sample')['addr'], 16)
+site = rd(b - 15, 17)
+if site[:2] != bytes.fromhex('6a01') or site[6] != 0xE8 or (b - 4 + int.from_bytes(site[7:11], 'little', signed=True)) != add \
+        or site[15:] != bytes.fromhex('75ea') or rd(b + 2 - 0x16, 3) != bytes.fromhex('83ff10'):
+    raise SystemExit('T key site differs: %s' % site.hex())
+tkey.update(original='75ea', replacement='EBEA', jump_target='0x%08X' % (b + 2 - 0x16))
+# What the voiceLists hook and tools/check-voices.mjs read and call, for source/host/race.js.
+tkey['host'] = {k: dict(zip(('addr', 'match'), ('0x%08X' % r[0], r[1]))) | {'a2': '0x%08X' % a} for k, a, r in
+                [(k, a, (T.code(a) if c else T.data(a))) for k, a, c in [
+                    ('newList', 0x0041C660, 1), ('addSample', 0x0041B9D0, 1), ('keys', 0x0044EA60, 1),
+                    ('radio', 0x005D3118, 0), ('playerCar', 0x006FBA5C, 0), ('nrOpponents', 0x005D2AB0, 0),
+                    ('raceRunning', 0x006FB8C0, 0), ('soundTypes', 0x006FBB70, 0)]]}
+cfg['patches'] = [nocd, tkey]
 out = os.path.join(HERE, 'config', 'autobahn-1.01-de.json')
 json.dump(cfg, open(out, 'w'), indent=1)
 print('wrote', out, len(cfg['functions']), 'functions', len(cfg['guarded']), 'guarded', len(cfg['extra_roots']), 'roots, no-CD', nocd['addr'], nocd['replacement'])

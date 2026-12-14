@@ -12,6 +12,15 @@
 | `sites_autobahn.json` | The 60 sites of the applied labels at Autobahn's addresses, each found by its instruction and checked against Autobahn's own original bytes after translation |
 | `autobahn.json` | The rest the recompiler needs: code range, FPU arguments, splices, return-address stores, the two traffic-mass operands, and the translation of every asm address with its evidence |
 
+Part 19 of his 1.5.8, the T key, is in since 1.0.1, in the port's own form as in the A2 port 1.2.2. It is not in the files above, which stay at 1.5.4: `tools/recomp/derive_config.py` translates and checks it, and the build configuration holds it.
+
+| Part | What | Without it |
+|---|---|---|
+| 19 | The loop that collects a racer's passing remarks, `CPAnn_mm.WAV`, no longer stops at the first number without a sample: his byte change `75 EA` to `EB EA`, here at `0x0041BF20` (A2: `0x0041BE40`), through `PATCHES` in `replacements.py`. The German `rcs.img` has the same numbers as the Dutch: racer 1 has 00 01 04 05, racer 2 has 00 03 04 07, racer 4 has 03 04 05 | Ariane (car 4) has none and the T key does nothing; Jan has 2 of his 4 and Hagen 1 of his 4 |
+| 19 | On a stage without opponents the player's racer gets its list too. His `passing_voices` does that after the list builder; here the `voiceLists` hook on `FUN_0041bec0` does the same in `source/host/race.js`, by the same rule and the same two calls (`FUN_0041c740`, `FUN_0041bab0`). It writes no line to `debug.txt` | On the chase stages only racer 0 has a list, and the T key does nothing for the other four |
+
+Check for part 19: `node tools/check-voices.mjs`.
+
 `tools/recomp/replacements.py` reads only the Autobahn files. Checks: `tools/check-owner-fixes.mjs` (variables at `0x7ACF00`), `docs/validation.md`. What each part does, and what the port leaves out and why, is the A2 description below; its addresses are A2's.
 
 ## In A2 Racer 4 (the description this port follows)

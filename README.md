@@ -4,7 +4,7 @@ A port of the German racing game by Davilex (2000, version 1.01, with both offic
 
 **Play it: <https://games.nostalgiarealm.com/autobahnraser3/>**
 
-Version 1.0.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.0.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/Autobahn-Raser-III/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/Autobahn-Raser-III/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/Autobahn-Raser-III), [GitLab](https://gitlab.com/Nostalgia_Realm/Autobahn-Raser-III). Desktop builds for Linux, Windows and macOS: `npm run desktop:linux`, `npm run desktop:win`, macOS from `.github/workflows/macos-release.yml`; releases: [`docs/releasing.md`](docs/releasing.md).
+Version 1.0.1. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.0.1.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/Autobahn-Raser-III/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/Autobahn-Raser-III/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/Autobahn-Raser-III), [GitLab](https://gitlab.com/Nostalgia_Realm/Autobahn-Raser-III). Desktop builds for Linux, Windows and macOS: `npm run desktop:linux`, `npm run desktop:win`, macOS from `.github/workflows/macos-release.yml`; releases: [`docs/releasing.md`](docs/releasing.md).
 
 The engineering base is the A2 Racer 4 port in `/home/rick/Documents/Rebuilds/A2 Racer 4/`: the same game in its Dutch edition. What matched and what was adapted: [`docs/reuse-map.md`](docs/reuse-map.md).
 
