@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself ([#2](https://github.com/NostalgiaRealm/A2-Racer-4/issues/2)).
+
 ## 1.2.4 — 2026-12-16
 
 Loading on a web host with a request limit, refined. [Release notes](docs/releases/1.2.4.md).
