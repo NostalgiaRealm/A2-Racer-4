@@ -63,13 +63,14 @@ Live site: <https://games.nostalgiarealm.com/a2racer4/>, updated with `tools/dep
 | App | `source/main.js` starts `App` in `source/app.js`: `start`, `route`, `startRace`, `exitGame`, `layout`, `applyFullscreen` |
 | Menu | `MenuRuntime` in `source/menu/framework.js`, `startUp` and `afterRace` in `flow.js`, `GameData` in `data.js`, one class per form in `forms/` |
 | Race runner | `RaceRunner` in `source/race-runner.js`: `run`, `load`, `frame`, `endWait`, `layout`, `chooseDevice`, `setFocus`, `traceTick` |
+| Downloads that wait out HTTP 429 and 503 | `fetchOk`, `syncGet`, `loadImage` in `source/fetch-retry.js` |
 | Race | `Race` in `source/host/race.js`: `instantiate`, `boot`, `tick`, the pause state machine, `hook!updateClock`, `hook!hudDraw` |
 | Host | `installWin32`, `installDirectX`, `installCoreHooks`; `Machine` in `source/host/machine.js` |
 | Renderer | `D3DRenderer` in `source/render/d3d-renderer.js`: `attach`, `endFrame`, `present`, `blendPalette`, `setRenderSize`; on the 8-bit path `setIndexed`, `presentIndexed`, `FRAG_INDEXED` |
 | Recompiler | `tools/recomp/build.py`, with `recompile.py`, `lift.py`, `wasmgen.py`, `replacements.py` |
 | Asset tools | `tools/prepare-assets.py`, `tools/convert-dfm.py`, `tools/build-race-lists.mjs` |
 | Server and build | `tools/serve.mjs`, `tools/bundle.mjs`, `tools/build.mjs` |
-| Checks in a browser | `tools/check-flow.mjs`, `check-race-ui.mjs`, `check-phone-flow.mjs`, `check-software.mjs`, `benchmark.mjs`, `contact-sheet.mjs`, `shot.mjs` |
+| Checks in a browser | `tools/check-flow.mjs`, `check-race-ui.mjs`, `check-phone-flow.mjs`, `check-rate-limit.mjs`, `check-software.mjs`, `benchmark.mjs`, `contact-sheet.mjs`, `shot.mjs` |
 | Checks in Node | `tools/check-driving.mjs`, `check-traffic.mjs`, `check-voices.mjs`, `run-bot.mjs`, `run-headless.mjs`: they read `public/assets/game` and pin the race with `pinRace`. `compare-traces.mjs` compares two benchmark files |
 | Reference runs | `tools/reference-wine/`: `run.sh`, `refwine.py`, `campaign.sh` for the original, `port-launch.mjs` for the port, `analyze.py` for the tables. `tools/reference-86box/`: `prepare.sh`, `run.sh`, `drive.py` for the original, `port-rest.mjs` for the port, `compare.py` for the numbers |
 

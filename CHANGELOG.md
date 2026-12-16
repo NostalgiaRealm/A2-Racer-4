@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.3 — 2026-12-16
+
+Races start on web hosts with a request limit, and the Windows version installs and runs under Wine. [Release notes](docs/releases/1.2.3.md).
+
+### Fixed
+
+- On a web host with a request limit a race started for a moment and fell back to the menu with "De race kon niet starten: assets/game/rcs.img: HTTP 429". The download before a race took the host's error page for game data, so the game then asked for the missing parts again and stopped. Every download now checks the answer, and on HTTP 429 or 503 all of them wait, as long as `Retry-After` asks up to 30 s a time, and go on. Reported by a player who hosts their own copy.
+- Windows version under Wine: the installer and uninstaller said the game was still running when it was not, the game could stop at startup on a console stream Node cannot open, and the picture could stay on the old frame after a change of window size. F11 and Beeld, Volledig scherm now go through the game's own fullscreen setting there. On Windows nothing changes.
+- `tools/deploy-website.sh` reported a difference after every upload once the web server added link preview tags to `index.html`. It now compares that file on the server.
+
+### Changed
+
+- A race start on a fresh page makes 135 requests instead of 266: parts of `rcs.img` that lie close together come in one request, for about 1 MB more on 16, and the sounds that follow during the race come in pieces of 2 MB. The loading bar follows bytes instead of files.
+
+### Added
+
+- `tools/check-rate-limit.mjs`: a race start on a server that refuses requests past a limit.
+
 ## 1.2.2 — 2026-12-13
 
 The T key (Roepen) works when you play as Barbarally. [Release notes](docs/releases/1.2.2.md).

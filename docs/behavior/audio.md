@@ -506,7 +506,7 @@ All non-positional one-shots.
 
 **Where the port implements it**
 
-Runs as shipped in the recompiled code and script. The `PW_*` and `SUNNIES` files are only in the `late` set of `race-files.json`, as are `HORN2` and all speech. `GameFiles.fetchLate` fetches that set in the background, in pieces of 1 MB; a first play takes one synchronous request inside the tick only if its piece has not arrived. The other event files are in `common`.
+Runs as shipped in the recompiled code and script. The `PW_*` and `SUNNIES` files are only in the `late` set of `race-files.json`, as are `HORN2` and all speech. `GameFiles.fetchLate` fetches that set in the background, in pieces of 2 MB; a first play takes one synchronous request inside the tick only if its piece has not arrived. The other event files are in `common`.
 
 **How it was compared with the original**
 
@@ -585,7 +585,7 @@ Senders with a literal: `~racer%dcollision`, `~racer%dpassing`, `~racer%dpassed`
 
 **Where the port implements it**
 
-Runs as shipped in the recompiled code. The communicator updates inside the render path, which the port runs every tick (`source/race-runner.js`). Samples are in the `late` set of `race-files.json`, fetched in pieces of 1 MB: read from there once their piece has arrived, else one synchronous request through `SparseFile.read`. At a fixed 60 passes per second the copalert level goes from 100 to below 1 in 15 passes, 0.25 s. At 30 passes it would take 0.5 s.
+Runs as shipped in the recompiled code. The communicator updates inside the render path, which the port runs every tick (`source/race-runner.js`). Samples are in the `late` set of `race-files.json`, fetched in pieces of 2 MB: read from there once their piece has arrived, else one synchronous request through `SparseFile.read`. At a fixed 60 passes per second the copalert level goes from 100 to below 1 in 15 passes, 0.25 s. At 30 passes it would take 0.5 s.
 
 **How it was compared with the original**
 
@@ -800,7 +800,7 @@ Differences that follow from the sections above. [intentional-differences.md](..
 | Menu in a hidden tab | GLOBALFOCUS keeps sound on in the background (Inferred) | Context suspended and intro paused on `document.hidden`. Blur keeps playing | Silence while the tab is hidden |
 | `MessageBeep(0)` | Windows default sound | 880 Hz, 0.12 s | A stand-in |
 | Music download | Read from disk at race start | Fetched before the race starts, one track per race | 1.5 to 2.76 MB on the loading screen |
-| Other samples | Read from disk when first played | `common` and per-car sets before the race; the rest, the `late` set of 27,464,773 bytes, fetched in the background in pieces of 1 MB by `GameFiles.fetchLate` | A first play takes one synchronous request only if its piece has not arrived, which holds the page for its duration. Not tried on a real slow network |
+| Other samples | Read from disk when first played | `common` and per-car sets before the race; the rest, the `late` set of 27,464,773 bytes, fetched in the background in pieces of 2 MB by `GameFiles.fetchLate` | A first play takes one synchronous request only if its piece has not arrived, which holds the page for its duration. Not tried on a real slow network |
 | Bytes past an archive member | The C runtime's read buffer picks up the next member's bytes | Zero if not downloaded | The game never looks at them. On etappe 0, car 0, after boot and 300 ticks, a one-off comparison of 268 MB of wasm memory with a full-archive run differs only in 834 bytes inside that read buffer |
 | Port **Volume** | None | `App.masterGain`, and `video.volume` for the movies | Applies to menu, race and movies. iOS ignores `video.volume` |
 

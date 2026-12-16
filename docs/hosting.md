@@ -55,3 +55,5 @@ To remove the game: restore that backup or delete the `a2racer4` locations, relo
 ## Other hosts
 
 Any static host works, with the same needs: build `dist/` from the repository or the source archive with `npm ci` and `npm run build`, and serve its files. It does not run from `file://`.
+
+Some hosts limit how many requests one visitor may make and answer HTTP 429 past that. A race start on a fresh page makes 135 requests in a few seconds, 37 of them ranges of `rcs.img` and `rc.img`; up to 1.2.2 it was 266. The game waits and goes on when it is refused, so a low limit makes loading slow. If it is too slow, or loading still ends in "HTTP 429", ask the host to raise the limit for the game's folder. Send `game/spel.wasm` as `application/wasm`.

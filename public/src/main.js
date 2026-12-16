@@ -2114,6 +2114,60 @@ var Race = class {
   }
 };
 
+// source/fetch-retry.js
+var BUSY = /* @__PURE__ */ new Set([429, 503]);
+var TRIES = 7;
+var MAX_WAIT_MS = 3e4;
+var SYNC_TRIES = 4;
+var SYNC_MAX_WAIT_MS = 4e3;
+var resumeAt = 0;
+var busyNotice = null;
+function onServerBusy(fn) {
+  busyNotice = fn;
+}
+function waitTime(retryAfter, attempt, most) {
+  const asked = retryAfter ? /^\s*\d+\s*$/.test(retryAfter) ? Number(retryAfter) * 1e3 : Date.parse(retryAfter) - Date.now() : 0;
+  return Math.min(most, Math.max(1e3 * 2 ** attempt, asked || 0));
+}
+var sleep = (ms) => new Promise((resolve) => {
+  setTimeout(resolve, ms);
+});
+async function fetchOk(url, options, { quiet = false } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    for (let left = resumeAt - Date.now(); left > 0; left = resumeAt - Date.now()) await sleep(left);
+    const r = await fetch(url, options);
+    if (r.ok) return r;
+    if (!BUSY.has(r.status) || attempt + 1 >= TRIES) throw new Error(`${url}: HTTP ${r.status}`);
+    const ms = waitTime(r.headers.get("Retry-After"), attempt, MAX_WAIT_MS);
+    resumeAt = Math.max(resumeAt, Date.now() + ms);
+    if (!quiet && busyNotice) busyNotice(ms);
+  }
+}
+function syncGet(url, prepare) {
+  for (let attempt = 0; ; attempt++) {
+    const x = new XMLHttpRequest();
+    x.open("GET", url, false);
+    prepare(x);
+    x.send();
+    if (x.status < 400) return x;
+    if (!BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url}: HTTP ${x.status}`);
+    const until = performance.now() + waitTime(x.getResponseHeader("Retry-After"), attempt, SYNC_MAX_WAIT_MS);
+    while (performance.now() < until) ;
+  }
+}
+function loadImage(img, src, failed = () => {
+}) {
+  img.onerror = async () => {
+    img.onerror = failed;
+    try {
+      img.src = URL.createObjectURL(await (await fetchOk(src)).blob());
+    } catch {
+      failed();
+    }
+  };
+  img.src = src;
+}
+
 // node_modules/three/build/three.core.js
 var REVISION = "186";
 var CullFaceNone = 0;
@@ -32444,12 +32498,14 @@ var RaceRunner = class {
     this.resultScreen = false;
   }
   async loadCode() {
-    if (!this.meta) this.meta = await (await fetch("game/spel.meta.json")).json();
+    if (!this.meta) this.meta = await (await fetchOk("game/spel.meta.json")).json();
     if (!this.wasmModule) {
+      const r = await fetchOk("game/spel.wasm");
       try {
-        this.wasmModule = await WebAssembly.compileStreaming(fetch("game/spel.wasm"));
+        this.wasmModule = await WebAssembly.compileStreaming(r);
       } catch {
-        this.wasmModule = await WebAssembly.compile(await (await fetch("game/spel.wasm")).arrayBuffer());
+        const again = r.bodyUsed ? await fetchOk("game/spel.wasm") : r;
+        this.wasmModule = await WebAssembly.compile(await again.arrayBuffer());
       }
     }
   }
@@ -32543,8 +32599,9 @@ var RaceRunner = class {
     const resolution = parseInt(app2.vfs.parsedIni("raser.ini").get("PROGRAM", "RESOLUTION"), 10);
     const eight = resolution === 0 || resolution === 1;
     const art = document.getElementById("loading-art");
-    art.src = `assets/loading/e${String(etappe).padStart(2, "0")}${eight ? resolution === 0 ? "-lo" : "-8" : ""}.png`;
-    document.getElementById("loading").style.setProperty("--loading-art", `url("${new URL(art.src, document.baseURI).href}")`);
+    const artFile = `assets/loading/e${String(etappe).padStart(2, "0")}${eight ? resolution === 0 ? "-lo" : "-8" : ""}.png`;
+    loadImage(art, artFile);
+    document.getElementById("loading").style.setProperty("--loading-art", `url("${new URL(artFile, document.baseURI).href}")`);
     document.getElementById("loading-stage").classList.toggle("pixels", eight);
     document.getElementById("loading-bar").removeAttribute("src");
     document.getElementById("loading").hidden = false;
@@ -32552,7 +32609,7 @@ var RaceRunner = class {
     this.barFrames[eight] = this.barFrames[eight] || Array.from({ length: BAR_FRAMES }, (_, k) => {
       const frame = new Image();
       frame.onload = () => this.showBar(this.barPercent);
-      frame.src = `assets/loading/bar${eight ? "8" : ""}-${String(k).padStart(2, "0")}.png`;
+      loadImage(frame, `assets/loading/bar${eight ? "8" : ""}-${String(k).padStart(2, "0")}.png`);
       return frame;
     });
     this.barSet = this.barFrames[eight];
@@ -32938,24 +32995,36 @@ var RaceRunner = class {
 // source/host/game-files.js
 var BASE = "assets/game/";
 var CRT_BUFFER = 4096;
+var MERGE_GAP = 64 << 10;
+var LATE_PIECE = 2 << 20;
 function syncRange(url, start, length) {
-  const x = new XMLHttpRequest();
-  x.open("GET", url, false);
-  x.overrideMimeType("text/plain; charset=x-user-defined");
-  x.setRequestHeader("Range", `bytes=${start}-${start + length - 1}`);
-  x.send();
-  if (x.status >= 400) throw new Error(`${url}: HTTP ${x.status}`);
+  const x = syncGet(url, (request) => {
+    request.overrideMimeType("text/plain; charset=x-user-defined");
+    request.setRequestHeader("Range", `bytes=${start}-${start + length - 1}`);
+  });
   const s = x.responseText;
   const from = x.status === 206 ? 0 : start;
   const out = new Uint8Array(Math.max(0, Math.min(length, s.length - from)));
   for (let k = 0; k < out.length; k++) out[k] = s.charCodeAt(from + k) & 255;
   return out;
 }
-async function fetchRange(url, start, length) {
-  const r = await fetch(url, { headers: { Range: `bytes=${start}-${start + length - 1}` } });
+async function fetchRange(url, start, length, how) {
+  const r = await fetchOk(url, { headers: { Range: `bytes=${start}-${start + length - 1}` } }, how);
   if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
   const all = new Uint8Array(await r.arrayBuffer());
   return all.subarray(start, start + length);
+}
+function mergeRanges(ranges, gap = MERGE_GAP) {
+  const out = [];
+  for (const r of [...ranges].sort((a, b) => a.file < b.file ? -1 : a.file > b.file ? 1 : a.start - b.start)) {
+    const last = out[out.length - 1];
+    if (last && last.file === r.file && r.start - (last.start + last.len) <= gap) {
+      last.len = Math.max(last.len, r.start + r.len - last.start);
+    } else {
+      out.push({ file: r.file, start: r.start, len: r.len });
+    }
+  }
+  return out;
 }
 function memberStarts(name, ind) {
   const v = new DataView(ind.buffer, ind.byteOffset, ind.byteLength);
@@ -33025,7 +33094,6 @@ var SparseFile = class {
     }
   }
 };
-var LATE_PIECE = 1 << 20;
 var GameFiles = class {
   constructor(vfs) {
     this.vfs = vfs;
@@ -33035,14 +33103,14 @@ var GameFiles = class {
   }
   /** Loads the INI files and everything else small and shared. */
   async loadBase(progress) {
-    this.list = await (await fetch(BASE + "files.json")).json();
+    this.list = await (await fetchOk(BASE + "files.json")).json();
     const eager = this.list.filter((f) => !/^etappe\d\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
     const queue = [...eager];
     await Promise.all(Array.from({ length: 12 }, async () => {
       while (queue.length) {
         const f = queue.shift();
-        const r = await fetch(BASE + encodeURIComponent(f.name));
+        const r = await fetchOk(BASE + encodeURIComponent(f.name));
         this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
         progress(++done, eager.length);
       }
@@ -33061,7 +33129,7 @@ var GameFiles = class {
       }
     }
     try {
-      this.lists = await (await fetch(BASE + "race-files.json")).json();
+      this.lists = await (await fetchOk(BASE + "race-files.json")).json();
     } catch {
       this.lists = null;
     }
@@ -33076,13 +33144,16 @@ var GameFiles = class {
   /** Everything one race reads: track files and archive members. etappe and car from game.ini. */
   async prepareRace(etappe, car, progress) {
     const want = this.list.filter((f) => new RegExp(`^etappe${etappe}\\.`, "i").test(f.name) && !this.vfs.stat(f.name)?.data);
-    let total = want.length;
+    let total = want.reduce((sum, f) => sum + f.size, 0);
     let done = 0;
-    const tick = () => progress && progress(++done, total);
+    const tick = (bytes) => {
+      done += bytes;
+      if (progress) progress(done, total);
+    };
     const jobs = want.map(async (f) => {
-      const r = await fetch(BASE + encodeURIComponent(f.name));
+      const r = await fetchOk(BASE + encodeURIComponent(f.name));
       this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
-      tick();
+      tick(f.size);
     });
     const ranges = [];
     if (this.lists) {
@@ -33102,15 +33173,15 @@ var GameFiles = class {
     } else {
       for (const [name, sf] of this.sparse) ranges.push({ file: name, start: 0, len: sf.size });
     }
-    const todo = ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len));
-    total += todo.length;
+    const todo = mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
+    total += todo.reduce((sum, r) => sum + r.len, 0);
     const queue = [...todo];
     const workers = Array.from({ length: 8 }, async () => {
       while (queue.length) {
         const r = queue.shift();
         const sf = this.sparse.get(r.file);
         sf.addSpan(r.start, await fetchRange(sf.url, r.start, r.len));
-        tick();
+        tick(r.len);
       }
     });
     await Promise.all([...jobs, ...workers]);
@@ -33134,8 +33205,9 @@ var GameFiles = class {
         while (queue.length) {
           const [start, len] = queue.shift();
           try {
-            sf.addSpan(start, await fetchRange(sf.url, start, len));
+            sf.addSpan(start, await fetchRange(sf.url, start, len, { quiet: true }));
           } catch {
+            this.lateStarted = false;
             return;
           }
         }
@@ -33173,7 +33245,7 @@ var MenuAssets = class {
     this.index = null;
   }
   async init() {
-    this.index = await (await fetch(this.base + "index.json")).json();
+    this.index = await (await fetchOk(this.base + "index.json")).json();
   }
   has(name) {
     return Object.prototype.hasOwnProperty.call(this.index, name.toLowerCase());
@@ -33188,8 +33260,7 @@ var MenuAssets = class {
     p = new Promise((resolve) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = this.base + file;
+      loadImage(img, this.base + file, () => resolve(null));
     });
     this.images.set(key, p);
     return p;
@@ -34284,8 +34355,7 @@ var MenuSound = class {
       p = (async () => {
         const c = this.getContext();
         if (!c) return null;
-        const r = await fetch(base + key + ".wav");
-        if (!r.ok) return null;
+        const r = await fetchOk(base + key + ".wav");
         const data = await r.arrayBuffer();
         const bytes = data.byteLength;
         const audio = await c.decodeAudioData(data);
@@ -36256,7 +36326,7 @@ var HelpWindow = class extends Form {
 };
 var helpFile = null;
 function loadHelp(rt) {
-  helpFile ||= fetch(rt.assets.base + "menu-help.json").then((r) => r.json());
+  helpFile ||= fetchOk(rt.assets.base + "menu-help.json").then((r) => r.json());
   return helpFile;
 }
 async function showHelpContext(rt, context) {
@@ -38944,6 +39014,7 @@ var App = class {
     this.say("Laden...");
     this.persist = new Persist();
     await this.persist.open();
+    onServerBusy((ms) => this.say("De server heeft het druk. Het laden gaat zo verder.", ms + 2e3));
     this.files = new GameFiles(this.vfs);
     await this.files.loadBase((a, b) => this.say(`Laden ${a}/${b}`));
     await this.persist.restoreInto(this.vfs);
@@ -38954,7 +39025,7 @@ var App = class {
     this.data = new GameData(this.vfs, { files: this.files });
     await this.data.load();
     this.menu = new MenuRuntime({ canvas: this.canvasMenu, overlay: this.overlay, assets, data: this.data, sound });
-    this.menu.forms = await (await fetch("assets/menu/forms.json")).json();
+    this.menu.forms = await (await fetchOk("assets/menu/forms.json")).json();
     this.data.app = this;
     this.runner = new RaceRunner(this);
     this.menuPad = new GamepadInput(() => this.settings.get("deadzone"));

@@ -4,6 +4,7 @@
 // write a form.
 
 import { safeAreaInsets } from '../ui/safe-area.js';
+import { fetchOk, loadImage } from '../fetch-retry.js';
 export const SCREEN_W = 800;
 export const SCREEN_H = 600;
 
@@ -23,7 +24,7 @@ export class MenuAssets {
   }
 
   async init() {
-    this.index = await (await fetch(this.base + 'index.json')).json();
+    this.index = await (await fetchOk(this.base + 'index.json')).json();
   }
 
   has(name) {
@@ -40,8 +41,7 @@ export class MenuAssets {
     p = new Promise((resolve) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = this.base + file;
+      loadImage(img, this.base + file, () => resolve(null));
     });
     this.images.set(key, p);
     return p;

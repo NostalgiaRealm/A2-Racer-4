@@ -110,7 +110,7 @@ Each WAV goes through `0x4c7880`: a 0x2C byte header `fread`, a seek, then one `
 | `files.*.etappe` | Per track | 3,492,470 to 6,856,001 |
 | `files.*.car` | Per car | 175,302 to 1,031,108 |
 | `music` | One range per track, keyed by its name in `[MUSIC]`. Every list run starts from the shipped `LAST`, so the tool takes music out of the sets above and lists all six here | 1,512,516 to 2,755,556 |
-| `late` | All 400 WAV members other than the music, fetched in pieces of 1 MB | 27,464,773 |
+| `late` | All 400 WAV members other than the music, fetched in pieces of 2 MB | 27,464,773 |
 
 `GameFiles.prepareRace` in `source/host/game-files.js` awaits the track files, the lists, with `soft[0]` or `soft[1]` for pictures and fonts at `RESOLUTION` 0 and 1, and this race's music, chosen by `raceMusic` with the rule of `0x44ad40`. Then it starts `fetchLate` without waiting for it. `fetchLate` asks for 1 MB pieces, two at a time, and adds each as it arrives, so a sound that arrived does not wait for the rest and does not cost a synchronous read. `LAST` persists through `source/host/persist.js`.
 

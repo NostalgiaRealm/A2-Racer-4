@@ -2,7 +2,7 @@
 
 **Play it: <https://games.nostalgiarealm.com/a2racer4/>**
 
-Version 1.1.7. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.1.7.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4).
+Version 1.2.3. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.2.3.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4).
 
 A port of the Dutch racing game from 2000 to WebGL and Three.js, built from the original game files. The race itself is the original code: `spel.dat` is recompiled from x86 to WebAssembly, so its physics, AI, rules and HUD logic run as shipped. The menu is rewritten by hand from the original forms and code. All artwork, music, speech and text are the originals, in Dutch.
 
@@ -160,6 +160,7 @@ They do not start a server or bundle anything. Have `npm start` running in anoth
 | `node tools/build-race-lists.mjs` | Boots all 10 etappes with all 8 cars for 2 s, and all 10 at `RESOLUTION` 0 and 1, to list the files each race reads. Not a gameplay check | No |
 | `node tools/run-headless.mjs --ticks 300` | Runs the race in Node without a browser. `npm run test:headless` | No |
 | `node tools/check-phone-flow.mjs` | The flow with taps on an emulated phone: menus at 844x390 and 390x844, a race on the wheel, Stop and Ja, the Tour's screens up to the Garage. No whole race. 7 checks. Writes `evidence/flow-phone/` | Yes |
+| `node tools/check-rate-limit.mjs` | A race start on a host that answers 429 past 60 requests in 10 s: it has to start, with the archive parts equal to the files. `--limit 0` counts the requests without a limit. `evidence/rate-limit/` holds both | No, starts its own |
 | `node tools/contact-sheet.mjs` | The bot drives; a screenshot every few seconds. Writes `evidence/smoke/` | Yes |
 | `node tools/shot.mjs --url "http://127.0.0.1:4180/?form=TfrmGarage" --out evidence/forms/garage.png --size 1280x720 --wait 2500` | One form or page in a screenshot, on software rendering. `--mobile` for touch and DPR 2 | Yes |
 
