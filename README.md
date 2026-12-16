@@ -1,5 +1,7 @@
 # A2 Racer 4 – De politie slaat terug! in the browser
 
+**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
+
 **Play it: <https://games.nostalgiarealm.com/a2racer4/>**
 
 Version 1.2.4. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.2.4.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4).
