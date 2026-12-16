@@ -1,6 +1,7 @@
 // Runs one race on the page: loads its files, boots a fresh recompiled instance, then
 // drives the fixed simulation tick and presents frames at the browser's rate.
 import { Race } from './host/race.js';
+import { fetchOk, loadImage } from './fetch-retry.js';
 import { GameExit } from './host/machine.js';
 import { D3DRenderer } from './render/d3d-renderer.js';
 import { HudLayout } from './host/hud-layout.js';
@@ -47,13 +48,15 @@ export class RaceRunner {
   }
 
   async loadCode() {
-    if (!this.meta) this.meta = await (await fetch('game/spel.meta.json')).json();
+    if (!this.meta) this.meta = await (await fetchOk('game/spel.meta.json')).json();
     if (!this.wasmModule) {
+      const r = await fetchOk('game/spel.wasm');
       try {
-        this.wasmModule = await WebAssembly.compileStreaming(fetch('game/spel.wasm'));
+        this.wasmModule = await WebAssembly.compileStreaming(r);
       } catch {
-        // A server that does not send application/wasm.
-        this.wasmModule = await WebAssembly.compile(await (await fetch('game/spel.wasm')).arrayBuffer());
+        // A server that does not send application/wasm. The body is then mostly still unread.
+        const again = r.bodyUsed ? await fetchOk('game/spel.wasm') : r;
+        this.wasmModule = await WebAssembly.compile(await again.arrayBuffer());
       }
     }
   }
@@ -161,8 +164,9 @@ export class RaceRunner {
     const resolution = parseInt(app.vfs.parsedIni('raser.ini').get('PROGRAM', 'RESOLUTION'), 10);
     const eight = resolution === 0 || resolution === 1;
     const art = document.getElementById('loading-art');
-    art.src = `assets/loading/e${String(etappe).padStart(2, '0')}${eight ? (resolution === 0 ? '-lo' : '-8') : ''}.png`;
-    document.getElementById('loading').style.setProperty('--loading-art', `url("${new URL(art.src, document.baseURI).href}")`);
+    const artFile = `assets/loading/e${String(etappe).padStart(2, '0')}${eight ? (resolution === 0 ? '-lo' : '-8') : ''}.png`;
+    loadImage(art, artFile);
+    document.getElementById('loading').style.setProperty('--loading-art', `url("${new URL(artFile, document.baseURI).href}")`);
     document.getElementById('loading-stage').classList.toggle('pixels', eight);
     document.getElementById('loading-bar').removeAttribute('src');
     document.getElementById('loading').hidden = false;
@@ -170,7 +174,7 @@ export class RaceRunner {
     this.barFrames[eight] = this.barFrames[eight] || Array.from({ length: BAR_FRAMES }, (_, k) => {
       const frame = new Image();
       frame.onload = () => this.showBar(this.barPercent);
-      frame.src = `assets/loading/bar${eight ? '8' : ''}-${String(k).padStart(2, '0')}.png`;
+      loadImage(frame, `assets/loading/bar${eight ? '8' : ''}-${String(k).padStart(2, '0')}.png`);
       return frame;
     });
     this.barSet = this.barFrames[eight];

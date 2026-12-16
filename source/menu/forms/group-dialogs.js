@@ -3,6 +3,7 @@
 import { CoolDialog, buttonDef, delphiColor, loadDfm } from '../base-forms.js';
 import { Component, Form, Label, wrapLines } from '../framework.js';
 import { useTouch } from '../../settings.js';
+import { fetchOk } from '../../fetch-retry.js';
 
 const FONT_ARIAL = 'Arial, Helvetica, sans-serif';
 
@@ -684,7 +685,7 @@ class HelpWindow extends Form {
 let helpFile = null;
 
 function loadHelp(rt) {
-  helpFile ||= fetch(rt.assets.base + 'menu-help.json').then((r) => r.json());
+  helpFile ||= fetchOk(rt.assets.base + 'menu-help.json').then((r) => r.json());
   return helpFile;
 }
 

@@ -12,6 +12,8 @@ The game is live at <https://games.nostalgiarealm.com/autobahnraser3/>. It is a 
 
 What the game needs from the server, all checked on the live site: byte ranges on `assets/game/rcs.img` and `rc.img` (206), `application/wasm` for `game/spel.wasm`, no gzip on the archives (`application/octet-stream` is not in the location's `gzip_types`), HTTPS.
 
+Some hosts limit how many requests one visitor may make and answer HTTP 429 past that. A race start on a fresh page makes 145 requests, 47 of them ranges of `rcs.img` and `rc.img`; up to 1.0.1 it was 249. The game waits and goes on when it is refused, so a low limit makes loading slow. If it is too slow, or loading still ends in "HTTP 429", ask the host to raise the limit for the game's folder.
+
 Kept local, not uploaded: the ISO, the updater executables, `original-game-decompiled/`, `work/`, `evidence/`. The upload is `dist/` only: the bundle, `game/spel.wasm` and its metadata, and `assets/` (the race files with both updates, menu art and sound, videos, loading pictures).
 
 ## Update

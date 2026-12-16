@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.2 — 2026-12-16
+
+The game loads on web hosts with a request limit. [Release notes](docs/releases/1.0.2.md).
+
+### Fixed
+
+- On a web host with a request limit the game did not load, or a race fell back to the menu with "HTTP 429": a download took the host's error page for game data. Every download now checks the answer. On HTTP 429 or 503 all of them wait, as long as `Retry-After` asks up to 30 s a time, then go on three at a time, with "Der Server ist ausgelastet. Das Laden geht gleich weiter." on the status line. The same fault was fixed in A2 Racer 4 1.2.3.
+
+### Changed
+
+- A race start on a fresh page makes 145 requests instead of 249: parts of `rcs.img` that lie close together come in one request, and the sounds that follow during the race come in pieces of 2 MB. The loading bar follows bytes instead of files.
+
+### Added
+
+- `tools/check-rate-limit.mjs`: a race start on a server that refuses requests past a limit.
+- `tools/publish-release.sh` waits for a copy of the GitHub release on GitLab, as the owner's mirror makes for A2 Racer 4, and uploads there itself only if none appears. Either way it compares every file on GitLab with `SHA256SUMS.txt`.
+
 ## 1.0.1 — 2026-12-14
 
 The T key (Rufen) works when you play as Ariane. [Release notes](docs/releases/1.0.1.md).

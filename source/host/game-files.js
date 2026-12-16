@@ -3,18 +3,20 @@
 // race downloads only what it reads. The game reads synchronously, so everything it needs
 // must be in memory before it boots; a member missing from the lists falls back to one
 // synchronous request.
+import { fetchOk, syncGet } from '../fetch-retry.js';
+
 const BASE = 'assets/game/';
 // fread fills its buffer with at most this many bytes. Anything it reads into the caller's
 // memory directly is exactly what the caller asked for: FUN_005a8215, FUN_005af9b9.
 const CRT_BUFFER = 4096;
+const MERGE_GAP = 64 << 10;
+const LATE_PIECE = 2 << 20;
 
 function syncRange(url, start, length) {
-  const x = new XMLHttpRequest();
-  x.open('GET', url, false);
-  x.overrideMimeType('text/plain; charset=x-user-defined');
-  x.setRequestHeader('Range', `bytes=${start}-${start + length - 1}`);
-  x.send();
-  if (x.status >= 400) throw new Error(`${url}: HTTP ${x.status}`);
+  const x = syncGet(url, (request) => {
+    request.overrideMimeType('text/plain; charset=x-user-defined');
+    request.setRequestHeader('Range', `bytes=${start}-${start + length - 1}`);
+  });
   const s = x.responseText;
   // The server ignored the range: use the part we asked for.
   const from = x.status === 206 ? 0 : start;
@@ -23,12 +25,30 @@ function syncRange(url, start, length) {
   return out;
 }
 
-async function fetchRange(url, start, length) {
-  const r = await fetch(url, { headers: { Range: `bytes=${start}-${start + length - 1}` } });
+async function fetchRange(url, start, length, how) {
+  const r = await fetchOk(url, { headers: { Range: `bytes=${start}-${start + length - 1}` } }, how);
   if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
   // The server ignored the range: use the part we asked for.
   const all = new Uint8Array(await r.arrayBuffer());
   return all.subarray(start, start + length);
+}
+
+/**
+ * Joins ranges of one file that lie at most MERGE_GAP apart. A race's lists name about 110 parts
+ * of rcs.img, and a host with a request limit refuses that many at once. The bytes in between
+ * come along: about 1 MB on 16.
+ */
+export function mergeRanges(ranges, gap = MERGE_GAP) {
+  const out = [];
+  for (const r of [...ranges].sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.start - b.start))) {
+    const last = out[out.length - 1];
+    if (last && last.file === r.file && r.start - (last.start + last.len) <= gap) {
+      last.len = Math.max(last.len, r.start + r.len - last.start);
+    } else {
+      out.push({ file: r.file, start: r.start, len: r.len });
+    }
+  }
+  return out;
 }
 
 /** rcs.ind: i16 count, then name[20] and u32 start (FUN_004dd200). rc.ind: u16 count, then u32 start (FUN_004e7d60). */
@@ -109,8 +129,6 @@ class SparseFile {
   }
 }
 
-const LATE_PIECE = 1 << 20;
-
 export class GameFiles {
   constructor(vfs) {
     this.vfs = vfs;
@@ -121,14 +139,14 @@ export class GameFiles {
 
   /** Loads the INI files and everything else small and shared. */
   async loadBase(progress) {
-    this.list = await (await fetch(BASE + 'files.json')).json();
+    this.list = await (await fetchOk(BASE + 'files.json')).json();
     const eager = this.list.filter((f) => !/^etappe\d\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
     const queue = [...eager];
     await Promise.all(Array.from({ length: 12 }, async () => {
       while (queue.length) {
         const f = queue.shift();
-        const r = await fetch(BASE + encodeURIComponent(f.name));
+        const r = await fetchOk(BASE + encodeURIComponent(f.name));
         this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
         progress(++done, eager.length);
       }
@@ -145,7 +163,7 @@ export class GameFiles {
       }
     }
     try {
-      this.lists = await (await fetch(BASE + 'race-files.json')).json();
+      this.lists = await (await fetchOk(BASE + 'race-files.json')).json();
     } catch {
       this.lists = null;
     }
@@ -162,13 +180,16 @@ export class GameFiles {
   /** Everything one race reads: track files and archive members. etappe and car from game.ini. */
   async prepareRace(etappe, car, progress) {
     const want = this.list.filter((f) => new RegExp(`^etappe${etappe}\\.`, 'i').test(f.name) && !this.vfs.stat(f.name)?.data);
-    let total = want.length;
+    let total = want.reduce((sum, f) => sum + f.size, 0);
     let done = 0;
-    const tick = () => progress && progress(++done, total);
+    const tick = (bytes) => {
+      done += bytes;
+      if (progress) progress(done, total);
+    };
     const jobs = want.map(async (f) => {
-      const r = await fetch(BASE + encodeURIComponent(f.name));
+      const r = await fetchOk(BASE + encodeURIComponent(f.name));
       this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
-      tick();
+      tick(f.size);
     });
     const ranges = [];
     if (this.lists) {
@@ -189,15 +210,15 @@ export class GameFiles {
     } else {
       for (const [name, sf] of this.sparse) ranges.push({ file: name, start: 0, len: sf.size });
     }
-    const todo = ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len));
-    total += todo.length;
+    const todo = mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
+    total += todo.reduce((sum, r) => sum + r.len, 0);
     const queue = [...todo];
     const workers = Array.from({ length: 8 }, async () => {
       while (queue.length) {
         const r = queue.shift();
         const sf = this.sparse.get(r.file);
         sf.addSpan(r.start, await fetchRange(sf.url, r.start, r.len));
-        tick();
+        tick(r.len);
       }
     });
     await Promise.all([...jobs, ...workers]);
@@ -223,8 +244,10 @@ export class GameFiles {
         while (queue.length) {
           const [start, len] = queue.shift();
           try {
-            sf.addSpan(start, await fetchRange(sf.url, start, len));
+            sf.addSpan(start, await fetchRange(sf.url, start, len, { quiet: true }));
           } catch {
+            // The next race tries again.
+            this.lateStarted = false;
             return;
           }
         }

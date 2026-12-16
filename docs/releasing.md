@@ -29,7 +29,7 @@ No `.zip` copies: the Windows installer, the `.dmg` and the AppImage are the des
 | `-original-game-decompiled.tar.gz` with `.manifest.json` and `.sha256` | `npm run release:archives -- --decompile`, only in a release where `original-game-decompiled/` changed. Other releases link to the last release that has it |
 | `SHA256SUMS.txt`, and publishing on both hosts | `tools/publish-release.sh <version>`, last: it fetches the `.dmg` files from the draft, writes the sums, uploads to both hosts and publishes with the release notes |
 
-GitHub takes them as release assets. GitLab takes them into the generic package registry, `packages/generic/autobahn-raser-iii/<tag>/<file>`, and the release links them with `direct_asset_url` `/-/releases/<tag>/downloads/<file>`.
+GitHub takes them as release assets. For GitLab the script first waits 8 minutes for a copy made by the owner's mirror, which does this for A2 Racer 4. Without one it puts them into the generic package registry, `packages/generic/autobahn-raser-iii/<tag>/<file>`, and the release links them with `direct_asset_url` `/-/releases/<tag>/downloads/<file>`.
 
 ## Steps
 
@@ -37,7 +37,7 @@ GitHub takes them as release assets. GitLab takes them into the generic package 
 2. Commit. Tag `v<version>`. Push the branch and tag to `origin` (GitHub) and `gitlab`. Same commit on both.
 3. From that commit: `npm ci`, `npm run desktop:linux`, `npm run desktop:win`, launch check, `npm run release:archives`. Move the packages into `release/<version>/`.
 4. Make a draft release on GitHub, run the macOS workflow on the tag, fetch its files into `release/<version>/`.
-5. `node tools/package-release.mjs --sums`. Upload everything to both hosts, with the release notes. Publish.
+5. `tools/publish-release.sh <version>`: sums, upload to GitHub, publish, then GitLab as above, and every file on GitLab compared with `SHA256SUMS.txt`.
 6. Check each host on its own: a fresh clone at the tag, the commit, the file list, every asset downloaded and compared with `SHA256SUMS.txt`, without being signed in.
 
 The tag is the release. Later commits on `main`, such as this document's, do not move it.

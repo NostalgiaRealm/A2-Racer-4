@@ -1,9 +1,9 @@
 {
   "name": "autobahnraser3-port",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
-  "description": "Browser and desktop port of Autobahn Raser III - Die Polizei schl\u00e4gt zur\u00fcck!, recompiled from the original race executable",
+  "description": "Browser and desktop port of Autobahn Raser III - Die Polizei schlägt zurück!, recompiled from the original race executable",
   "main": "electron/main.mjs",
   "desktopName": "autobahnraser3.desktop",
   "author": "NostalgiaRealm",

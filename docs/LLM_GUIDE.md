@@ -27,6 +27,7 @@ For an engineer or an LLM picking up the Autobahn Raser III browser port without
 | Page, app, race runner | `source/index.html`, `source/app.js`, `source/race-runner.js` |
 | One race | `source/host/race.js` (`FN`, `DATA` hold the Autobahn addresses of the main-loop functions and globals) |
 | Memory, thunks | `source/host/machine.js`; Win32 `source/host/win32.js`; DirectX `source/host/directx.js` |
+| Downloads that wait out HTTP 429 and 503 | `fetchOk`, `syncGet`, `loadImage` in `source/fetch-retry.js`; check: `tools/check-rate-limit.mjs` |
 | Race without the menu | `pinRace` in `source/host/race-setup.js` (pins `RESOLUTION=3`: Autobahn's shipped `raser.ini` has 0) |
 | Menu | `source/menu/` (`framework.js`, `data.js`, `flow.js`, `forms/`) |
 | Recompiler | `tools/recomp/build.py`, `replacements.py` (reads the config), `config/`, `owner-fixes/` |
