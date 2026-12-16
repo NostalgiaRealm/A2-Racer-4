@@ -28,9 +28,9 @@ No `.zip` copies: they held the same files as the installer, the `.dmg` and the 
 | macOS `.dmg`, `integrity-darwin-*.json` | `.github/workflows/macos-release.yml` on an existing tag and draft release. On GitLab they are the same files |
 | `-source.tar.gz`, `CHANGELOG-*.md`, `BUILD-INFO-*.json` | `npm run release:archives` |
 | `-original-game-decompiled.tar.gz` with `.manifest.json` and `.sha256` | `npm run release:archives -- --decompile`, only in a release where `original-game-decompiled/` changed. Other releases link to the last release that has it: 1.1.1 |
-| `SHA256SUMS.txt`, and publishing on both hosts | `tools/publish-release.sh <version>`, last: it fetches the `.dmg` files from the draft, writes the sums, uploads to GitHub, publishes with the release notes, then waits for the copy on GitLab and compares every file |
+| `SHA256SUMS.txt`, and publishing on both hosts | `tools/publish-release.sh <version>`, last: it fetches the `.dmg` files from the draft, writes the sums, uploads to GitHub, publishes with the release notes, then uploads to GitLab and compares every file there |
 
-GitHub takes them as release assets. The owner's mirror copies a published GitHub release to GitLab by itself, notes and files, in about 5 minutes: it keeps the files in the generic package registry under `github-release-assets` and links them as `/-/releases/<tag>/downloads/<file>`. Up to 1.2.3 the script uploaded them there too, under `a2-racer-4/<tag>`. The mirror does not replace step 2: push the branch and tag to GitLab yourself.
+GitHub takes them as release assets. Right after that the script puts them into GitLab's generic package registry under `a2-racer-4/<tag>` and makes the release, linking them as `/-/releases/<tag>/downloads/<file>`. It does not wait for the owner's mirror (decided 2026-12-16); if a GitLab release for the tag already exists, the script keeps it and only compares the files. 1.1.x to 1.2.3 were uploaded the same way; 1.2.x releases the mirror copied keep their files under `github-release-assets`. Push the branch and tag to GitLab yourself (step 2).
 
 ## Steps
 
@@ -38,7 +38,7 @@ GitHub takes them as release assets. The owner's mirror copies a published GitHu
 2. Commit. Tag `v<version>`. Push the branch and tag to `origin` (GitHub) and `gitlab`. Same commit on both.
 3. From that commit: `npm ci`, `npm run desktop:linux`, `npm run desktop:win`, launch check, `npm run release:archives`. Move the packages into `release/<version>/`.
 4. Make a draft release on GitHub, run the macOS workflow on the tag, fetch its files into `release/<version>/`.
-5. `tools/publish-release.sh <version>`. If the mirror is late, repeat its last part with `--check-gitlab`.
+5. `tools/publish-release.sh <version>`. If only the GitLab part failed, repeat it with `--gitlab`.
 6. Check each host on its own: a fresh clone at the tag, the commit, the file list, every asset downloaded and compared with `SHA256SUMS.txt`, without being signed in.
 
 The tag is the release. Later commits on `main`, such as this document's, do not move it.
