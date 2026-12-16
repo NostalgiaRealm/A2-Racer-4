@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.4 — 2026-12-16
+
+Loading on a web host with a request limit, refined. [Release notes](docs/releases/1.2.4.md).
+
+### Changed
+
+- On a web host with a request limit: after a first refusal only three downloads run at a time. Before, all waiting downloads went out again together, and a host that counts refused requests could keep refusing them.
+
 ## 1.2.3 — 2026-12-16
 
 Races start on web hosts with a request limit, and the Windows version installs and runs under Wine. [Release notes](docs/releases/1.2.3.md).

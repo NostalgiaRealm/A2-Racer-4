@@ -4,29 +4,29 @@
  "retryAfter": 0,
  "etappe": 0,
  "car": 0,
- "startS": 31.8,
+ "startS": 32.3,
  "atStart": {
-  "requests": 174,
-  "refused": 51,
-  "archive": 29,
+  "requests": 156,
+  "refused": 32,
+  "archive": 33,
   "peak": 60
  },
  "atEnd": {
-  "requests": 186,
-  "refused": 51,
-  "archive": 41,
+  "requests": 168,
+  "refused": 32,
+  "archive": 45,
   "peak": 60
  },
  "checks": [
   {
    "name": "the race starts",
    "ok": true,
-   "detail": "after 31.8 s"
+   "detail": "after 32.3 s"
   },
   {
    "name": "the limit was reached",
    "ok": true,
-   "detail": "51 of 174 requests refused"
+   "detail": "32 of 156 requests refused"
   },
   {
    "name": "the race still runs",

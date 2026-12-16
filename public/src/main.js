@@ -2116,11 +2116,17 @@ var Race = class {
 
 // source/fetch-retry.js
 var BUSY = /* @__PURE__ */ new Set([429, 503]);
-var TRIES = 7;
+var ROUNDS = 7;
+var TRIES = 40;
+var BUSY_AT_ONCE = 3;
 var MAX_WAIT_MS = 3e4;
 var SYNC_TRIES = 4;
 var SYNC_MAX_WAIT_MS = 4e3;
 var resumeAt = 0;
+var rounds = 0;
+var limited = false;
+var running = 0;
+var queue = [];
 var busyNotice = null;
 function onServerBusy(fn) {
   busyNotice = fn;
@@ -2132,15 +2138,36 @@ function waitTime(retryAfter, attempt, most) {
 var sleep = (ms) => new Promise((resolve) => {
   setTimeout(resolve, ms);
 });
-async function fetchOk(url, options, { quiet = false } = {}) {
-  for (let attempt = 0; ; attempt++) {
+async function send(url, options) {
+  while (limited && running >= BUSY_AT_ONCE) await new Promise((resolve) => {
+    queue.push(resolve);
+  });
+  running++;
+  try {
     for (let left = resumeAt - Date.now(); left > 0; left = resumeAt - Date.now()) await sleep(left);
-    const r = await fetch(url, options);
-    if (r.ok) return r;
-    if (!BUSY.has(r.status) || attempt + 1 >= TRIES) throw new Error(`${url}: HTTP ${r.status}`);
-    const ms = waitTime(r.headers.get("Retry-After"), attempt, MAX_WAIT_MS);
-    resumeAt = Math.max(resumeAt, Date.now() + ms);
-    if (!quiet && busyNotice) busyNotice(ms);
+    const at = Date.now();
+    return { at, r: await fetch(url, options) };
+  } finally {
+    running--;
+    const next = queue.shift();
+    if (next) next();
+  }
+}
+async function fetchOk(url, options, { quiet = false } = {}) {
+  for (let tries = 1; ; tries++) {
+    const { at, r } = await send(url, options);
+    if (r.ok) {
+      rounds = 0;
+      return r;
+    }
+    if (!BUSY.has(r.status)) throw new Error(`${url}: HTTP ${r.status}`);
+    limited = true;
+    if (at >= resumeAt) {
+      const ms = waitTime(r.headers.get("Retry-After"), rounds++, MAX_WAIT_MS);
+      resumeAt = Date.now() + ms;
+      if (!quiet && busyNotice && rounds < ROUNDS) busyNotice(ms);
+    }
+    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url}: HTTP ${r.status}`);
   }
 }
 function syncGet(url, prepare) {
@@ -2151,13 +2178,14 @@ function syncGet(url, prepare) {
     x.send();
     if (x.status < 400) return x;
     if (!BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url}: HTTP ${x.status}`);
+    limited = true;
     const until = performance.now() + waitTime(x.getResponseHeader("Retry-After"), attempt, SYNC_MAX_WAIT_MS);
     while (performance.now() < until) ;
   }
 }
 function loadImage(img, src, failed = () => {
 }) {
-  img.onerror = async () => {
+  const waitForIt = async () => {
     img.onerror = failed;
     try {
       img.src = URL.createObjectURL(await (await fetchOk(src)).blob());
@@ -2165,6 +2193,11 @@ function loadImage(img, src, failed = () => {
       failed();
     }
   };
+  if (limited) {
+    waitForIt();
+    return;
+  }
+  img.onerror = waitForIt;
   img.src = src;
 }
 
@@ -32160,7 +32193,7 @@ var GamepadInput = class {
     };
   }
   /** Menu: sends key codes as they change. */
-  pollMenu(send) {
+  pollMenu(send2) {
     const p = this.pad();
     if (!p) return;
     for (const [code, pressed] of Object.entries(this.menuKeys(p))) {
@@ -32168,7 +32201,7 @@ var GamepadInput = class {
       if (pressed !== was) {
         this.last.set("menu" + code, pressed);
         if (!pressed && this.quiet.delete(code)) continue;
-        send(code, pressed);
+        send2(code, pressed);
       }
     }
   }
@@ -33106,10 +33139,10 @@ var GameFiles = class {
     this.list = await (await fetchOk(BASE + "files.json")).json();
     const eager = this.list.filter((f) => !/^etappe\d\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
-    const queue = [...eager];
+    const queue2 = [...eager];
     await Promise.all(Array.from({ length: 12 }, async () => {
-      while (queue.length) {
-        const f = queue.shift();
+      while (queue2.length) {
+        const f = queue2.shift();
         const r = await fetchOk(BASE + encodeURIComponent(f.name));
         this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
         progress(++done, eager.length);
@@ -33175,10 +33208,10 @@ var GameFiles = class {
     }
     const todo = mergeRanges(ranges.filter((r) => !this.sparse.get(r.file).has(r.start, r.start + r.len)));
     total += todo.reduce((sum, r) => sum + r.len, 0);
-    const queue = [...todo];
+    const queue2 = [...todo];
     const workers = Array.from({ length: 8 }, async () => {
-      while (queue.length) {
-        const r = queue.shift();
+      while (queue2.length) {
+        const r = queue2.shift();
         const sf = this.sparse.get(r.file);
         sf.addSpan(r.start, await fetchRange(sf.url, r.start, r.len));
         tick(r.len);
@@ -33194,16 +33227,16 @@ var GameFiles = class {
     this.lateStarted = true;
     for (const [file, list] of Object.entries(this.lists.late || {})) {
       const sf = this.sparse.get(file);
-      const queue = [];
+      const queue2 = [];
       for (const [start, len] of list) {
         for (let p = start; p < start + len; p += LATE_PIECE) {
           const piece = Math.min(LATE_PIECE, start + len - p);
-          if (!sf.has(p, p + piece)) queue.push([p, piece]);
+          if (!sf.has(p, p + piece)) queue2.push([p, piece]);
         }
       }
       await Promise.all(Array.from({ length: 2 }, async () => {
-        while (queue.length) {
-          const [start, len] = queue.shift();
+        while (queue2.length) {
+          const [start, len] = queue2.shift();
           try {
             sf.addSpan(start, await fetchRange(sf.url, start, len, { quiet: true }));
           } catch {

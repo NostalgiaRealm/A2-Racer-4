@@ -4,7 +4,7 @@
  "retryAfter": 0,
  "etappe": 0,
  "car": 0,
- "startS": 2,
+ "startS": 1.8,
  "atStart": {
   "requests": 123,
   "refused": 0,
@@ -21,7 +21,7 @@
   {
    "name": "the race starts",
    "ok": true,
-   "detail": "after 2.0 s"
+   "detail": "after 1.8 s"
   },
   {
    "name": "the race still runs",
