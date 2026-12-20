@@ -1,6 +1,6 @@
 # Autobahn Raser III – Die Polizei schlägt zurück! in the browser
 
-**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
+Tested: etappe 0 (Amsterdam) from the German menu through a whole race to the results and save, set against the original under Wine, in headless Chromium and on the live site; all 10 etappes boot with all 8 cars; the Linux package launched. Not tested: Firefox, WebKit, a real phone, the Windows and macOS packages started. Not every etappe was played through. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
 
 A port of the German racing game by Davilex (2000, version 1.01, with both official updates) to desktop and mobile browsers. The race is the original code: `spel.dat` is recompiled from x86 to WebAssembly at build time, and the browser runs that translated code live while you drive, so handling, AI, police, traffic, collisions, checkpoints and HUD are the original's. The menu is the A2 Racer 4 port's reconstruction of the same `menu.exe` code, on Autobahn's German forms, texts, art and speech. All artwork, music, speech and text are the German originals.
 

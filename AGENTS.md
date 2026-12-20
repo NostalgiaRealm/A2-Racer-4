@@ -8,6 +8,18 @@ Fix every bug you find in the port, including defects inherited from the origina
 
 Record every difference you find between the original and the port in the parity report, even outside planned tests. Describe both behaviors, the affected edition and platform, the player impact and the reason if known. Include intentional changes, additions, omissions, fixes to original bugs and unresolved discrepancies. Link existing evidence, flag uncertain comparisons and update the status after fixes and retests. For each bug, include reproduction steps, the intended outcome and the verified fix. Add a regression check and replay the failing path through the next milestone, including save and reload where applicable. Verify that play can continue. Keep unresolved defects open even when the original has the same problem.
 
+### Testing scope
+
+[The shared testing rule](/home/rick/Documents/Work/Ports/preferences/functional-parity.md) (Rick, 2026-12-20) decides how much testing this port needs and overrides older requests for full functional parity. A change or release is done when no known crash, hang, softlock or progression blocker is open and these pass:
+
+- **Shared layers:** `npm run test:headless`, `node tools/check-race-ui.mjs`, `node tools/check-phone-flow.mjs` and the other existing checks for loading, rendering, audio, input, saves and settings.
+- **Representative level:** etappe 0 (Amsterdam) from a fresh profile with real inputs, through the German menu. Finish a race, lose one and retry, then check the results, garage and `savegame0.rcr` after exit and relaunch.
+- **Smoke test:** `node tools/build-race-lists.mjs` boots all 10 etappes with all 8 cars, including etappe 9 and the truck.
+- **Configurations:** Playwright Chromium, Firefox and WebKit; Android Chrome (touch, both orientations, resize during play); each desktop package to its menu, Windows in a fresh Wine prefix; fullscreen and resize; the render settings at representative scale stops and each MSAA level.
+- **Website releases:** the upgrade below and `node tools/check-rate-limit.mjs`. **Memory and speed:** heap headroom and `tools/benchmark.mjs` at the slow Android CPU setting on Amsterdam.
+
+Not required: every etappe, chase mode, Supercop or the Tour played through, a case per level, long campaign jobs. Deeper testing only when Rick asks. README and release notes state plainly what was tested; never claim full parity.
+
 ### In-game settings for 3D play
 
 - Put all applicable gameplay and graphics settings added by the port in one in-game cogwheel menu. Press **F9** to hide or show the cogwheel once per press. Ignore key repeat and consume the key so gameplay gets no stray action. A hidden cogwheel must stop intercepting input. Let players open settings and restore the cogwheel with touch or a controller without a keyboard.
@@ -16,7 +28,7 @@ Record every difference you find between the original and the port in the parity
 
 ### Website upgrades for returning players and open tabs
 
-Before publication, rehearse upgrades from every supported previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
+Before publication, rehearse the upgrade from the previous release on the same HTTPS origin and release URLs. Simulate an update locally for a first release. Use separate disposable persistent browser profiles with real HTTP and disk caching. Protect real saves. Test three paths on staging and again across the authorized live switch. Prepare the returning profiles and open tabs before switching. Keep local-only tasks on staging.
 
 1. Launch the new build in a clean profile as a control.
 2. Play the old build, create a guest where supported, change settings, earn progress and save. Partially cache media through gameplay. Close the browser before the switch and reopen the same profile and URL afterwards.
