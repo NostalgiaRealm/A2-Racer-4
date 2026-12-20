@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Builds public/game/spel.wasm and spel.meta.json from the original spel.dat.
 
-Usage: tools/recomp/build.py [--out public/game] [--no-names]
+Usage: tools/recomp/build.py [--edition nl|de] [--out DIR] [--no-names]
 Needs capstone (the reverse-engineering Python environment has it).
 """
 import argparse
 import csv
+import hashlib
 import json
 import os
 import struct
@@ -13,7 +14,13 @@ import sys
 import time
 from collections import Counter
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+# The edition decides the input, its addresses and where the output goes: nl is A2 Racer 4 (this tree),
+# de is Autobahn Raser III, whose spel.dat, decompilation and recompiler config are under editions/de/.
+EDITION = 'de' if '--edition=de' in sys.argv or ('--edition' in sys.argv and sys.argv[sys.argv.index('--edition') + 1:][:1] == ['de']) else 'nl'
+os.environ['A2R4_EDITION'] = EDITION
+sys.path.insert(0, HERE)
 import recompile as R  # noqa: E402
 from recompile import (  # noqa: E402
     Image, Recompiler, Unsupported, FUNC_PARAMS, FUNC_RESULTS, LOCALS_DECL,
@@ -22,11 +29,16 @@ from recompile import (  # noqa: E402
 )
 from wasmgen import *  # noqa: E402,F403
 import lift as L  # noqa: E402
-import replacements as RP  # noqa: E402
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
-DEC = os.path.join(ROOT, 'original-game-decompiled')
+if EDITION == 'de':
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location('replacements', os.path.join(ROOT, 'editions/de/tools/recomp/replacements.py'))
+    RP = importlib.util.module_from_spec(_spec)
+    sys.modules['replacements'] = RP
+    _spec.loader.exec_module(RP)
+    DEC = os.path.join(ROOT, 'editions/de/original-game-decompiled')
+else:
+    import replacements as RP  # noqa: E402
+    DEC = os.path.join(ROOT, 'original-game-decompiled')
 
 MATH_IMPORTS = [
     ('sin', [F64], [F64]), ('cos', [F64], [F64]), ('tan', [F64], [F64]), ('atan2', [F64, F64], [F64]),
@@ -269,6 +281,8 @@ def owner_call_targets(rec):
     indirect call would find no entry in the code map.
     """
     found = []
+    if not RP.OWNER_CODE_VA:
+        return found
     a = RP.OWNER_CODE_VA
     while a < RP.OWNER_DATA_VA:
         i = rec.decode(a)
@@ -285,6 +299,17 @@ def build(args):
     img_path = os.path.join(DEC, 'original/install/spel.dat')
     img = Image(img_path)
     print('spel.dat sha256', img.sha256)
+    config = getattr(RP, 'CONFIG', None)
+    funcs_sha = None
+    if config:
+        # Addresses, hooks and patches in the config belong to one input: refuse any other spel.dat or function list.
+        want = config['inputs']
+        with open(os.path.join(DEC, 'decompiled/game__spel.dat/functions.csv'), 'rb') as f:
+            funcs_sha = hashlib.sha256(f.read()).hexdigest()
+        if img.sha256 != want['spel_dat_sha256'] or funcs_sha != want['functions_csv_sha256']:
+            raise SystemExit('spel.dat or functions.csv does not match %s: rebuild the config with derive_config.py' % RP.CONFIG_PATH)
+    if img.base + len(img.mem) > CODE_MAP:
+        raise SystemExit('image end %08x overlaps the code map at %08x' % (img.base + len(img.mem), CODE_MAP))
     owner_sites = RP.apply_patches(img)
     noreturn = set()
     with open(os.path.join(DEC, 'decompiled/game__spel.dat/noreturn_functions.csv')) as f:
@@ -298,7 +323,7 @@ def build(args):
     rec.extra_roots = list(RP.EXTRA_ROOTS) + owner_call_targets(rec)
     rec.ret_store_targets = RP.RET_STORE_TARGETS
     rec.splices = RP.OWNER_SPLICES
-    rec.ret_store_range = (RP.OWNER_CODE_VA, RP.OWNER_CODE_END)
+    rec.ret_store_range = (RP.OWNER_CODE_VA or 0, RP.OWNER_CODE_END or 0)
     rec.force_uses = RP.RESUME_ENTRIES
     rec.scan_entries()
     print('entries', len(rec.real_entries), 'address-taken', len(rec.address_taken), '%.1fs' % (time.time() - t0))
@@ -549,6 +574,13 @@ def build(args):
         'ownerFixes': {'version': RP.OWNER_FIXES_VERSION, 'labels': sorted(RP.OWNER_LABELS),
                        'sites': len(owner_sites)},
     }
+    if config:
+        head = {'source': meta.pop('source'), 'sha256': meta.pop('sha256'), 'edition': EDITION, 'build': config['build'],
+                'config': {'file': os.path.relpath(RP.CONFIG_PATH, ROOT),
+                           'sha256': hashlib.sha256(open(RP.CONFIG_PATH, 'rb').read()).hexdigest(),
+                           'functionsCsvSha256': funcs_sha},
+                'patches': [{'addr': '0x%08X' % a, 'bytes': n.hex()} for a, o, n in RP.PATCHES]}
+        meta = {**head, **meta}
     with open(os.path.join(args.out, 'spel.meta.json'), 'w') as f:
         json.dump(meta, f)
 
@@ -587,9 +619,14 @@ def build(args):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=os.path.join(ROOT, 'public', 'game'))
+    ap.add_argument('--edition', choices=('nl', 'de'), default='nl',
+                    help='nl: A2 Racer 4 (default), de: Autobahn Raser III from editions/de/')
+    ap.add_argument('--out', default=None, help='default public/game, or public/editions/de/game for de')
     ap.add_argument('--no-names', action='store_true')
     ap.add_argument('--no-ret-store', action='store_true')
     ap.add_argument('--fpu-pc', type=int, default=53, choices=(24, 53))
     ap.add_argument('--trace', default='', help='comma-separated function addresses that call env.trace on entry')
-    build(ap.parse_args())
+    args = ap.parse_args()
+    if args.out is None:
+        args.out = os.path.join(ROOT, 'public', 'game') if EDITION == 'nl' else os.path.join(ROOT, 'public', 'editions', 'de', 'game')
+    build(args)

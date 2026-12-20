@@ -79,7 +79,9 @@ TIB_BASE = 0x003F0000
 THUNK_BASE = 0x003F8000       # fake code addresses for host thunks, one per id
 N_THUNKS = 2048
 MAP_LO = THUNK_BASE
-CODE_MAP = 0x00760000         # u16 table index per byte of code address, from MAP_LO
+# u16 table index per byte of code address, from MAP_LO. Above the image's end: Autobahn's (the German
+# edition, editions/de/) ends at 0x7AD000, so its build puts the map higher. build.py sets A2R4_EDITION.
+CODE_MAP = 0x007B0000 if os.environ.get('A2R4_EDITION') == 'de' else 0x00760000
 HEAP_BASE = 0x00C00000
 MEM_PAGES = 4096              # 256 MB
 
@@ -381,6 +383,7 @@ class Recompiler:
         self.noreturn = set(noreturn)
         self.skip_names = skip_names
         self.replacements = replacements   # addr -> callable(rec, Code) or ('hook', name, pop)
+        self.eh_prolog = next((a for a, r in replacements.items() if r.get('name') == '__EH_prolog'), None)
         self.debug_ret = debug_ret
         self.ret_store_targets = set()
         # call site -> (start, end) of added code spliced into its caller instead of called.
@@ -866,7 +869,7 @@ class Recompiler:
                 w = set(state[a])
                 for i in b.insns:
                     if i.mn == 'call':
-                        if i.ops[0].type == X86_OP_IMM and (i.ops[0].imm & 0xFFFFFFFF) == 0x0055B39C:
+                        if i.ops[0].type == X86_OP_IMM and (i.ops[0].imm & 0xFFFFFFFF) == self.eh_prolog:
                             w.add(X86_REG_EBP)    # __EH_prolog sets the caller's ebp
                         continue
                     is_push = i.mn == 'push' and i.ops[0].type == X86_OP_REG
