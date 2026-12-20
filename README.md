@@ -1,6 +1,6 @@
 # A2 Racer 4 – De politie slaat terug! in the browser
 
-**Full functional parity testing against the original has not been run.** This port is not 100% checked. Earlier checks covered parts of the game only. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
+Tested: etappe 0 (Amsterdam) in headless Chromium, set against the original under Wine and Windows 98; other etappes have a boot check at most; the Linux package launched, and the Windows package under Wine in 1.2.3. Not tested: Firefox, WebKit, a real phone, Windows itself, macOS. Not every etappe was played through. Details: [what was checked](docs/validation.md), [feature status](docs/feature-parity.md).
 
 **Play it: <https://games.nostalgiarealm.com/a2racer4/>**
 
