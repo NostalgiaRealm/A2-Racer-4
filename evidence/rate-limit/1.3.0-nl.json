@@ -1,0 +1,52 @@
+{
+ "limit": 60,
+ "windowMs": 10000,
+ "retryAfter": 0,
+ "etappe": 0,
+ "car": 0,
+ "startS": 33,
+ "atStart": {
+  "requests": 157,
+  "refused": 33,
+  "archive": 35,
+  "peak": 60
+ },
+ "atEnd": {
+  "requests": 169,
+  "refused": 33,
+  "archive": 47,
+  "peak": 60
+ },
+ "checks": [
+  {
+   "name": "the race starts",
+   "ok": true,
+   "detail": "after 33.0 s"
+  },
+  {
+   "name": "the limit was reached",
+   "ok": true,
+   "detail": "33 of 157 requests refused"
+  },
+  {
+   "name": "the race still runs",
+   "ok": true,
+   "detail": "15 s later"
+  },
+  {
+   "name": "archive parts match the files",
+   "ok": true,
+   "detail": "37 parts, 0 wrong"
+  },
+  {
+   "name": "no synchronous reads",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "no errors on the page",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

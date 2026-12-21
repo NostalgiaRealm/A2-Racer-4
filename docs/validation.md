@@ -375,6 +375,36 @@ The export served without this project's server or the maintainer's site: the bu
 
 Not covered: HTTPS (the copy ran on plain HTTP on 127.0.0.1, which browsers treat as secure), a real web server such as Nginx or Apache, a host with a request limit (that is `tools/check-rate-limit.mjs`), Firefox and WebKit on the copy.
 
+### Website update 1.2.4 → 1.3.0 (staging), 2026-12-21
+
+The live 1.2.4 folder copied with its file times (`rsync -a` from the server: 775 files, `main.js` SHA-256 `73f1bf55…` equal to live, `spel.wasm` `ETag` `"6b22d207-630137"` equal to live), served by a stand-in for the live Nginx (HTTPS, `ETag` "mtime-size" in hex, `Last-Modified`, `Cache-Control: no-cache`, `304`, ranges with `If-Range`; no gzip, which the live server adds to text and wasm) at the real address, `https://games.nostalgiarealm.com/a2racer4/`, through a browser-only host mapping; its throwaway certificate trusted by SPKI, so the disk cache works as on the real site. Chromium 145.0.7632.6, persistent disposable profiles, real clicks and keys; races driven by the bot through the keyboard device at 8× (`?bot=1&speed=8` on the page address only). `node tools/check-upgrade.mjs`, `--old-main 73f1bf55ca8287c6 --new-main a8f99297ae9e3c91`. Evidence: `evidence/upgrade/staging-1.3.0/`, with the server log (`server-log.jsonl`).
+
+The switch: the deploy script's rsync with the fixed options (below), a dry run first. Changed existing files: `index.html`, `src/main.js`, `src/style.css`; 437 new files (the German edition, `editions/de/`, and the touch pictures); none removed. Afterwards every other 1.2.4 file had its time and size, so its `ETag`, unchanged.
+
+| Path | Before the switch | After |
+|---|---|---|
+| Returning player | 1.2.4, fresh profile: new player "Upgrade"; in a race, the gear: Renderschaal 145% by the arrow keys, the FPS counter on; Quick Race on Amsterdam to its results (37 ranges, all `206`); browser closed | Same profile, same address: 1.3.0 (`main.js` `a8f99297…`); the language chooser once, Nederlands; player "Upgrade" on the main screen, no new-player form; FPS kept, 145% read as the nearest stop, 1,5×, MSAA off. The Tour's first etappe (unvisited; Quick Race offers a new player only Amsterdam) to its results and the Qualify screen, sound running, 39 ranges, all `206`. Browser closed and opened: no chooser, the player and Tour place kept, the Tour to the Garage. 9 of 9, 0 page errors |
+| Open tab | 1.2.4, fresh profile: player "Tab", Quick Race on Amsterdam, back to the Dutch main screen; left open through the switch | Without a reload: still 1.2.4; the Tour's first etappe (unvisited) to its results, sound running, 68 requests (7 ranges, all `206` against the unchanged `ETag`), no request for `main.js` or `editions/`, no `404`. Closed and opened: 1.3.0, the chooser once (this profile never chose), the player "Tab" and Tour place kept, the Tour to the Garage; opened once more: no chooser. 0 page errors |
+| Clean control | — | 1.3.0, new profile: chooser, new player, Dutch Quick Race on Amsterdam to its results; then `?edition=de`: a German player of its own, Amsterdam to its results, sound running, 124 requests to `editions/de/`, 111 ranges, all `206`. 5 of 5, 0 page errors |
+| Same bytes, new validators | `rcs.img` touched on staging after the switch (SHA-256 unchanged, `ETag` `"6b22d207-6cf1710"` → `"6b2931ed-6cf1710"`) | The clean profile, which had raced on 1.3.0: Amsterdam to its results, 37 ranges, 0 with `If-Range`, 37 exact `206`, no `200` to a range |
+
+Server log over the whole rehearsal (2,956 requests): 404 Range requests, 397 answered with an exact `206` (`Content-Range` and length equal to the range asked), 7 revalidated with `304` (5 of them the intro film's own `bytes=0-`); no `200` to a Range request; every `If-Range` matched the current `ETag`; no `404`. 7 `rcs.img` answers were cut off by the browser, all when a profile closed during a background read.
+
+Found and fixed on the way ([host: A range read after the site's update](parity/host.md#files-and-the-virtual-file-system)): the first switch used the deploy's old `rsync -a`, which gave all 772 unchanged files new times and so new `ETag`s; 1.2.4 reads its cached ranges with `If-Range` (71 of 95 ranges in one session), which after such a deploy gets the whole 114 MB archive. `tools/deploy-website.sh` now uses `rsync -rlp` (no `-t`), and 1.3.0 reads ranges past the HTTP cache. The rehearsal above was then run again from the 1.2.4 state.
+
+Not covered here: the live switch (below, once deployed), Firefox and WebKit, gzip as the live server sends it.
+
+### Request limits, 1.3.0
+
+`node tools/check-rate-limit.mjs` on the release bundle, Amsterdam, car 0, a local server that answers 429 past 60 requests in 10 s (`evidence/rate-limit/1.3.0-*.json`):
+
+| Edition | Without a limit | 60 per 10 s |
+|---|---|---|
+| Dutch | 135 requests by the race's 15th second, as in 1.2.4 | starts after 33.0 s, 33 of 157 refused; archive parts equal to the file, 0 synchronous reads, 0 errors |
+| German | 209 requests: its archive is read from the Dutch `rcs.img` and its own `rcs.img.own` | starts after 48.3 s, 59 of 247 refused; 47 parts equal to the German archive, 0 synchronous reads, 0 errors |
+
+The check compared German reads with the Dutch `rcs.img` until this release and reported 45 wrong parts; it now compares them with the German archive that `npm ci` restores into `editions/de/prepared/game/`.
+
 ### Live site
 
 Run on 2026-11-01 from this machine against <https://games.nostalgiarealm.com/a2racer4/>, on the build of tag `v1.0.0`. The server's files have the same tree hash as `dist/`. This covers the server and the build, from a desktop browser on the server's own network. It does not say how fast the game loads for a player elsewhere.

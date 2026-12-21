@@ -52,6 +52,20 @@ ssh -t Debian 'sudo bash /home/rick/a2racer4-upload/server-setup-website.sh --fr
 
 To remove the game: restore that backup or delete the `a2racer4` locations, reload Nginx, and delete the web folder.
 
+## The old Autobahn Raser III address
+
+The separate German port at `/autobahnraser3/` is now this port's German edition. Once a release with both editions is live at `/a2racer4/`, send its page there:
+
+```bash
+scp tools/server-redirect-autobahnraser3.sh Debian:
+```
+
+```bash
+ssh -t Debian 'sudo bash server-redirect-autobahnraser3.sh'
+```
+
+`/autobahnraser3`, `/autobahnraser3/` and `/autobahnraser3/index.html` then answer 301 with `/a2racer4/?edition=de`. The old port's other files stay served, so a tab still open on it keeps working. German saves and settings come along without a step: same host name, and the port keeps their old names (`autobahnraser3`). The script refuses to run while `/a2racer4/editions/de/assets.json` is missing, backs up the site as `games.nostalgiarealm.com.bak-<date>-autobahnraser3-redirect`, and restores that backup if `nginx -t` fails. Remove the old folder only after open tabs have had time to close.
+
 ## Other hosts
 
 The complete browser game, both editions, is one folder of static files. A copy on another website runs on its own: it loads every file from that site, keeps its saves in the visitor's browser for that site, and needs no service, account or token of the maintainer, and no CD.

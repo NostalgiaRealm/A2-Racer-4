@@ -11,7 +11,7 @@ import { openSync, readSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { ed } from './edition-url.mjs';
+import { ed, EDITION } from './edition-url.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = (name, def) => {
@@ -59,6 +59,8 @@ const check = (name, ok, detail = '') => {
   checks.push({ name, ok: !!ok, detail: String(detail) });
   console.log(ok ? 'ok  ' : 'FAIL', name, detail);
 };
+// The archive as the edition reads it: the German rcs.img whole is the one npm ci restores into editions/de/prepared/.
+const GAME_FILES = EDITION === 'de' ? 'editions/de/prepared/game' : 'public/assets/game';
 let failed = true;
 try {
   const page = await browser.newPage();
@@ -91,7 +93,7 @@ try {
     const { createHash } = await import('node:crypto');
     const wrong = spans.out.filter((s) => {
       const b = Buffer.alloc(s.length);
-      readSync(openSync(join(ROOT, 'public/assets/game', s.name), 'r'), b, 0, s.length, s.start);
+      readSync(openSync(join(ROOT, GAME_FILES, s.name), 'r'), b, 0, s.length, s.start);
       return s.length === 0 || [...createHash('sha256').update(b).digest()].join() !== s.hash;
     });
     check('archive parts match the files', spans.out.length > 0 && wrong.length === 0, `${spans.out.length} parts, ${wrong.length} wrong`);

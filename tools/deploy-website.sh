@@ -43,8 +43,10 @@ du -sh dist | cut -f1 | sed 's/^/   size: /'
 echo "== Uploading to $host:$dest/${dry:+ (dry run)}"
 if [ -n "$dry" ]; then report=(--dry-run --itemize-changes --info=stats1)
 else report=(--info=progress2,stats1); fi
-# Every build stamps dist/ with new file times, so compare contents instead.
-rsync -az --checksum --no-owner --no-group --delete-delay --delay-updates --chmod=D755,F644 --mkpath "${report[@]}" dist/ "$host:$dest/"
+# Every build stamps dist/ with new file times, so compare contents instead, and leave the times of
+# files with the same bytes alone (no -t): Nginx makes ETag and Last-Modified from them, and a new
+# ETag on the same bytes turns a cached range read of an open tab into a download of the whole file.
+rsync -rlpz --checksum --no-owner --no-group --delete-delay --delay-updates --chmod=D755,F644 --mkpath "${report[@]}" dist/ "$host:$dest/"
 
 if [ -n "$dry" ] || [ -z "$url" ]; then exit 0; fi
 echo "== Checking $url"

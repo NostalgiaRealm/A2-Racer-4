@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The non-desktop release assets, from the committed tree, into release/<version>/:
-//   -source.tar.gz                 the commit without original-game-decompiled/
+//   -source.tar.gz                 the commit without original-game-decompiled/ and the German one,
+//                                  editions/de/original-game-decompiled/ (published with Autobahn Raser III 1.0.0)
 //   -original-game-decompiled.tar.gz, .manifest.json, .sha256, only with --decompile
 //                                  the committed decompile plus the whole rcs.img. Make it only when
 //                                  original-game-decompiled/ changed: releases point to the last one
@@ -54,7 +55,7 @@ if (sh('git', ['status', '--porcelain']).trim() && ref === 'HEAD') throw new Err
 {
   const file = join(out, `${prefix}-source.tar.gz`);
   const tar = join(out, `${prefix}-source.tar`);
-  must('git', ['archive', '--format=tar', `--prefix=${prefix}/`, '-o', tar, ref, '--', '.', ':(exclude)original-game-decompiled']);
+  must('git', ['archive', '--format=tar', `--prefix=${prefix}/`, '-o', tar, ref, '--', '.', ':(exclude)original-game-decompiled', ':(exclude)editions/de/original-game-decompiled']);
   rmSync(file, { force: true });
   must('pigz', ['-9', '-n', tar]);
   if (!existsSync(file)) throw new Error('source archive missing');

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 — 2026-12-21
+
+The German edition, Autobahn Raser III, joins this port; MSAA and a wider render scale for the 3D view. [Release notes](docs/releases/1.3.0.md).
 
 ### Added
 
@@ -13,6 +15,7 @@
 
 ### Fixed
 
+- Web version: after an update of the site, a race read the browser had partly cached could download the whole race archive, 114 MB, instead of a part of a few hundred KB. The browser asked with the cached part's `ETag`, and each update gave every file a new one, even files whose bytes stayed the same. Range reads now skip the browser's HTTP cache, and `tools/deploy-website.sh` leaves unchanged files, and so their `ETag`s, alone.
 - A player made at the first start could be gone after the browser was closed right away: the next start asked for a new name. The game now records the new or chosen player at once, not only when the page closes.
 
 ### Changed

@@ -17,6 +17,8 @@ function syncRange(url, start, length) {
   const x = syncGet(url, (request) => {
     request.overrideMimeType('text/plain; charset=x-user-defined');
     request.setRequestHeader('Range', `bytes=${start}-${start + length - 1}`);
+    // Past the browser's HTTP cache, as fetchRange below.
+    request.setRequestHeader('Cache-Control', 'no-cache');
   });
   const s = x.responseText;
   // The server ignored the range: use the part we asked for.
@@ -26,8 +28,14 @@ function syncRange(url, start, length) {
   return out;
 }
 
+/**
+ * Range reads skip the browser's HTTP cache. From a cached part it would ask with If-Range and the
+ * part's ETag; once the server's ETag differs (new file times on the same bytes, a restored backup)
+ * the answer is the whole file, 114 MB for rcs.img, for a read of a few hundred KB. The files are
+ * no-cache, so the cache only revalidated these parts anyway. docs/parity/host.md.
+ */
 async function fetchRange(url, start, length, how) {
-  const r = await fetchOk(url, { headers: { Range: `bytes=${start}-${start + length - 1}` } }, how);
+  const r = await fetchOk(url, { cache: 'no-store', headers: { Range: `bytes=${start}-${start + length - 1}` } }, how);
   if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
   // The server ignored the range: use the part we asked for.
   const all = new Uint8Array(await r.arrayBuffer());
