@@ -404,6 +404,12 @@ The same steps on <https://games.nostalgiarealm.com/a2racer4/>, without a host m
 
 The live server's log was not read; the validator change on the same bytes was tested on staging only.
 
+### The old Autobahn Raser III address, 2026-12-21
+
+`tools/server-redirect-autobahnraser3.sh` ran on the server at 16:05 CET (backup `games.nostalgiarealm.com.bak-2026-12-21-160529-autobahnraser3-redirect`, `nginx -t` passed). Its own check asked right after the reload, still met an old worker and reported `301` to `/autobahnraser3/`; the check now asks again for up to 20 s. Read afterwards with curl: `/autobahnraser3`, `/autobahnraser3/`, `/autobahnraser3/index.html` and `/autobahnraser3/?x=1` answer `301` to `https://games.nostalgiarealm.com/a2racer4/?edition=de`; `/autobahnraser3/src/main.js` still `200` for open tabs; following the redirect ends on `/a2racer4/?edition=de` with `200`.
+
+German saves across it, on staging (the live `/autobahnraser3/` folder, `main.js` `7511c4f3…` equal to live, and the 1.3.0 folder side by side at the real address through a host mapping, `evidence/upgrade/staging-ar3-redirect/`, scripts beside the evidence): a fresh profile played the separate port at `/autobahnraser3/`, made player "Altspieler", set the FPS counter and raced Amsterdam to its results; then the redirect was switched on. The same profile at `/autobahnraser3/` landed on `/a2racer4/?edition=de` in German without the chooser, and the main screen had "Altspieler" with the same money and the FPS counter on. 0 page errors. Not tested live: a real player's save.
+
 ### Request limits, 1.3.0
 
 `node tools/check-rate-limit.mjs` on the release bundle, Amsterdam, car 0, a local server that answers 429 past 60 requests in 10 s (`evidence/rate-limit/1.3.0-*.json`):

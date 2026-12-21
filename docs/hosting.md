@@ -54,7 +54,7 @@ To remove the game: restore that backup or delete the `a2racer4` locations, relo
 
 ## The old Autobahn Raser III address
 
-The separate German port at `/autobahnraser3/` is now this port's German edition. Once a release with both editions is live at `/a2racer4/`, send its page there:
+The separate German port at `/autobahnraser3/` is now this port's German edition. Since 2026-12-21 (1.3.0) its page sends visitors there; this is how it was done:
 
 ```bash
 scp tools/server-redirect-autobahnraser3.sh Debian:

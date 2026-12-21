@@ -1,0 +1,32 @@
+{
+ "step": "old",
+ "results": [
+  {
+   "name": "old Autobahn Raser III port: new player, Amsterdam to its results, FPS counter on",
+   "ok": true,
+   "info": {
+    "p": {
+     "name": "Altspieler",
+     "euro": 0,
+     "trackToDrive": 0
+    },
+    "lang": "de",
+    "settings": {
+     "resolution": "auto",
+     "renderScale": 100,
+     "volume": 100,
+     "showFps": true,
+     "fullscreen": true,
+     "touch": "auto",
+     "deadzone": 0.18
+    },
+    "url": "https://games.nostalgiarealm.com/autobahnraser3/?bot=1&speed=8"
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ]
+}

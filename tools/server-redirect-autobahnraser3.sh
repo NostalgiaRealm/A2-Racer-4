@@ -58,8 +58,13 @@ EOF
 fi
 
 echo "== Checking"
+# A reload lets the old workers finish first: ask again for up to 20 s.
 for p in /autobahnraser3 /autobahnraser3/ /autobahnraser3/index.html; do
-  got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 30 "$url$p")
+  for try in $(seq 1 20); do
+    got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 30 "$url$p")
+    [ "$got" = "301 $url$target" ] && break
+    sleep 1
+  done
   echo "   $p -> $got"
   [ "$got" = "301 $url$target" ] || { echo "   unexpected answer" >&2; exit 1; }
 done

@@ -1,0 +1,37 @@
+{
+ "step": "after",
+ "results": [
+  {
+   "name": "the old address lands on the German edition of A2 Racer 4, without the chooser",
+   "ok": true,
+   "info": {
+    "url": "https://games.nostalgiarealm.com/a2racer4/?edition=de",
+    "lang": "de",
+    "f0": "menu"
+   }
+  },
+  {
+   "name": "the old port's German player and setting are there",
+   "ok": true,
+   "info": {
+    "f": "TfrmMainScreen",
+    "p": {
+     "name": "Altspieler",
+     "euro": 0,
+     "trackToDrive": 0
+    },
+    "before": {
+     "name": "Altspieler",
+     "euro": 0,
+     "trackToDrive": 0
+    },
+    "fps": true
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ]
+}
