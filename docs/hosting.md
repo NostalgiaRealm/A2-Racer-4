@@ -64,7 +64,7 @@ scp tools/server-redirect-autobahnraser3.sh Debian:
 ssh -t Debian 'sudo bash server-redirect-autobahnraser3.sh'
 ```
 
-`/autobahnraser3`, `/autobahnraser3/` and `/autobahnraser3/index.html` then answer 301 with `/a2racer4/?edition=de`. The old port's other files stay served, so a tab still open on it keeps working. German saves and settings come along without a step: same host name, and the port keeps their old names (`autobahnraser3`). The script refuses to run while `/a2racer4/editions/de/assets.json` is missing, backs up the site as `games.nostalgiarealm.com.bak-<date>-autobahnraser3-redirect`, and restores that backup if `nginx -t` fails. Remove the old folder only after open tabs have had time to close.
+`/autobahnraser3`, `/autobahnraser3/` and `/autobahnraser3/index.html` then answer 301 with `/a2racer4/?edition=de`. The old port's other files stay served, so a tab still open on it keeps working. German saves and settings come along without a step: same host name, and the port keeps their old names (`autobahnraser3`). The script refuses to run while `/a2racer4/editions/de/assets.json` is missing, backs up the site as `games.nostalgiarealm.com.bak-<date>-autobahnraser3-redirect`, and restores that backup if `nginx -t` fails. The old folder's files were removed the same day (2026-12-21, on Rick's word); other `/autobahnraser3/` addresses now answer 404, so a tab still open on the old port could no longer load new files. The empty folder itself stays until removed with sudo, since `/var/www/games.nostalgiarealm.com` belongs to root. The old build can be rebuilt from the archived Autobahn Raser III repository (v1.0.1).
 
 ## Other hosts
 
