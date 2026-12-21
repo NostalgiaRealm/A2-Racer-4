@@ -622,7 +622,7 @@ From `static.ini`. n is the static index that selects art and voices, IndexInGam
 | `[OrdinalNumbers]` 1e..5e | M:0x499f80 | yes (menu port) | form check |  |
 | `[ERRORSTRINGS]` | menu.ini; M:0x4a7568 | yes (menu port) | form check | `errorString` in `group-dialogs.js`: `errormessage` without its Davi-Service line, `close`, `ignore`. `startservice` and `servicenotfound` go with Davi-Service |
 | Port: a key held since the race presses nothing until a new key | S:0x43ac80; input.md C12 | yes (menu port) | checked on Amsterdam: check-race-ui | `RaceRunner.endWait` waits for Esc, Enter and Space to be up, with a 5 s limit the original lacks. `MenuRuntime.staleRepeat`. `game over: Enter ends it, the race waits for its release, and the menu ignores repeats` reads the state only; a one-off script with synthetic keydowns saw repeats do nothing on `TfrmHighScoreDlg` and `TfrmCloseDlg`, and a new press count |
-| Hammer Fat font | menu-forms.md S.7 | n/a | not verified | No label uses it in the original |
+| Hammer Fat font | menu-forms.md S.7 | yes (port's chooser only) | fix check: check-edition-chooser | No label uses it in the original. `tools/prepare-assets.py` takes it from form `TDATA`, `MenuFont1.Data` (38,784 bytes, sha256 `0199b0a9…`, the same in both editions' `menu.exe`; source path `D:\aCop\source\Fonts\Hamrfat.ttf`) to `assets/menu/hammerfat.ttf`. The port's edition chooser sets its text in it, the title slanted as the menu's titles in the art. Same glyphs as a separate `Hammer Fat.ttf` of 58,833 bytes the owner had |
 
 ## Menu sounds
 

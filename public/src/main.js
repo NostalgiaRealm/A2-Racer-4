@@ -20,6 +20,12 @@ function initial() {
   if (typeof location === "undefined") return "nl";
   const asked = new URLSearchParams(location.search).get("edition");
   if (asked in EDITIONS) return asked;
+  try {
+    const next = sessionStorage.getItem(NEXT_KEY);
+    sessionStorage.removeItem(NEXT_KEY);
+    if (next in EDITIONS) return next;
+  } catch {
+  }
   return null;
 }
 function at(nl) {
@@ -72,14 +78,19 @@ function applyPage(doc = document) {
 }
 function switchTo(id) {
   choose(id);
+  try {
+    sessionStorage.setItem(NEXT_KEY, id);
+  } catch {
+  }
   const url2 = new URL(location.href);
   url2.searchParams.delete("edition");
   location.href = url2.toString();
 }
-var CHOICE_KEY, DE_ADDR, NL, DE, EDITIONS, edition, assetMap, L;
+var CHOICE_KEY, NEXT_KEY, DE_ADDR, NL, DE, EDITIONS, first, edition, assetMap, L;
 var init_edition = __esm({
   "source/edition.js"() {
     CHOICE_KEY = "a2racer4.edition";
+    NEXT_KEY = "a2racer4.edition.next";
     DE_ADDR = {
       // race.js: entry points
       4555376: 4556624,
@@ -259,7 +270,8 @@ var init_edition = __esm({
       }
     };
     EDITIONS = { nl: NL, de: DE };
-    edition = { ...EDITIONS[initial() || "nl"], chosen: initial() !== null };
+    first = initial();
+    edition = { ...EDITIONS[first || "nl"], chosen: first !== null };
     assetMap = null;
     L = (nl, de) => edition.id === "de" ? de : nl;
   }
@@ -35421,9 +35433,9 @@ async function loadTga(form, box, name) {
 }
 async function trackIndicator(form) {
   const image = await form.rt.assets.image("butbigci.tga");
-  const first = form.lblAncTrackInd00;
+  const first2 = form.lblAncTrackInd00;
   const count = form.rt.data.static.tour.trackCount;
-  return new StatusIndicator(form, image, count, first.x, first.y, form.lblAncTrackInd01.x - first.x);
+  return new StatusIndicator(form, image, count, first2.x, first2.y, form.lblAncTrackInd01.x - first2.x);
 }
 var two, StatusIndicator, CharacterStats, Slideshow, TfrmIntro, NOTE_INTERNET, TfrmMainScreen, TfrmDifficulty, TfrmQuickRace, TfrmCurrentChar, TfrmCharacter, TfrmTrack, TfrmTrackIntro;
 var init_group_main = __esm({
@@ -35452,10 +35464,10 @@ var init_group_main = __esm({
     CharacterStats = class _CharacterStats {
       static async create(form) {
         const image = await form.rt.assets.image("klrondje.tga");
-        const first = form.lblAncInd00;
-        const dx = form.lblAncInd01.x - first.x;
-        const dy = form.lblAncInd10.y - first.y;
-        const row = (r) => new StatusIndicator(form, image, 9, first.x, first.y + dy * r, dx);
+        const first2 = form.lblAncInd00;
+        const dx = form.lblAncInd01.x - first2.x;
+        const dy = form.lblAncInd10.y - first2.y;
+        const row = (r) => new StatusIndicator(form, image, 9, first2.x, first2.y + dy * r, dx);
         const stats = new _CharacterStats();
         stats.speed = row(0);
         stats.accell = row(1);
@@ -35883,8 +35895,8 @@ var init_group_main = __esm({
         const track = d.player.tourTrack;
         this.imgItem.visible = !track.isChase;
         this.imgShadow.visible = track.isChase;
-        const first = this.lblAncTrackInd00;
-        this.imgFocus.x = first.x + (this.lblAncTrackInd01.x - first.x) * pos;
+        const first2 = this.lblAncTrackInd00;
+        this.imgFocus.x = first2.x + (this.lblAncTrackInd01.x - first2.x) * pos;
         if (!this.soundTimer) this.soundTimer = this.setTimer(this.tmrSound.interval, () => this.tmrSoundTimer());
         await Promise.all([loadTga(this, this.imgTrackName, "trname" + two(track.indexInGame)), this.slideshow.restart()]);
       }
@@ -40019,32 +40031,35 @@ init_edition();
 // source/ui/edition-chooser.js
 init_edition();
 var CARDS = [
-  { id: "nl", art: "assets/loading/e00.png", note: "Nederlandse versie" },
-  { id: "de", art: "editions/de/assets/loading/e00.png", note: "Deutsche Version" }
+  { id: "nl", art: "assets/menu/qr_ch06.png", note: "Nederlandse versie", siren: ["63%", "20%"] },
+  { id: "de", art: "editions/de/assets/menu/qr_ch06.png", note: "Deutsche Version", siren: ["59%", "17%"] }
 ];
-function chooseEdition(root = document.body) {
+function chooseEdition(root = document.body, preferred = null) {
   return new Promise((resolve) => {
     const box = document.createElement("div");
     box.id = "edition-chooser";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-labelledby", "edition-chooser-title");
-    box.innerHTML = `<h1 id="edition-chooser-title">Kies je taal \xB7 Sprache w\xE4hlen</h1><div class="edition-cards"></div>`;
+    box.innerHTML = `<div class="edition-stage"><img class="edition-start" alt="" draggable="false" src="assets/menu/quick.png"><h1 id="edition-chooser-title">Kies je taal \xB7 Sprache w\xE4hlen</h1><div class="edition-cards"></div></div>`;
     const list = box.querySelector(".edition-cards");
     const buttons = CARDS.map((c, i) => {
       const e = EDITIONS[c.id];
       const b = document.createElement("button");
       b.className = "edition-card";
       b.lang = e.lang;
-      b.innerHTML = `<img alt="" draggable="false"><strong></strong><span></span>`;
+      b.style.setProperty("--sx", c.siren[0]);
+      b.style.setProperty("--sy", c.siren[1]);
+      b.innerHTML = `<span class="edition-car"><img alt="" draggable="false"><i class="edition-siren"></i></span><span class="edition-plate"><strong></strong><span></span></span>`;
       b.querySelector("img").src = c.art;
       b.querySelector("strong").textContent = e.fullTitle;
-      b.querySelector("span").textContent = `${e.language} \xB7 ${c.note}`;
+      b.querySelector(".edition-plate span").textContent = `${e.language} \xB7 ${c.note}`;
       b.addEventListener("click", () => done(c.id));
       b.addEventListener("focus", () => focus = i);
+      b.addEventListener("pointerenter", () => b.focus({ preventScroll: true }));
       list.append(b);
       return b;
     });
-    let focus = 0;
+    let focus = Math.max(0, CARDS.findIndex((c) => c.id === preferred));
     let finished = false;
     const move = (d) => {
       focus = (focus + d + buttons.length) % buttons.length;
@@ -40076,19 +40091,21 @@ function chooseEdition(root = document.body) {
       box.remove();
       resolve(id);
     }
-    root.append(box);
-    buttons[0].focus();
-    requestAnimationFrame(poll);
+    const shown = Promise.race([document.fonts?.load("1em 'Hammer Fat'"), new Promise((r) => setTimeout(r, 1e3))]);
+    shown.catch(() => {
+    }).then(() => {
+      if (finished) return;
+      root.append(box);
+      buttons[focus].focus();
+      requestAnimationFrame(poll);
+    });
   });
 }
 
 // source/main.js
 init_fetch_retry();
 async function main() {
-  if (!edition.chosen) {
-    const stored = storedChoice();
-    choose(stored || await chooseEdition());
-  }
+  if (!edition.chosen) choose(await chooseEdition(document.body, storedChoice()));
   applyPage();
   await prepare(async (url2) => (await fetchOk(url2)).json());
   const { App: App2 } = await Promise.resolve().then(() => (init_app(), app_exports));

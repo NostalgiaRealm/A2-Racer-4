@@ -1,6 +1,6 @@
 # Autobahn Raser III – Die Polizei schlägt zurück!, the German edition
 
-Since 2026-12-20 the German edition is part of the A2 Racer 4 port: one site, one set of downloads, and a choice of language before play. Players pick *Deutsch* on the first page, or later in Options, tab Browser. How the two editions share code and files: the port's [README](../../README.md) and [AGENTS.md](../../AGENTS.md). Old saves of the separate German port on games.nostalgiarealm.com stay readable: the German edition keeps their storage names.
+Since 2026-12-20 the German edition is part of the A2 Racer 4 port: one site, one set of downloads, and a choice of language before play. Players pick *Deutsch* on the first page, which asks on every visit, or later in Options, tab Browser. How the two editions share code and files: the port's [README](../../README.md) and [AGENTS.md](../../AGENTS.md). Old saves of the separate German port on games.nostalgiarealm.com stay readable: the German edition keeps their storage names.
 
 This folder holds what is the German edition's own:
 

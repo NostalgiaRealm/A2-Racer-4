@@ -423,6 +423,22 @@ Later that day the old folder's files were removed: `/autobahnraser3/src/main.js
 
 The check compared German reads with the Dutch `rcs.img` until this release and reported 45 wrong parts; it now compares them with the German archive that `npm ci` restores into `editions/de/prepared/game/`.
 
+### Release 1.3.1, 2026-12-22
+
+The chooser on every visit, in the game's art and the Hammer Fat font of `menu.exe`. Under a load average of 12 to 34 from other jobs, local server on port 4377, both editions unless noted.
+
+| Check | Result |
+|---|---|
+| `npm run test:headless` | Ran, 300 ticks each |
+| `tools/check-race-ui.mjs` | 78 of 78 in each edition |
+| `tools/check-new-player-close.mjs`, `check-touch-labels.mjs`, `check-phone-flow.mjs` | 2 of 2; ran; 7 of 7 |
+| `tools/check-edition-chooser.mjs`, new | 10 of 10 (`evidence/edition-chooser/`); the look in Chromium at five sizes, Firefox and WebKit by screenshot (`evidence/edition-chooser/look/`) |
+| `tools/check-representative.mjs` | 9 of 9 in each edition. First runs: the Dutch one ended on a refused screenshot of the chooser (now tried again; the chooser's backdrop no longer runs a live blur), and the held "lose" race qualified (Dutch third in 775.7 s, German third too) because the bot's throttle stayed down and a busy machine played too few ticks in 8 real seconds; the hold now counts 16 seconds' worth of ticks with every key let go |
+| `tools/check-engines.mjs`, new, Firefox and WebKit | 8 of 8: each chooser card to the intro, Amsterdam driving at 18 to 22 m/s with sound running, 0 errors (`evidence/engines/`) |
+| `tools/check-android.mjs`, emulator, Android 16, Chrome 158 | 9 of 9 (`evidence/android/1.3.1/`). Chrome's data on the emulator had been reset and showed its first-run sign-in screen; the `--disable-fre` flag file was put back (`/data/local/tmp/chrome-command-line`), nothing signed in or accepted |
+
+Not run, at the owner's request: the other etappes, the packages started, the website update rehearsal and the live switch check, the request limit, the speed check.
+
 ### Live site
 
 Run on 2026-11-01 from this machine against <https://games.nostalgiarealm.com/a2racer4/>, on the build of tag `v1.0.0`. The server's files have the same tree hash as `dist/`. This covers the server and the build, from a desktop browser on the server's own network. It does not say how fast the game loads for a player elsewhere.

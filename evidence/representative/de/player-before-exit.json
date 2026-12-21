@@ -1,8 +1,8 @@
 {
  "name": "Testrijder",
- "euro": 5600,
+ "euro": 3050,
  "trackToDrive": 7,
  "tourTrack": 7,
  "reached": 0,
- "resultEuro": 5600
+ "resultEuro": 3050
 }

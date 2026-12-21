@@ -208,13 +208,19 @@ def dfm_binary(data, owner, prop):
 
 
 def prepare_menu_embedded(out, index, asset_map):
-    """What menu.exe keeps in its form resources, not in MenuRcs: the button and slider sounds, and
-    the picture of gdfBtnMS that only the TfrmCharacter easter egg shows."""
+    """What menu.exe keeps in its form resources, not in MenuRcs: the button and slider sounds, the
+    picture of gdfBtnMS that only the TfrmCharacter easter egg shows, and the Hammer Fat font of
+    MenuFont1 (TDaviEmbeddedFont, from D:\\aCop\\source\\Fonts\\Hamrfat.ttf), which no original label
+    uses: the port's edition chooser sets its text in it."""
     res = os.path.join(DEC, 'decompiled', 'game__menu.exe', 'resources', 'RCDATA')
     for resource, owner, prop, name in (('TDATA', 'wavBtnDown', 'WavFileData', 'start.wav'),
                                         ('TFRMOPTIONS', 'wavIrritatingAsHell', 'WavFileData', 'trin.wav'),
-                                        ('TDATA', 'gdfBtnMS', 'DisabledLink.TDIB', 'm018.bmp')):
+                                        ('TDATA', 'gdfBtnMS', 'DisabledLink.TDIB', 'm018.bmp'),
+                                        ('TDATA', 'MenuFont1', 'Data', 'hammerfat.ttf')):
         d = dfm_binary(open(os.path.join(res, f'RCDATA_{resource}_0.dfm.bin'), 'rb').read(), owner, prop)
+        if name.endswith('.ttf'):
+            # TDaviEmbeddedFont streams its own length before the font.
+            d = d[4:4 + struct.unpack_from('<I', d)[0]]
         base, ext = os.path.splitext(name)
         dst_name = base + '_b.png' if ext == '.bmp' else name
         with open(os.path.join(out, dst_name), 'wb') as f:

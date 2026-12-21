@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.1 — 2026-12-22
+
+The language chooser asks on every visit and is set in the game's own art and font. [Release notes](docs/releases/1.3.1.md).
+
+### Changed
+
+- The language chooser asks on every visit, as Laura's Happy Adventures does, with the last choice picked in advance; Enter or A takes it. Until now the first choice was remembered and later visits went straight into that edition, so going back from German to Dutch needed Options, Geavanceerd, tab Browser. An address with `?edition=` (the old `/autobahnraser3` link) and that switch in Options still go straight in. Check: `tools/check-edition-chooser.mjs`.
+- The chooser is set in the game's own art, as in Laura's Happy Adventures: the menu screens' stripes, the race start from the Quick Race menu, and each edition as its own police car (the Dutch POLITIE car, the German POLIZEI one) that drives in and flashes its siren when picked. Its text is in Hammer Fat, the font of the menu's titles, taken from `menu.exe` where the game embeds it. Mouse, touch, keyboard and gamepad as before; portrait screens stack the cars.
+
+### Checks
+
+- `tools/check-edition-chooser.mjs` (the chooser on every visit, the Options switch) and `tools/check-engines.mjs` (Firefox and WebKit, both editions, chooser to a race) are new.
+- `tools/check-representative.mjs`: the "lose" race holds the car on the grid in game ticks with every key let go, for 16 seconds' worth; on a busy machine the old hold of 8 real seconds left the bot's throttle down and the car qualified. A refused screenshot is tried once more instead of ending the run.
+- `tools/check-upgrade.mjs` works with 1.3.0 as the old build (its render scale in 0.25× steps, MSAA) and expects the chooser on every visit.
+
 ## 1.3.0 — 2026-12-21
 
 The German edition, Autobahn Raser III, joins this port; MSAA and a wider render scale for the 3D view. [Release notes](docs/releases/1.3.0.md).

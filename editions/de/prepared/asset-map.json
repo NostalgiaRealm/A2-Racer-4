@@ -399,6 +399,7 @@
 "menu/error_icon.png": "menu.exe form TFRMEXCEPTION2, imgError.Picture.Data",
 "menu/focus.png": "MenuRcs member focus.tga",
 "menu/garage_b.png": "MenuRcs member garage.bmp",
+"menu/hammerfat.ttf": "menu.exe form TDATA, MenuFont1.Data",
 "menu/hard_do.png": "MenuRcs member hard_do.tga",
 "menu/hard_hi.png": "MenuRcs member hard_hi.tga",
 "menu/hard_re_b.png": "MenuRcs member hard_re.bmp",

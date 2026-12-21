@@ -1,0 +1,71 @@
+{
+ "base": "http://127.0.0.1:4377/",
+ "results": [
+  {
+   "name": "fresh profile: the chooser, Nederlands picked in advance",
+   "ok": true,
+   "info": {
+    "first": "chooser",
+    "focused": "nl"
+   }
+  },
+  {
+   "name": "a click on Deutsch opens the German edition",
+   "ok": true
+  },
+  {
+   "name": "next visit: the chooser asks again, Deutsch picked in advance",
+   "ok": true,
+   "info": {
+    "first": "chooser",
+    "focused": "de"
+   }
+  },
+  {
+   "name": "a click on Nederlands opens the Dutch edition",
+   "ok": true
+  },
+  {
+   "name": "a reload asks again, Nederlands picked in advance",
+   "ok": true,
+   "info": {
+    "first": "chooser",
+    "focused": "nl"
+   }
+  },
+  {
+   "name": "Enter takes the card picked in advance",
+   "ok": true
+  },
+  {
+   "name": "?edition=de goes straight into the German edition",
+   "ok": true,
+   "info": {
+    "first": "menu",
+    "focused": null
+   }
+  },
+  {
+   "name": "Options, tab Browser, Deutsch: the page opens anew in German without the chooser",
+   "ok": true,
+   "info": {
+    "first": "menu",
+    "focused": null,
+    "url": "http://127.0.0.1:4377/?form=TfrmDisplaySettings"
+   }
+  },
+  {
+   "name": "the visit after the switch asks again, Deutsch picked in advance",
+   "ok": true,
+   "info": {
+    "first": "chooser",
+    "focused": "de"
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ]
+}

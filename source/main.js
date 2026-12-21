@@ -5,10 +5,9 @@ import { chooseEdition } from './ui/edition-chooser.js';
 import { fetchOk } from './fetch-retry.js';
 
 async function main() {
-  if (!edition.chosen) {
-    const stored = storedChoice();
-    choose(stored || (await chooseEdition()));
-  }
+  // Every visit asks, as Laura's Happy Adventures does, so another edition is one click away; the
+  // last choice is picked in advance. `?edition=` and Options' switch go straight in.
+  if (!edition.chosen) choose(await chooseEdition(document.body, storedChoice()));
   applyPage();
   await prepare(async (url) => (await fetchOk(url)).json());
   const { App } = await import('./app.js');

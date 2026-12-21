@@ -4,12 +4,15 @@
 // menu its own forms, texts, voices and pictures (editions/de/docs/provenance.md).
 //
 // The edition is fixed before the rest of the port loads (main.js): `?edition=nl` or `?edition=de`
-// in the address, otherwise the last choice on this device, otherwise the chooser. Node tools set
+// in the address, or the edition Options switched to just before this load; otherwise the chooser
+// asks on every visit, with the last choice on this device picked in advance. Node tools set
 // A2R4_EDITION. Native addresses in the host are written as the Dutch ones and go through at():
 // for de the table below gives the German address, translated and checked when the German port
 // was made (editions/de/tools/recomp/config/autobahn-1.01-de.json, editions/de/docs/reuse-map.md).
 
 const CHOICE_KEY = 'a2racer4.edition';
+// Set by switchTo() for the one load that follows, so Options' switch skips the chooser.
+const NEXT_KEY = 'a2racer4.edition.next';
 
 const DE_ADDR = {
   // race.js: entry points
@@ -162,11 +165,19 @@ function initial() {
   if (typeof location === 'undefined') return 'nl';
   const asked = new URLSearchParams(location.search).get('edition');
   if (asked in EDITIONS) return asked;
+  try {
+    const next = sessionStorage.getItem(NEXT_KEY);
+    sessionStorage.removeItem(NEXT_KEY);
+    if (next in EDITIONS) return next;
+  } catch {
+    // Storage blocked: the chooser asks.
+  }
   return null;
 }
 
+const first = initial();
 /** The edition in play. Set once, before the game modules load. */
-export const edition = { ...EDITIONS[initial() || 'nl'], chosen: initial() !== null };
+export const edition = { ...EDITIONS[first || 'nl'], chosen: first !== null };
 let assetMap = null;
 
 /** Text the port adds, in the edition's language: L('Dutch', 'German'). */
@@ -197,6 +208,7 @@ export function archiveLayout(name) {
   return edition.layouts?.[name.toLowerCase()] || null;
 }
 
+/** The edition last chosen on this device, or null: the chooser's card picked in advance. */
 export function storedChoice() {
   try {
     const v = localStorage.getItem(CHOICE_KEY);
@@ -206,7 +218,7 @@ export function storedChoice() {
   }
 }
 
-/** Makes `id` the edition in play and remembers it on this device. */
+/** Makes `id` the edition in play and remembers it on this device for the chooser. */
 export function choose(id) {
   Object.assign(edition, EDITIONS[id], { chosen: true });
   try {
@@ -242,6 +254,11 @@ export function applyPage(doc = document) {
 /** Opens the port in the other edition: a new page, so nothing of this one's game state carries over. */
 export function switchTo(id) {
   choose(id);
+  try {
+    sessionStorage.setItem(NEXT_KEY, id);
+  } catch {
+    // Storage blocked: the chooser asks after the reload, with `id` picked in advance.
+  }
   const url = new URL(location.href);
   url.searchParams.delete('edition');
   location.href = url.toString();

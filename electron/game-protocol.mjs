@@ -8,7 +8,7 @@ import {GAME_SCHEME} from './runtime.mjs';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.json':'application/json','.wasm':'application/wasm',
   '.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp',
-  '.mp4':'video/mp4','.webm':'video/webm','.wav':'audio/wav','.ogg':'audio/ogg','.mp3':'audio/mpeg'};
+  '.mp4':'video/mp4','.webm':'video/webm','.wav':'audio/wav','.ogg':'audio/ogg','.mp3':'audio/mpeg','.ttf':'font/ttf'};
 const within=(base,file)=>file===base||file.startsWith(base+path.sep);
 
 /** Single ranges: the race reads rcs.img and rc.img in pieces, video seeks. */

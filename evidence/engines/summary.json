@@ -1,0 +1,77 @@
+{
+ "base": "http://127.0.0.1:4377/",
+ "results": [
+  {
+   "name": "firefox nl: the chooser card opens its edition",
+   "ok": true,
+   "info": {
+    "f": "TfrmIntro",
+    "lang": "nl"
+   }
+  },
+  {
+   "name": "firefox nl: Amsterdam, the car drives, sound runs",
+   "ok": true,
+   "info": {
+    "speed": 18,
+    "audio": "running",
+    "lang": "nl",
+    "errors": []
+   }
+  },
+  {
+   "name": "firefox de: the chooser card opens its edition",
+   "ok": true,
+   "info": {
+    "f": "TfrmIntro",
+    "lang": "de"
+   }
+  },
+  {
+   "name": "firefox de: Amsterdam, the car drives, sound runs",
+   "ok": true,
+   "info": {
+    "speed": 22,
+    "audio": "running",
+    "lang": "de",
+    "errors": []
+   }
+  },
+  {
+   "name": "webkit nl: the chooser card opens its edition",
+   "ok": true,
+   "info": {
+    "f": "TfrmIntro",
+    "lang": "nl"
+   }
+  },
+  {
+   "name": "webkit nl: Amsterdam, the car drives, sound runs",
+   "ok": true,
+   "info": {
+    "speed": 22,
+    "audio": "running",
+    "lang": "nl",
+    "errors": []
+   }
+  },
+  {
+   "name": "webkit de: the chooser card opens its edition",
+   "ok": true,
+   "info": {
+    "f": "TfrmIntro",
+    "lang": "de"
+   }
+  },
+  {
+   "name": "webkit de: Amsterdam, the car drives, sound runs",
+   "ok": true,
+   "info": {
+    "speed": 18,
+    "audio": "running",
+    "lang": "de",
+    "errors": []
+   }
+  }
+ ]
+}

@@ -6,19 +6,19 @@
 // the real site); without --map it is the live site. Real clicks and keys; races are driven by the
 // bot through the keyboard device (?bot=1, at --speed). No injected saves, no mocked answers.
 //
-//   --step old     old build: new player "Upgrade", render scale 145% and the FPS counter set in the
+//   --step old     old build: new player "Upgrade", render scale 145% (1.5× from 1.3.0, MSAA 4×) and the FPS counter set in the
 //                  race's settings panel, a Quick race on Amsterdam to its results (part of rcs.img
 //                  cached); the browser closes
-//   --step return  same profile after the switch: the new build, the language chooser once, the
-//                  player and settings kept (145% becomes the nearest stop, 1.5×), the Tour's first
-//                  etappe (unvisited) to its results; the browser closes and reopens: no chooser, the
-//                  player kept, the Tour to the Garage
+//   --step return  same profile after the switch: the new build, the language chooser, the
+//                  player and settings kept (1.2.4's 145% becomes the nearest stop, 1.5×), the Tour's first
+//                  etappe (unvisited) to its results; the browser closes and reopens: the chooser
+//                  (every visit since 1.3.1), the player kept, the Tour to the Garage
 //   --step tab     old build: player "Tab", a race on Amsterdam, back to the Dutch menu, then kept
 //                  open through the switch (--wait-file). Without a reload: the Tour's first etappe (unvisited) to
 //                  its results, from the old build's files only. Then closed and reopened: the new
 //                  build, the player kept, the Tour to the Garage
 //   --step clean   a clean profile on the new build: Dutch and German Quick races on Amsterdam
-//   --step relaunch  --player NAME: the profile opens on the new build without the chooser, its player kept
+//   --step relaunch  --player NAME: the profile opens on the new build at the chooser, its player kept
 //   --step validators  a profile that raced on the new build, after the server gave rcs.img new
 //                  validators on the same bytes: Amsterdam again; every range an exact 206, none
 //                  sent with If-Range (read the server log for that), no whole-file answer
@@ -281,12 +281,17 @@ async function tourRace(label) {
   return { seen, track, finished: finished === '1', rank, outcome: f, audio, seconds: Math.round((Date.now() - t0) / 1000) };
 }
 
-/** In the race: the gear, render scale 145% by the arrow keys, the FPS counter by a click. */
+/**
+ * In the race: the gear, the render scale by the arrow keys to the first stop at or above 145% (145%
+ * in 1.2.4's 5% steps, 150% in the 0.25× steps since 1.3.0), MSAA 4× where the build has it, the FPS
+ * counter by a click.
+ */
 async function setSettings() {
   await page.click('#race-settings');
   await page.waitForSelector('#set-scale', { state: 'visible', timeout: 10000 });
   await page.focus('#set-scale');
-  for (let k = 0; k < 9; k++) await page.keyboard.press('ArrowRight');
+  for (let k = 0; k < 40 && Number(await page.inputValue('#set-scale')) < 145; k++) await page.keyboard.press('ArrowRight');
+  if (await page.locator('#set-msaa').count()) await page.selectOption('#set-msaa', '4');
   const fps = await page.isChecked('#set-fps');
   if (!fps) await page.click('#set-fps');
   await page.click('#set-close');
@@ -309,15 +314,15 @@ async function toGarage() {
   return seen;
 }
 
-async function relaunchCheck(name, before, chooserOnce = false) {
+async function relaunchCheck(name, before) {
   await ctx.close();
   mains = [];
   await launch();
   await page.goto(base);
   const start = await toMain(null);
   const p = await player();
-  // A profile that never chose a language (only the old build ran in it) meets the chooser once.
-  check(`relaunch: new build, ${chooserOnce ? 'the chooser once' : 'no chooser'}, the player "${name}" kept`, build() === 'new' && start.chooser === chooserOnce && start.asked !== 'TfrmNewPlayer' && p.name === name && (!before || p.euro === before.euro), { build: build(), start, player: p, before });
+  // Since 1.3.1 the chooser asks on every visit (before, only in a profile that had not chosen yet).
+  check(`relaunch: new build, the chooser, the player "${name}" kept`, build() === 'new' && start.chooser && start.asked !== 'TfrmNewPlayer' && p.name === name && (!before || p.euro === before.euro), { build: build(), start, player: p, before });
   const seen = await toGarage();
   check('relaunch: the Tour reaches the Garage', seen.includes('TfrmGarage'), { seen });
   phase('relaunch');
@@ -332,7 +337,7 @@ try {
     phase('start');
     const race = await quickRace('amsterdam', 0, setSettings);
     const p = await player();
-    check('old build: Quick race on Amsterdam to its results, settings set in the race panel', race.track === 0 && race.finished && race.rank !== null && race.applied?.stored?.renderScale === 145 && race.applied?.stored?.showFps === true, { race, player: p });
+    check('old build: Quick race on Amsterdam to its results, settings set in the race panel', race.track === 0 && race.finished && race.rank !== null && [145, 150].includes(race.applied?.stored?.renderScale) && race.applied?.stored?.showFps === true, { race, player: p });
     const net = phase('amsterdam');
     check('old build: the race read parts of rcs.img by ranges', net.ranges > 0 && net.rangeNot206.length === 0, { ranges: net.ranges, rangeNot206: net.rangeNot206 });
     report.player = p;
@@ -344,9 +349,10 @@ try {
     const stored = await storedSettings();
     const live = await page.evaluate(() => ({ renderScale: window.__app.settings.get('renderScale'), showFps: window.__app.settings.get('showFps'), msaa: window.__app.settings.get('msaa') }));
     check('returning profile: the new build at the same address', build() === 'new', { build: build(), mains });
-    check('returning profile: the language chooser once, then the Dutch menu', start.chooser && start.lang === 'nl', start);
+    check('returning profile: the language chooser, then the Dutch menu', start.chooser && start.lang === 'nl', start);
     check('returning profile: the player from the old build, no new-player form', start.asked !== 'TfrmNewPlayer' && p.name === 'Upgrade', { start, player: p });
-    check('returning profile: settings kept; 145% read as the nearest stop, 1.5×', stored.showFps === true && live.showFps === true && live.renderScale === 150 && live.msaa === 0, { stored, live });
+    // 1.2.4's 145% reads as the nearest stop, 1.5×; 1.3.0's 150% and MSAA stay as they were.
+    check('returning profile: settings kept; render scale 1.5×, MSAA as saved', stored.showFps === true && live.showFps === true && live.renderScale === 150 && live.msaa === (stored.msaa ?? 0), { stored, live });
     phase('open');
     await page.goto(raceUrl);
     await toMain(null);
@@ -374,7 +380,7 @@ try {
     const stillOld = await page.evaluate(() => typeof window.__at === 'undefined');
     check('open tab, without a reload: still the old build; an unvisited etappe to its results', stillOld && race.track !== 0 && race.finished && race.rank !== null && race.audio === 'running', { stillOld, race });
     check('open tab: only the old build\'s files, exact 206 ranges, nothing missing', net.editionFiles === 0 && !net.list.some((r) => /\/src\/main\.js/.test(r.url)) && net.rangeNot206.length === 0 && net.notFound.length === 0, { requests: net.requests, ranges: net.ranges, status: net.status, notFound: net.notFound });
-    await relaunchCheck('Tab', await player(), true);
+    await relaunchCheck('Tab', await player());
   } else if (step === 'relaunch') {
     await relaunchCheck(opt('player'), null);
   } else if (step === 'validators') {

@@ -75,7 +75,18 @@ function helpers(page) {
     await page.mouse.click(r.x, r.y);
     await page.waitForTimeout(400);
   };
-  const shot = (name) => page.screenshot({ path: join(out, name + '.png') });
+  // Pictures are evidence, not checks: a capture Chromium refuses (seen under heavy machine load) is
+  // tried once more after a moment, then noted and skipped.
+  const shot = async (name) => {
+    for (let k = 0; k < 2; k++) {
+      try {
+        return await page.screenshot({ path: join(out, name + '.png') });
+      } catch (e) {
+        if (k) console.log(`(no picture ${name}: ${String(e.message).split('\n')[0]})`);
+        else await page.waitForTimeout(800);
+      }
+    }
+  };
   const player = () => page.evaluate(() => {
     const p = window.__app.data.player;
     return { name: p.name, euro: p.euro, trackToDrive: p.trackToDrive, tourTrack: p.tourTrack?.index, reached: p.result?.trackReached, resultEuro: p.result?.euro };
@@ -85,6 +96,7 @@ function helpers(page) {
 
 /** Drives one race to its end with the bot, then returns the screen after the results. With hold
  *  the bot leaves the car on the grid for that many real seconds first, so the race is lost. */
+const TICK_SECONDS_CHECK = 1 / 60; // source/race-runner.js TICK_SECONDS
 async function race(page, h, label, hold = 0) {
   // window.__race and window.__bot still hold the previous race until the new one has booted.
   await page.waitForFunction(() => window.__race && !window.__race.ended && window.__bot && window.__bot.m === window.__race.m && document.getElementById('loading').hidden, null, { timeout: 180000 }).catch(async (e) => {
@@ -97,8 +109,21 @@ async function race(page, h, label, hold = 0) {
     r.speed = s;
   }, speed);
   if (hold) {
-    await page.evaluate(() => { const b = window.__bot; b.held = b.tick; b.tick = () => {}; });
-    await page.waitForTimeout(hold * 1000);
+    // Counted in game ticks (the runner calls bot.tick once per tick): hold real seconds at the run's
+    // speed, as an unloaded machine plays them. Every key is let go on each held tick: the bot's last
+    // tick may have left the throttle down, and the car then drove on. With real seconds and the keys
+    // left as they were, a busy machine (2026-12-22, load 34) let the car qualify.
+    const ticks = Math.round(hold * speed / TICK_SECONDS_CHECK);
+    await page.evaluate(() => {
+      const b = window.__bot;
+      b.held = b.tick;
+      b.heldTicks = 0;
+      b.tick = () => {
+        b.input.dik.fill(0);
+        b.heldTicks++;
+      };
+    });
+    await page.waitForFunction((n) => window.__bot.heldTicks >= n, ticks, { timeout: 300000, polling: 250 });
     await page.evaluate(() => { const b = window.__bot; b.tick = b.held; });
   }
   await page.waitForTimeout(2500);
@@ -202,7 +227,7 @@ async function toRace(page, h, label) {
   await h.click('btnNext');
   await page.waitForTimeout(900);
   const route = await toRace(page, h, '03-tour');
-  const first = await race(page, h, '04-first', 8);
+  const first = await race(page, h, '04-first', 16);
   const before = await h.player();
   record('Tour, first etappe, the car held on the grid: the race ends with results and the lose screen', first.ini.finished === '1' && first.outcome === 'TfrmLoseNormal', { route, ...first, player: before });
   let retry = null;
@@ -233,9 +258,12 @@ async function toRace(page, h, label) {
   const second = await open();
   const h2 = helpers(second.page);
   await second.page.goto(`${base}`);
-  const chooserAgain = await second.page.locator('#edition-chooser').count();
+  // The chooser asks on every visit, with the last edition picked in advance: Enter takes it.
+  await second.page.waitForSelector('#edition-chooser .edition-card', { timeout: 60000 });
+  const focused = await second.page.evaluate(() => document.activeElement?.lang);
+  await second.page.keyboard.press('Enter');
   await h2.waitForm('TfrmIntro');
-  record('relaunch: the edition is remembered, no chooser', chooserAgain === 0 && (await second.page.evaluate(() => document.documentElement.lang)) === EDITION, { chooserAgain });
+  record('relaunch: the chooser asks again with the last edition picked; Enter takes it', focused === EDITION && (await second.page.evaluate(() => document.documentElement.lang)) === EDITION, { focused });
   await second.page.keyboard.press('Enter');
   const after = await h2.waitForm(['TfrmMainScreen', 'TfrmPlayer', 'TfrmNewPlayer']);
   await second.page.waitForTimeout(1000);

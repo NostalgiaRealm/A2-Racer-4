@@ -39,17 +39,17 @@
     "ini": {
      "finished": "1",
      "position": "4",
-     "money": "4300",
-     "time": "991416"
+     "money": "1750",
+     "time": "1007366"
     },
-    "seconds": 118,
+    "seconds": 111,
     "player": {
      "name": "Testrijder",
-     "euro": 4300,
+     "euro": 1750,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 4300
+     "resultEuro": 1750
     }
    }
   },
@@ -58,18 +58,18 @@
    "detail": {
     "again": {
      "name": "Testrijder",
-     "euro": 4300,
+     "euro": 1750,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 4300
+     "resultEuro": 1750
     },
     "outcome": "TfrmLoseNormal",
     "rank": 4,
     "ini": {
      "finished": "1",
      "position": "4",
-     "money": "5600",
+     "money": "3050",
      "time": "907950"
     },
     "seconds": 115
@@ -82,10 +82,10 @@
     "reached": 0
    }
   },
-  "relaunch: the edition is remembered, no chooser": {
+  "relaunch: the chooser asks again with the last edition picked; Enter takes it": {
    "ok": true,
    "detail": {
-    "chooserAgain": 0
+    "focused": "de"
    }
   },
   "relaunch: the saved player comes back with its money and Tour place": {
@@ -94,19 +94,19 @@
     "after": "TfrmMainScreen",
     "kept": {
      "name": "Testrijder",
-     "euro": 5600,
+     "euro": 3050,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 5600
+     "resultEuro": 3050
     },
     "reloaded": {
      "name": "Testrijder",
-     "euro": 5600,
+     "euro": 3050,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 5600
+     "resultEuro": 3050
     }
    }
   },
