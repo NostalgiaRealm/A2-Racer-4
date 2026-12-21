@@ -4,7 +4,22 @@
 
 ### Added
 
+- The German edition, *Autobahn Raser III – Die Polizei schlägt zurück!*, in this port. The separate Autobahn Raser III port is merged in with its history (`editions/de/`). The first page asks for the language, *Nederlands* or *Deutsch*, and remembers it; Options, Geavanceerd, tab Browser, changes it. Each edition keeps its own recompiled `spel.dat`, texts, speech, players and settings. The German players and settings of the separate port, saved on games.nostalgiarealm.com, carry over: same database and key names.
+- The German edition stores only what differs: `tools/share-editions.mjs` maps each German file to the Dutch one with the same bytes and reads the German race archive member by member from the Dutch one. Of its 201.5 MB, 139.4 MB come from the Dutch files, 62.1 MB are its own.
+- MSAA off, 2×, 4× and 8× for the 3D view, in the race's settings panel and in Geavanceerd, tab Browser.
+- Tandwiel tonen: F9 or the setting hides or shows the gear in a race. A pause or quit prompt always shows it. On a gamepad Y opens the settings in a pause, and the D-pad, A and B work the panel.
+- `docs/hosting.md`: how to put the built site on another web server, with the MIME types, byte ranges and caching it needs and an Nginx example. `npm run desktop:mac` for a personal macOS package. `tools/check-representative.mjs`: the representative Amsterdam route from a fresh profile, with a lost race, its retry and a relaunch.
 - `.recomp.json`: what the project is, from which release and how far along, in the format of [recomp.fyi](https://recomp.fyi/spec), so lists such as recomp.board show it as the project describes itself ([#2](https://github.com/NostalgiaRealm/A2-Racer-4/issues/2)).
+
+### Fixed
+
+- A player made at the first start could be gone after the browser was closed right away: the next start asked for a new name. The game now records the new or chosen player at once, not only when the page closes.
+
+### Changed
+
+- The handbrake touch button shows only its pedal, in both editions; the word Handrem or Handbremse ran over the edge of the button on a small phone in landscape. The note before a race names it as the pedal.
+- Renderschaal now goes from 0.25× to 5× in steps of 0.25× (was 25 to 200% in steps of 5%). Above 1× each screen pixel averages all pixels rendered for it. The panel shows the 3D picture's size, scale and samples, and says what came down and why: the GPU's limits, a memory budget, or the 8-bit modes. A size the GPU cannot make leaves the last working one in place.
+- F9 in a race hides or shows the gear instead of opening the panel; the gear opens it.
 
 ## 1.2.4 — 2026-12-16
 

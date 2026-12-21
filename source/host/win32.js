@@ -2,9 +2,10 @@
 // Behaviour notes and call sites: docs/research/win32-surface.md.
 import { GameExit } from './machine.js';
 import { normalizePath } from './vfs.js';
+import { edition } from '../edition.js';
 
 const INVALID_HANDLE = 0xFFFFFFFF;
-const GAME_DIR = 'C:\\A2Racer4';
+const GAME_DIR = edition.gameDir;
 
 export class Heap {
   constructor(m, base, limit) {
@@ -157,12 +158,12 @@ export function installWin32(m, host) {
   m.api(K + 'FreeEnvironmentStringsW', 1, () => 1);
   m.api(K + 'SetEnvironmentVariableA', 2, () => 1);
   m.api(K + 'GetComputerNameA', 2, (p, sz) => {
-    const n = m.writeCStr(p, 'A2RACER');
+    const n = m.writeCStr(p, edition.appName);
     u32[sz >> 2] = n;
     return 1;
   });
   m.api('ADVAPI32.DLL!GetUserNameA', 2, (p, sz) => {
-    const n = m.writeCStr(p, 'speler');
+    const n = m.writeCStr(p, edition.playerDir);
     u32[sz >> 2] = n + 1;
     return 1;
   });

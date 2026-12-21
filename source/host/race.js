@@ -2,6 +2,7 @@
 // does this: a new Race means a new wasm instance. Replaces WinMain 0x00458270, whose
 // loop would block the browser: tick() is one pass of that loop.
 import { Machine, GameExit } from './machine.js';
+import { at, edition } from '../edition.js';
 import { installWin32, VirtualClock } from './win32.js';
 import { installDirectX } from './directx.js';
 import { installCoreHooks } from './hooks.js';
@@ -9,11 +10,11 @@ import { installCoreHooks } from './hooks.js';
 class BootDone extends Error {}
 
 const FN = {
-  SETTINGS: 0x00448cd0, INIT_MAIN: 0x004580e0, START_GAME: 0x0044cf60,
-  HANDLE_GAME: 0x0044cb80, FOG_ZOOM: 0x004517f0, COUNT_FRAME: 0x0044e180,
-  PUMP: 0x00458020, COP_RADIO: 0x0041c150, EXIT_MAIN: 0x00458210,
+  SETTINGS: at(0x00448cd0), INIT_MAIN: at(0x004580e0), START_GAME: at(0x0044cf60),
+  HANDLE_GAME: at(0x0044cb80), FOG_ZOOM: at(0x004517f0), COUNT_FRAME: at(0x0044e180),
+  PUMP: at(0x00458020), COP_RADIO: at(0x0041c150), EXIT_MAIN: at(0x00458210),
 };
-const DATA = { RUNNING: 0x006fb89c, COP_RADIO_OBJ: 0x005d3118, SETTINGS_OBJ: 0x006fa558, PAUSE_KIND: 0x006fb8d8, OVERLAY_STATE: 0x0071277c, CLOCK: 0x007128b0, CLOCK_RING: 0x00712868, CLOCK_INDEX: 0x007128c0, TRAFFIC_SHARE: 0x003f1000, PLAYER_CAR: 0x006fba5c, NR_OPPONENTS: 0x005d2ab0 };
+const DATA = { RUNNING: at(0x006fb89c), COP_RADIO_OBJ: at(0x005d3118), SETTINGS_OBJ: at(0x006fa558), PAUSE_KIND: at(0x006fb8d8), OVERLAY_STATE: at(0x0071277c), CLOCK: at(0x007128b0), CLOCK_RING: at(0x00712868), CLOCK_INDEX: at(0x007128c0), TRAFFIC_SHARE: 0x003f1000, PLAYER_CAR: at(0x006fba5c), NR_OPPONENTS: at(0x005d2ab0) };
 // The radio's lists of passing remarks, CPAnn_mm.WAV: 7 of 16 bytes at +0xec of the radio object.
 const PASSING_LISTS = 0xec;
 const VOICE_LISTS = 7;
@@ -90,7 +91,7 @@ export class Race {
       const r = host.render;
       if (r) r.hud = true;
       if (host.hudLayout) host.hudLayout.apply();
-      const out = m.__call(0x00484fc0, esp, eax, ecx, edx);
+      const out = m.__call(at(0x00484fc0), esp, eax, ecx, edx);
       if (host.hudLayout) host.hudLayout.restore();
       if (r) r.hud = false;
       return out;
@@ -101,12 +102,12 @@ export class Race {
     m.bindRaw('hook!playerShadow', 0, (esp, ecx, edx, eax) => {
       const r = host.render;
       if (r && r.beginPlayerShadow) {
-        const car = m.u32[0x715e50 >> 2] + m.u32[(esp + 4) >> 2] * 0xf0;
-        const obj = m.u32[0x73b0d0 >> 2] + m.view.getInt32(car + 0x24, true) * 0xa9 + 0x10;
+        const car = m.u32[at(0x715e50) >> 2] + m.u32[(esp + 4) >> 2] * 0xf0;
+        const obj = m.u32[at(0x73b0d0) >> 2] + m.view.getInt32(car + 0x24, true) * 0xa9 + 0x10;
         for (let k = 0; k < 16; k++) shadowPose[k] = m.view.getFloat32(obj + k * 4, true);
         r.beginPlayerShadow(shadowPose);
       }
-      const out = m.__call(0x00443770, esp, eax, ecx, edx);
+      const out = m.__call(at(0x00443770), esp, eax, ecx, edx);
       if (r && r.endPlayerShadow) r.endPlayerShadow();
       return out;
     });
@@ -116,11 +117,11 @@ export class Race {
     // racer out, make its list of passing remarks the way the loop does, FUN_0041c660 for 16
     // entries, then FUN_0041b9d0 for the numbers 0 to 15. Cars from 7 up have no list of their own.
     m.bindRaw('hook!voiceLists', 0, (esp, ecx, edx, eax) => {
-      const out = m.__call(0x0041bde0, esp, eax, ecx, edx);
+      const out = m.__call(at(0x0041bde0), esp, eax, ecx, edx);
       const car = m.view.getInt32(DATA.PLAYER_CAR, true);
       if (car >= 0 && car < VOICE_LISTS && car > m.view.getInt32(DATA.NR_OPPONENTS, true)) {
-        m.call(0x0041c660, [16], ecx + PASSING_LISTS + car * 16);
-        for (let number = 0; number < 16; number++) m.call(0x0041b9d0, [car, number, 1], ecx);
+        m.call(at(0x0041c660), [16], ecx + PASSING_LISTS + car * 16);
+        for (let number = 0; number < 16; number++) m.call(at(0x0041b9d0), [car, number, 1], ecx);
       }
       return out;
     });
@@ -133,10 +134,10 @@ export class Race {
     const { m } = this;
     m.bindRaw('hook!pauseBegin', 0, () => {
       const kind = m.u32[DATA.PAUSE_KIND >> 2];
-      const volume = m.call(0x004ce0d0, [4]);
-      m.call(0x004ce030, [4, 0]);
-      for (const c of PAUSED_CLOCKS) m.call(0x00448330, [c]);
-      m.call(0x0042e440);
+      const volume = m.call(at(0x004ce0d0), [4]);
+      m.call(at(0x004ce030), [4, 0]);
+      for (const c of PAUSED_CLOCKS) m.call(at(0x00448330), [c]);
+      m.call(at(0x0042e440));
       this.pause = { kind, volume, stage: 0, key: -1, scan: 0, seen: false };
       if (this.host.onPauseChange) this.host.onPauseChange(kind);
       return 0;
@@ -177,7 +178,7 @@ export class Race {
       if (!down(VK.ESC)) p.stage = 1;
     } else if (p.stage === 1) {
       const quit = down(VK.J) || down(VK.Y);
-      if (quit) this.m.call(0x0044cda0, [4]);
+      if (quit) this.m.call(at(0x0044cda0), [4]);
       if (down(VK.ESC) || down(VK.N)) p.stage = 2;
       else if (quit) this.endPause();
     } else if (!down(VK.ESC)) {
@@ -190,10 +191,10 @@ export class Race {
   endPause() {
     const { m, pause } = this;
     m.u32[DATA.OVERLAY_STATE >> 2] = 1;
-    for (const c of PAUSED_CLOCKS) m.call(0x004483a0, [c]);
-    m.call(0x0042e4a0);
-    m.call(0x004ce030, [4, pause.volume]);
-    m.call(0x004a6840, [], DATA.CLOCK);
+    for (const c of PAUSED_CLOCKS) m.call(at(0x004483a0), [c]);
+    m.call(at(0x0042e4a0));
+    m.call(at(0x004ce030), [4, pause.volume]);
+    m.call(at(0x004a6840), [], DATA.CLOCK);
     this.pause = null;
     if (this.host.onPauseChange) this.host.onPauseChange(0);
   }

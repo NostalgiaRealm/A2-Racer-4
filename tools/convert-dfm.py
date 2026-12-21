@@ -11,8 +11,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-SRC = os.path.join(ROOT, 'original-game-decompiled', 'decompiled', 'game__menu.exe', 'delphi', 'forms')
-OUT = os.path.join(ROOT, 'public', 'assets', 'menu', 'forms.json')
+# --edition de: Autobahn Raser III's forms, from editions/de/ into editions/de/prepared/.
+DE = '--edition=de' in sys.argv or ('--edition' in sys.argv and sys.argv[sys.argv.index('--edition') + 1:][:1] == ['de'])
+BASE = os.path.join(ROOT, 'editions', 'de') if DE else ROOT
+SRC = os.path.join(BASE, 'original-game-decompiled', 'decompiled', 'game__menu.exe', 'delphi', 'forms')
+OUT = os.path.join(BASE, 'prepared', 'menu', 'forms.json') if DE else os.path.join(ROOT, 'public', 'assets', 'menu', 'forms.json')
 
 
 def parse_value(v):

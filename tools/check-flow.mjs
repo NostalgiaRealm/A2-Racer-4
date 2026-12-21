@@ -5,12 +5,13 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { ed, EDITION, evidence } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const out = opt('out', 'evidence/flow');
+const out = opt('out', evidence('evidence/flow'));
 const speed = Number(opt('speed', 8));
 const timeout = Number(opt('timeout', 900)) * 1000;
 const base = opt('url', 'http://127.0.0.1:4180/');
@@ -74,7 +75,7 @@ const click = async (name) => {
 const shot = (name) => page.screenshot({ path: join(out, name + '.png') });
 const say = (t) => console.log(t);
 
-await page.goto(`${base}?bot=1&bench=1&speed=${speed}`);
+await page.goto(ed(`${base}?bot=1&bench=1&speed=${speed}`));
 await waitForm('TfrmIntro');
 await page.waitForTimeout(1500);
 await shot('01-intro');
@@ -98,7 +99,13 @@ await shot('05-difficulty');
 await click('btnNext');
 await waitForm('TfrmQuickRace');
 await page.waitForTimeout(500);
-await click('btnNextTrack');
+if (EDITION === 'de') {
+  // Autobahn's Quick Race order is 7,8,3,5,6,4,2,0,1,9 (static.ini): step on until etappe 0, Amsterdam.
+  for (let k = 0; k < 12 && (await page.evaluate(() => window.__app.data.player.trackToDrive)) !== 0; k++) {
+    await click('btnNextTrack');
+    await page.waitForTimeout(300);
+  }
+} else await click('btnNextTrack');
 await page.waitForTimeout(800);
 await shot('06-quickrace-amsterdam');
 say('quick race track: ' + (await page.evaluate(() => window.__app.data.player.trackToDrive)));

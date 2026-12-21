@@ -30,12 +30,15 @@ import filecmp
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEC = os.path.join(ROOT, 'original-game-decompiled')
+# --edition de prepares Autobahn Raser III, the German edition, from editions/de/original-game-decompiled/
+# into editions/de/prepared/, which tools/share-editions.mjs turns into what the site serves.
+EDITION = 'de' if '--edition=de' in sys.argv or ('--edition' in sys.argv and sys.argv[sys.argv.index('--edition') + 1:][:1] == ['de']) else 'nl'
+DEC = os.path.join(ROOT, 'editions', 'de', 'original-game-decompiled') if EDITION == 'de' else os.path.join(ROOT, 'original-game-decompiled')
 INSTALL = os.path.join(DEC, 'original', 'install')
 # What the owner's car and track updates added to or changed in the installation: original/updates/README.md.
 UPDATES = os.path.join(DEC, 'original', 'updates', 'installed')
 MENU_SRC = os.path.join(DEC, 'extracted', 'game-archives', 'menurcs')
-OUT = os.path.join(ROOT, 'public', 'assets')
+OUT = os.path.join(ROOT, 'editions', 'de', 'prepared') if EDITION == 'de' else os.path.join(ROOT, 'public', 'assets')
 TOUCH_SRC = os.path.join(ROOT, 'source', 'assets', 'touch')
 # Where source/assets/touch came from. Only recorded: the reference project is not read here.
 TOUCH_REFERENCE = 'RedCat Superkarts/public/assets/touch/'
@@ -167,6 +170,21 @@ def prepare_race(asset_map):
     names = []
     for name, src, label in sorted(sources.values()):
         dst = os.path.join(out, name)
+        if EDITION == 'de' and name.lower() == 'raser.ini':
+            # The installer's video dialog ("Bildschirmauflösung wählen", WiseScript VIDEOSET) writes
+            # [PROGRAM] RESOLUTION: A Niedrige Auflösung 0 (its default), B Hohe Auflösung 1, C 3D-Karte 3.
+            # The snapshot was installed silently, so it holds A's 0. A browser has 3D acceleration: the port
+            # ships option C, the value the disc's own raser.ini also has. docs/intentional-differences.md.
+            data = open(src, 'rb').read()
+            data, n = re.subn(rb'(?m)^RESOLUTION=0\r?$', lambda m: m.group().replace(b'=0', b'=3'), data)
+            if n != 1:
+                raise SystemExit('raser.ini: expected one RESOLUTION=0 line from the silent install')
+            if not os.path.exists(dst) or open(dst, 'rb').read() != data:
+                open(dst, 'wb').write(data)
+            names.append({'name': name, 'size': len(data)})
+            keep.add(name)
+            asset_map[f'game/{name}'] = label + " with the installer's option C, 3D-Karte (RESOLUTION=3)"
+            continue
         if not os.path.exists(dst) or not filecmp.cmp(src, dst, shallow=False):
             shutil.copyfile(src, dst)
         names.append({'name': name, 'size': os.path.getsize(src)})
@@ -806,10 +824,15 @@ def prepare_media(asset_map, skip_video):
     videos = [('intro1.mpg', 'intro1.mp4')] + [(f'ch0{k}.avi', f'ch0{k}.mp4') for k in range(5)]
     for src_name, dst_name in videos:
         src = os.path.join(INSTALL, src_name)
+        label = 'original/install/' + src_name
+        if EDITION == 'de' and not os.path.exists(src):
+            # Autobahn's installer leaves the intro on the disc; menu.exe searches the drives for DATA\INTRO1.MPG.
+            src = os.path.join(DEC, 'original', 'disc', 'Data', src_name)
+            label = 'original/disc/Data/' + src_name
         dst = os.path.join(out, dst_name)
         if not os.path.exists(src):
             continue
-        asset_map['media/' + dst_name] = 'original/install/' + src_name
+        asset_map['media/' + dst_name] = label
         if os.path.exists(dst):
             continue
         ffmpeg('-i', src, '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
@@ -819,6 +842,7 @@ def prepare_media(asset_map, skip_video):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--edition', choices=('nl', 'de'), default='nl')
     ap.add_argument('--skip-video', action='store_true')
     ap.add_argument('--only', help='comma-separated steps; the other entries of the asset map stay')
     args = ap.parse_args()

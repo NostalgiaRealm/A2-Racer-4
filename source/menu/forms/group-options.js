@@ -5,9 +5,10 @@ import { CoolDialog, loadDfm } from '../base-forms.js';
 import { Component, Label } from '../framework.js';
 import { PlainCheck, PlainDialog, PlainRadio, PlainStepper, PlainTrack, loadPlainDfm } from '../plain-controls.js';
 import { vkOf } from '../../input/keyboard.js';
-import { modeGrid, softwareMode, useTouch } from '../../settings.js';
-import { RESOLUTIONS } from '../../ui/settings-panel.js';
+import { modeGrid, softwareMode, useTouch, memoryBudget, scaleText, SCALE_MIN, SCALE_MAX, SCALE_STEP } from '../../settings.js';
+import { RESOLUTIONS, MSAA_CHOICES, describeView } from '../../ui/settings-panel.js';
 import * as forms from './index.js';
+import { L, EDITIONS, edition, switchTo } from '../../edition.js';
 
 const FONT_BLACK = { size: 16, color: '#000000', bold: false };
 const FONT_SMALL = { size: 13, color: '#000000', bold: false };
@@ -16,7 +17,7 @@ const PANEL1_X = 7;
 const PANEL1_Y = 93;
 
 /** The port's own settings in source/settings.js, as a value to put back. */
-const PORT_KEYS = ['resolution', 'renderScale', 'volume', 'showFps', 'fullscreen', 'touch', 'deadzone'];
+const PORT_KEYS = ['resolution', 'renderScale', 'msaa', 'volume', 'showFps', 'fullscreen', 'touch', 'deadzone', 'showCog'];
 
 function portValues(settings) {
   return Object.fromEntries(PORT_KEYS.map((key) => [key, settings.get(key)]));
@@ -45,9 +46,9 @@ function messageBeep(rt) {
   osc.stop(c.currentTime + 0.12);
 }
 
-const NOTE_LOW = 'Laag kan alleen als 3D kaart uit staat.';
-const NOTE_NEEDS_3D = 'Dit kan alleen als 3D kaart aan staat: kies dat bij Opties.';
-const NOTE_VIDEO_HIGH = 'In de browser bepaalt 3D-resolutie hoe groot het beeld is: kies Geavanceerd en dan het tabblad Browser. Daarom is Hoog hier niet beschikbaar.';
+const NOTE_LOW = L('Laag kan alleen als 3D kaart uit staat.', 'Niedrig geht nur, wenn 3D karte aus ist.');
+const NOTE_NEEDS_3D = L('Dit kan alleen als 3D kaart aan staat: kies dat bij Opties.', 'Das geht nur, wenn 3D karte an ist: wählen Sie das unter Optionen.');
+const NOTE_VIDEO_HIGH = L('In de browser bepaalt 3D-resolutie hoe groot het beeld is: kies Geavanceerd en dan het tabblad Browser. Daarom is Hoog hier niet beschikbaar.', 'Im Browser bestimmt die 3D-Auflösung, wie groß das Bild ist: wählen Sie Erweitert und dann die Registerkarte Browser. Deshalb ist Hoch hier nicht verfügbar.');
 
 /**
  * TfrmOptions, FormOptions 0x49504c. Resolution mapping: Laag 3D?6:0, Normaal 3D?3:1, Hoog 4; any
@@ -541,7 +542,7 @@ export class TfrmWheelSettings extends TfrmSliderSettings {
   static className = 'TfrmWheelSettings';
   static childDfm = 'TFRMWHEELSETTINGS';
   static setting = 'wheelSensitivity';
-  static padNote = 'In de browser werkt een gamepad als stuur.';
+  static padNote = L('In de browser werkt een gamepad als stuur.', 'Im Browser funktioniert ein Gamepad als Lenkrad.');
 }
 
 /** TfrmJoyStickSettings 0x492bb8. */
@@ -549,7 +550,7 @@ export class TfrmJoyStickSettings extends TfrmSliderSettings {
   static className = 'TfrmJoyStickSettings';
   static childDfm = 'TFRMJOYSTICKSETTINGS';
   static setting = 'joySensitivity';
-  static padNote = 'In de browser werkt een gamepad als joystick.';
+  static padNote = L('In de browser werkt een gamepad als joystick.', 'Im Browser funktioniert ein Gamepad als Joystick.');
 
   async create() {
     await super.create();
@@ -557,51 +558,55 @@ export class TfrmJoyStickSettings extends TfrmSliderSettings {
   }
 }
 
-let gpuLimit = 0;
+let gpu = null;
 
-/** What D3DRenderer.maxTextureSize will answer. Before the first race there is no renderer to ask. */
-function maxRenderSize(app) {
-  const known = app.runner?.renderer?.maxTextureSize;
-  if (known) return known;
-  if (!gpuLimit) {
+/** What D3DRenderer.maxTextureSize and maxSamples will answer. Before the first race there is no renderer to ask. */
+function gpuLimits(app) {
+  const r = app.runner?.renderer;
+  if (r) return { size: r.maxTextureSize, samples: r.maxSamples };
+  if (!gpu) {
     const gl = document.createElement('canvas').getContext('webgl2');
-    gpuLimit = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : Infinity;
+    gpu = gl ? { size: gl.getParameter(gl.MAX_TEXTURE_SIZE), samples: gl.getParameter(gl.MAX_SAMPLES) } : { size: Infinity, samples: 0 };
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  return gpuLimit;
+  return gpu;
 }
 
 /** The 3D view's size on this screen, as RaceRunner.layout works it out. */
-function viewSize(settings, maxSize, resolution) {
+function viewSize(settings, limits, resolution) {
   const dpr = window.devicePixelRatio || 1;
   const cw = Math.max(1, Math.round(window.innerWidth * dpr));
   const ch = Math.max(1, Math.round(window.innerHeight * dpr));
   let h = ch;
   if (ch > cw * 1.15) h = useTouch(settings) ? Math.min(Math.round(ch * 0.62), Math.round(cw * 1.2)) : Math.min(ch, Math.round(cw * 1.5));
   const mode = softwareMode(resolution);
-  return settings.renderSize(cw / dpr, h / dpr, dpr, maxSize, mode && modeGrid(mode.width, mode.height, cw / h));
+  const caps = { maxSamples: limits.samples, budget: memoryBudget(), indexed: !!mode };
+  return settings.renderSize(cw / dpr, h / dpr, dpr, limits.size, mode && modeGrid(mode.width, mode.height, cw / h), caps);
 }
 
-const NOTE_WAITVBL = 'De browser wacht zelf op de verversing van het beeldscherm. Daarom kun je dit hier niet instellen.';
-const NOTE_FOCUS = 'De browser bepaalt zelf waar het rendergeheugen staat. Daarom kun je dit hier niet instellen.';
-const NOTE_DRIVER = 'De browser kiest zelf de videokaart. Daarom kun je dit hier niet instellen.';
-const NOTE_RESOLUTION = 'Hoe groot de browser het beeld tekent, stel je in bij 3D-resolutie op het tabblad Browser.';
-const NOTE_FULLSCREEN = 'Deze browser kan het spel niet op het volledige scherm tonen.';
-const TOUCH_CHOICES = [['auto', 'Automatisch'], ['on', 'Aan'], ['off', 'Uit']];
+const NOTE_WAITVBL = L('De browser wacht zelf op de verversing van het beeldscherm. Daarom kun je dit hier niet instellen.', 'Der Browser wartet selbst auf den Bildaufbau des Monitors. Deshalb können Sie das hier nicht einstellen.');
+const NOTE_FOCUS = L('De browser bepaalt zelf waar het rendergeheugen staat. Daarom kun je dit hier niet instellen.', 'Der Browser bestimmt selbst, wo der Render-Speicher liegt. Deshalb können Sie das hier nicht einstellen.');
+const NOTE_DRIVER = L('De browser kiest zelf de videokaart. Daarom kun je dit hier niet instellen.', 'Der Browser wählt die Grafikkarte selbst. Deshalb können Sie das hier nicht einstellen.');
+const NOTE_RESOLUTION = L('Hoe groot de browser het beeld tekent, stel je in bij 3D-resolutie op het tabblad Browser.', 'Wie groß der Browser das Bild zeichnet, stellen Sie bei 3D-Auflösung auf der Registerkarte Browser ein.');
+const NOTE_FULLSCREEN = L('Deze browser kan het spel niet op het volledige scherm tonen.', 'Dieser Browser kann das Spiel nicht im Vollbild zeigen.');
+const TOUCH_CHOICES = [['auto', 'Automatisch'], ['on', L('Aan', 'An')], ['off', L('Uit', 'Aus')]];
 /** FUN_00488248 with mode 3 of table 0x4ab4d8: Format '%d x %d'. */
 const MODE_3D = '640 x 480';
 
 /** Help on the port's own tab. Menu.hlp has nothing on it. */
 const BROWSER_TOPIC = {
-  title: 'Weergave: browser',
+  title: L('Weergave: browser', 'Anzeige: Browser'),
   paragraphs: [
-    'Deze instellingen horen bij de browser, niet bij het originele spel. Ze gaan meteen in en gelden voor alle spelers op dit apparaat. Annuleren zet ze terug.',
-    [{ t: '3D-resolutie', b: 1 }, { t: ' is de hoogte in pixels waarop het 3D-beeld wordt getekend. Automatisch volgt de grootte van het scherm, en zonder 3D kaart de resolutie van het spel. ' }, { t: 'Renderschaal', b: 1 }, { t: ' vergroot of verkleint dat beeld, in de breedte en in de hoogte. De menu\'s en het dashboard veranderen daardoor niet. Daaronder zie je hoeveel pixels dat wordt. De GPU-limiet is het grootste beeld dat de videokaart aankan.' }],
-    [{ t: 'Volume', b: 1 }, { t: ' regelt al het geluid van het spel, bovenop de schuifbalken in het Opties-menu.' }],
-    [{ t: 'Beeldjes per seconde tonen', b: 1 }, { t: ' laat tijdens de race zien hoe vloeiend het spel loopt.' }],
-    [{ t: 'Volledig scherm', b: 1 }, { t: ' vult het hele scherm, zoals het origineel. Sommige browsers kunnen dit niet.' }],
-    [{ t: 'Aanraakbediening', b: 1 }, { t: ' toont het stuur en de knoppen in de race. Automatisch doet dat alleen op een aanraakscherm.' }],
-    [{ t: 'Deadzone gamepad', b: 1 }, { t: ' is hoe ver je de stick moet bewegen voordat de auto stuurt.' }],
+    L('Deze instellingen horen bij de browser, niet bij het originele spel. Ze gaan meteen in en gelden voor alle spelers op dit apparaat. Annuleren zet ze terug.', 'Diese Einstellungen gehören zum Browser, nicht zum Originalspiel. Sie gelten sofort und für alle Spieler auf diesem Gerät. Abbrechen setzt sie zurück.'),
+    [{ t: L('3D-resolutie', '3D-Auflösung'), b: 1 }, { t: L(' is de hoogte in pixels waarop het 3D-beeld wordt getekend. Automatisch volgt de grootte van het scherm, en zonder 3D kaart de resolutie van het spel. ', ' ist die Höhe in Pixeln, in der das 3D-Bild gezeichnet wird. Automatisch folgt der Größe des Bildschirms, ohne 3D karte der Auflösung des Spiels. ') }, { t: L('Renderschaal', 'Renderskalierung'), b: 1 }, { t: L(' vergroot of verkleint dat beeld, in de breedte en in de hoogte. De menu\'s en het dashboard veranderen daardoor niet. Dat gaat van 0,25× tot 5× in stappen van 0,25×. Boven 1× wordt het beeld scherper teruggeschaald naar het scherm. Daaronder zie je hoeveel pixels dat wordt. De GPU-limiet is het grootste beeld dat de videokaart aankan.', ' vergrößert oder verkleinert dieses Bild in Breite und Höhe. Menüs und Armaturenbrett ändern sich dadurch nicht. Das geht von 0,25× bis 5× in Schritten von 0,25×. Über 1× wird das Bild schärfer auf den Bildschirm verkleinert. Darunter sehen Sie, wie viele Pixel das ergibt. Das GPU-Limit ist das größte Bild, das die Grafikkarte schafft.') }],
+    [{ t: 'MSAA', b: 1 }, { t: L(' maakt schuine randen in het 3D-beeld gladder: uit, 2×, 4× of 8×. Meer kost meer van de videokaart. Wat niet past, bij een grote schaal of in de 8-bit modi, staat eronder met wat het spel dan gebruikt.', ' glättet schräge Kanten im 3D-Bild: aus, 2×, 4× oder 8×. Mehr kostet mehr Grafikleistung. Was nicht passt, bei großer Skalierung oder in den 8-Bit-Modi, steht darunter mit dem, was das Spiel dann verwendet.') }],
+    [{ t: L('Volume', 'Lautstärke'), b: 1 }, { t: L(' regelt al het geluid van het spel, bovenop de schuifbalken in het Opties-menu.', ' regelt den gesamten Ton des Spiels, zusätzlich zu den Schiebereglern im Menü Optionen.') }],
+    [{ t: L('Beeldjes per seconde tonen', 'Bilder pro Sekunde zeigen'), b: 1 }, { t: L(' laat tijdens de race zien hoe vloeiend het spel loopt.', ' zeigt während des Rennens, wie flüssig das Spiel läuft.') }],
+    [{ t: L('Tandwiel tonen', 'Zahnrad zeigen'), b: 1 }, { t: L(' toont de knop voor deze instellingen in de race. F9 verbergt of toont hem ook. In een pauze of bij de vraag om te stoppen staat hij er altijd, en met een gamepad opent Y daar de instellingen.', ' zeigt im Rennen die Taste für diese Einstellungen. F9 blendet sie auch aus oder ein. In einer Pause oder bei der Frage zum Beenden ist sie immer da, und mit einem Gamepad öffnet Y dort die Einstellungen.') }],
+    [{ t: L('Volledig scherm', 'Vollbild'), b: 1 }, { t: L(' vult het hele scherm, zoals het origineel. Sommige browsers kunnen dit niet.', ' füllt den ganzen Bildschirm, wie das Original. Manche Browser können das nicht.') }],
+    [{ t: L('Aanraakbediening', 'Touch-Steuerung'), b: 1 }, { t: L(' toont het stuur en de knoppen in de race. Automatisch doet dat alleen op een aanraakscherm.', ' zeigt Lenkrad und Tasten im Rennen. Automatisch tut das nur auf einem Touchscreen.') }],
+    [{ t: L('Deadzone gamepad', 'Totzone Gamepad'), b: 1 }, { t: L(' is hoe ver je de stick moet bewegen voordat de auto stuurt.', ' ist, wie weit Sie den Stick bewegen müssen, bevor das Auto lenkt.') }],
+    [{ t: L('Taal', 'Sprache'), b: 1 }, { t: L(' kiest tussen A2 Racer 4 in het Nederlands en Autobahn Raser III, de Duitse uitgave. Elke versie heeft haar eigen spelers en instellingen.', ' wählt zwischen Autobahn Raser III auf Deutsch und A2 Racer 4, der niederländischen Ausgabe. Jede Version hat ihre eigenen Spieler und Einstellungen.') }],
   ],
 };
 
@@ -663,7 +668,7 @@ export class TfrmDisplaySettings extends PlainDialog {
       label.onClick = () => d.notApplicable(note);
     }
     for (const page of [0, 1]) {
-      const hint = new Label(this.PageControl.x, this.btnOk.y - 6, 290, 34, 'Grijs geldt niet in de browser. Klik erop voor uitleg.', { ...FONT_SMALL, color: COLOR_GREY }, { layout: 'center', wordWrap: true });
+      const hint = new Label(this.PageControl.x, this.btnOk.y - 6, 290, 34, L('Grijs geldt niet in de browser. Klik erop voor uitleg.', 'Grau gilt nicht im Browser. Klicken Sie darauf für eine Erklärung.'), { ...FONT_SMALL, color: COLOR_GREY }, { layout: 'center', wordWrap: true });
       hint.page = page;
       this.add(hint);
     }
@@ -707,29 +712,51 @@ export class TfrmDisplaySettings extends PlainDialog {
       this.add(value);
       return { control, value };
     };
-    label(12, 30, '3D-resolutie');
+    label(12, 30, L('3D-resolutie', '3D-Auflösung'));
     this.rowResolution = place(new PlainStepper(column, top + 12, width, 30, { onStep: (dir) => this.stepResolution(dir) }));
-    this.rowScale = track(54, 'Renderschaal', { min: 25, max: 200, step: 5, keyStep: 25, onChange: (v) => this.port.set('renderScale', v) });
-    this.lblEffective = label(92, 24, '');
-    this.lblLimit = label(116, 36, '', FONT_SMALL);
-    this.rowVolume = track(158, 'Volume', { min: 0, max: 100, keyStep: 5, onChange: (v) => this.port.set('volume', v) });
-    this.chkFps = place(new PlainCheck(left, top + 198, width + 100, 26, { onClick: () => this.port.set('showFps', this.chkFps.checked) }));
-    this.chkFps.caption = 'Beeldjes per seconde tonen';
-    this.chkFullscreen = place(new PlainCheck(left, top + 232, width + 100, 26, { onClick: () => this.port.set('fullscreen', this.chkFullscreen.checked) }));
-    this.chkFullscreen.caption = 'Volledig scherm';
-    this.chkFullscreen.enabled = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-    label(272, 30, 'Aanraakbediening');
+    this.rowScale = track(46, L('Renderschaal', 'Renderskalierung'), { min: SCALE_MIN, max: SCALE_MAX, step: SCALE_STEP, keyStep: SCALE_STEP, onChange: (v) => this.port.set('renderScale', v) });
+    label(80, 30, 'MSAA');
     let x = column;
+    this.msaaChoices = MSAA_CHOICES.map(([value, caption]) => {
+      const radio = place(new PlainRadio(x, top + 80, 66, 30, { group: 'msaa', onClick: () => this.port.set('msaa', Number(value)) }));
+      radio.caption = caption;
+      radio.value = Number(value);
+      x += 66;
+      return radio;
+    });
+    this.lblEffective = label(112, 22, '', FONT_SMALL);
+    this.lblLimit = label(132, 34, '', FONT_SMALL);
+    this.rowVolume = track(168, L('Volume', 'Lautstärke'), { min: 0, max: 100, keyStep: 5, onChange: (v) => this.port.set('volume', v) });
+    this.chkFps = place(new PlainCheck(left, top + 202, width + 100, 26, { onClick: () => this.port.set('showFps', this.chkFps.checked) }));
+    this.chkFps.caption = L('Beeldjes per seconde tonen', 'Bilder pro Sekunde zeigen');
+    this.chkFullscreen = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set('fullscreen', this.chkFullscreen.checked) }));
+    this.chkFullscreen.caption = L('Volledig scherm', 'Vollbild');
+    this.chkFullscreen.enabled = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+    this.chkCog = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set('showCog', this.chkCog.checked) }));
+    this.chkCog.caption = L('Tandwiel tonen in de race (F9)', 'Zahnrad im Rennen zeigen (F9)');
+    label(292, 30, L('Aanraakbediening', 'Touch-Steuerung'));
+    x = column;
     this.touchChoices = TOUCH_CHOICES.map(([value, caption]) => {
       const w = caption.length > 3 ? 122 : 62;
-      const radio = place(new PlainRadio(x, top + 272, w, 30, { group: 'touch', onClick: () => this.port.set('touch', value) }));
+      const radio = place(new PlainRadio(x, top + 292, w, 30, { group: 'touch', onClick: () => this.port.set('touch', value) }));
       radio.caption = caption;
       radio.value = value;
       x += w;
       return radio;
     });
-    this.rowDeadzone = track(314, 'Deadzone gamepad', { min: 0, max: 50, keyStep: 2, onChange: (v) => this.port.set('deadzone', v / 100) });
-    label(364, 36, 'Deze instellingen horen bij de browser, niet bij een speler. Ze gaan meteen in en Annuleren zet ze terug.', FONT_SMALL);
+    this.rowDeadzone = track(328, L('Deadzone gamepad', 'Totzone Gamepad'), { min: 0, max: 50, keyStep: 2, onChange: (v) => this.port.set('deadzone', v / 100) });
+    // The edition, each in its own language (docs/intentional-differences.md). Another edition opens
+    // anew with its own players and settings; this one's stay as they are.
+    label(364, 30, L('Taal · Sprache', 'Sprache · Taal'));
+    x = column;
+    this.editionChoices = Object.values(EDITIONS).map((e) => {
+      const radio = place(new PlainRadio(x, top + 364, 122, 30, { group: 'edition', onClick: () => e.id !== edition.id && switchTo(e.id) }));
+      radio.caption = e.language;
+      radio.value = e.id;
+      x += 122;
+      return radio;
+    });
+    label(404, 36, L('Deze instellingen horen bij de browser, niet bij een speler. Ze gaan meteen in en Annuleren zet ze terug.', 'Diese Einstellungen gehören zum Browser, nicht zu einem Spieler. Sie gelten sofort, Abbrechen setzt sie zurück.'), FONT_SMALL);
   }
 
   /** A value not in the list counts as Auto, the setting's default. */
@@ -749,19 +776,22 @@ export class TfrmDisplaySettings extends PlainDialog {
     row.canDown = k > 0;
     row.canUp = k < RESOLUTIONS.length - 1;
     this.rowScale.control.setValue(port.get('renderScale'), false);
-    this.rowScale.value.setText(port.get('renderScale') + '%');
+    this.rowScale.value.setText(scaleText(port.get('renderScale')));
+    for (const radio of this.msaaChoices) radio.setChecked(radio.value === port.get('msaa'));
+    this.chkCog.checked = port.get('showCog');
     this.rowVolume.control.setValue(port.get('volume'), false);
     this.rowVolume.value.setText(port.get('volume') + '%');
     this.chkFps.checked = port.get('showFps');
     this.chkFullscreen.checked = this.chkFullscreen.enabled && port.get('fullscreen');
     for (const radio of this.touchChoices) radio.setChecked(radio.value === port.get('touch'));
+    for (const radio of this.editionChoices) radio.setChecked(radio.value === edition.id);
     const percent = Math.round(port.get('deadzone') * 100);
     this.rowDeadzone.control.setValue(percent, false);
     this.rowDeadzone.value.setText(percent + '%');
-    const limit = maxRenderSize(this.rt.data.app);
-    const size = viewSize(port, limit, this.settings.resolution);
-    this.lblEffective.setText(`3D-beeld: ${size.width} × ${size.height} pixels`);
-    this.lblLimit.setText(size.limited ? `GPU-limiet: de videokaart tekent niet groter dan ${limit} pixels breed of hoog.` : '');
+    const limits = gpuLimits(this.rt.data.app);
+    const [line, ...notes] = describeView(viewSize(port, limits, this.settings.resolution), limits.size);
+    this.lblEffective.setText(line);
+    this.lblLimit.setText(notes.join(' '));
     this.invalidate();
   }
 

@@ -9,6 +9,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { chromium } from 'playwright';
+import { ed } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
@@ -24,7 +25,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
-await page.goto(`${base}?race=1&bot=1&bench=1&etappe=${etappe}`);
+await page.goto(ed(`${base}?race=1&bot=1&bench=1&etappe=${etappe}`));
 await page.waitForFunction(() => window.__race && window.__race.m && window.__renderer, null, { timeout: 180000 });
 await page.waitForTimeout(8000);
 const out = await page.evaluate(async (ms) => {

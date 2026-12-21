@@ -16,7 +16,7 @@ evidence/desktop/*/profile/
 .claude/
 
 # Over GitHub's 100 MB limit per file: large-files/ holds the pieces, tools/large-files.mjs restores these.
-public/assets/game/rcs.img
+prepared/game/rcs.img
 original-game-decompiled/original/install/rcs.img
 original-game-decompiled/original/disc/Data/rcs.IMG
 

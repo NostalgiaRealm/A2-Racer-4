@@ -11,6 +11,7 @@
 // not need its own draw call: only blend and depth state changes do.
 import * as THREE from 'three';
 import { modeGrid } from '../settings.js';
+import { at } from '../edition.js';
 
 const DYNAMIC_VERTS = 120000;
 const STATIC_VERTS = 240000;
@@ -33,9 +34,9 @@ const SPIN_COS = Math.cos(20 * Math.PI / 180);
 const TICK_MS = 1000 / 60;      // TICK_SECONDS in race-runner.js
 // Vertex arrays in game memory. gfx_wolk and gfx_bwlk sort their 70 slots every frame, so one
 // address holds another puff each tick: FUN_00446fe0, FUN_0043de00. Flag: FUN_0043fff0.
-const SMOKE_VERTS = [0x6f5090, 0x6fa298];
-const BWLK_VERTS = [0x6c4208, 0x6c9410];
-const FLAG_VERTS = [0x6c9468, 0x6cbee8];
+const SMOKE_VERTS = [at(0x6f5090), at(0x6fa298)];
+const BWLK_VERTS = [at(0x6c4208), at(0x6c9410)];
+const FLAG_VERTS = [at(0x6c9468), at(0x6cbee8)];
 // What the flag sheet reaches in clip space at the far end of its wave, z 6, with the default
 // projection: half sizes 5 and 3.75 (FUN_0043fff0), 67.5 degrees (FUN_0044c200).
 const FLAG_REACH_X = (5 / 6) / Math.tan((33.75 * Math.PI) / 180);
@@ -423,7 +424,7 @@ export class D3DRenderer {
     // FUN_0045dce0 draws all particles: one mesh per live particle (FUN_0045ec30), so an
     // occurrence number names another particle after one dies. The pass already has a guard
     // hook, see GUARDED in tools/recomp/replacements.py: mark the draws made inside it.
-    const hook = m.thunkId('hook!guard_0045dce0');
+    const hook = m.thunkId(`hook!guard_${at(0x0045dce0).toString(16).padStart(8, '0')}`);
     const guarded = m.thunks[hook];
     m.thunks[hook] = (esp, ecx, edx, eax) => {
       this.noBlend = true;
@@ -1068,9 +1069,16 @@ export class D3DRenderer {
     fit(this.hudClipMap, this.hudScreenMap);
   }
 
+  /** Most MSAA samples a render target can have here (WebGL2 MAX_SAMPLES). */
+  get maxSamples() {
+    return this.three.capabilities.maxSamples || 0;
+  }
+
   /**
    * canvasW, canvasH: the drawing buffer, native. area: the part of it the 3D view fills.
-   * effective: the size the 3D view renders at, from the resolution and render scale settings.
+   * effective: the size the 3D view renders at and its MSAA samples, from the resolution, render
+   * scale and anti-aliasing settings. False when the GPU could not make that target: the caller
+   * then asks again with a size that worked.
    */
   setRenderSize(canvasW, canvasH, area = null, effective = null) {
     this.viewW = canvasW;
@@ -1081,23 +1089,57 @@ export class D3DRenderer {
     if (this.indexed) {
       this.updateClipMap();
       this.indexedTargets();
-      return;
+      return true;
     }
-    const direct = this.effective.width === this.area.w && this.effective.height === this.area.h;
+    const samples = this.effective.samples || 0;
+    const direct = !samples && this.effective.width === this.area.w && this.effective.height === this.area.h;
+    let ok = true;
     if (direct) {
       if (this.renderTarget) {
         this.renderTarget.dispose();
         this.renderTarget = null;
       }
-    } else if (!this.renderTarget || this.renderTarget.width !== this.effective.width || this.renderTarget.height !== this.effective.height) {
+    } else if (!this.renderTarget || this.renderTarget.width !== this.effective.width || this.renderTarget.height !== this.effective.height || this.renderTarget.samples !== samples) {
       if (this.renderTarget) this.renderTarget.dispose();
       this.renderTarget = new THREE.WebGLRenderTarget(this.effective.width, this.effective.height, {
         minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, stencilBuffer: false,
-        colorSpace: THREE.LinearSRGBColorSpace,
+        colorSpace: THREE.LinearSRGBColorSpace, samples,
       });
-      this.blitQuad.material.uniforms.map.value = this.renderTarget.texture;
+      ok = this.targetWorks(this.renderTarget);
+      if (!ok) {
+        this.renderTarget.dispose();
+        this.renderTarget = null;
+      }
+      this.blitQuad.material.uniforms.map.value = this.renderTarget ? this.renderTarget.texture : null;
     }
+    // Above the view's own size, every screen pixel averages the rendered pixels it covers, up to
+    // 6 × 6 of them: plain bilinear filtering would read only 2 × 2 and shimmer at 3× and beyond.
+    const u = this.blitQuad.material.uniforms;
+    const rx = this.effective.width / this.area.w;
+    const ry = this.effective.height / this.area.h;
+    u.taps.value = Math.max(1, Math.min(6, Math.ceil(Math.max(rx, ry) - 0.01)));
+    u.footprint.value.set(rx / this.effective.width, ry / this.effective.height);
     this.updateClipMap();
+    return ok;
+  }
+
+  /** Whether the GPU made this target: a complete framebuffer and no out-of-memory error. */
+  targetWorks(target) {
+    const three = this.three;
+    const gl = three.getContext();
+    while (gl.getError() !== gl.NO_ERROR) { /* earlier errors are not this target's */ }
+    try {
+      three.initRenderTarget(target);
+      three.setRenderTarget(target);
+      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+      three.clear(true, true, false);
+      const error = gl.getError();
+      three.setRenderTarget(null);
+      return status === gl.FRAMEBUFFER_COMPLETE && error !== gl.OUT_OF_MEMORY && !gl.isContextLost();
+    } catch {
+      three.setRenderTarget(null);
+      return false;
+    }
   }
 
   blitSetup() {
@@ -1105,9 +1147,23 @@ export class D3DRenderer {
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
     const mat = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3,
-      uniforms: { map: { value: null } },
+      uniforms: { map: { value: null }, taps: { value: 1 }, footprint: { value: new THREE.Vector2() } },
       vertexShader: 'in vec3 position; out vec2 vUV; void main() { vUV = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'precision highp float; uniform sampler2D map; in vec2 vUV; out vec4 c; void main() { c = texture(map, vUV); }',
+      // taps × taps samples spread over the footprint of one screen pixel in the rendered image.
+      fragmentShader: `precision highp float; uniform sampler2D map; uniform int taps; uniform vec2 footprint; in vec2 vUV; out vec4 c;
+        void main() {
+          if (taps <= 1) { c = texture(map, vUV); return; }
+          vec4 sum = vec4(0.0);
+          float n = float(taps);
+          for (int j = 0; j < 6; j++) {
+            if (j >= taps) break;
+            for (int i = 0; i < 6; i++) {
+              if (i >= taps) break;
+              sum += texture(map, vUV + (vec2(float(i), float(j)) + 0.5 - n * 0.5) / n * footprint);
+            }
+          }
+          c = sum / (n * n);
+        }`,
       depthTest: false,
       depthWrite: false,
     });

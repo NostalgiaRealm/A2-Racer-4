@@ -12,6 +12,7 @@ import { Vfs } from '../source/host/vfs.js';
 import { Race } from '../source/host/race.js';
 import { pinRace } from '../source/host/race-setup.js';
 import { GameInput } from '../source/input/keyboard.js';
+import './edition-url.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = (name, def) => {
@@ -44,9 +45,9 @@ race.boot();
 const v = m.view;
 // Addresses: docs/research/sim-vehicle.md C11. Damage as FUN_0044c950 reads it.
 const state = () => {
-  const index = m.i32[0x6fba58 >> 2];
-  const car = m.u32[0x715e50 >> 2] + index * 0xF0;
-  const obj = m.u32[0x73b0d0 >> 2] + v.getInt32(car + 0x24, true) * 0xA9;
+  const index = m.i32[__at(0x6fba58) >> 2];
+  const car = m.u32[__at(0x715e50) >> 2] + index * 0xF0;
+  const obj = m.u32[__at(0x73b0d0) >> 2] + v.getInt32(car + 0x24, true) * 0xA9;
   const phys = m.u32[(car + 0x10) >> 2];
   const ivp = phys ? v.getUint32(phys + 0x30, true) : 0;
   const act0 = ivp ? v.getUint32(ivp + 0x44, true) : 0;
@@ -54,16 +55,16 @@ const state = () => {
   return {
     forward: v.getFloat32(car + 0xC4, true),
     side: v.getFloat32(car + 0xBC, true),
-    hud: m.i32[0x6fba64 >> 2],
+    hud: m.i32[__at(0x6fba64) >> 2],
     gear: phys ? m.i32[(phys + 0xE4) >> 2] : 0,
     pos: [f(0x50), f(0x54), f(0x58)],
     yaw: Math.atan2(f(0x30), f(0x38)),
-    steer: v.getFloat32(0x6fbabc, true),
-    brake: v.getFloat32(0x6fbabc + 4, true),
-    gas: v.getFloat32(0x6fbabc + 8, true),
+    steer: v.getFloat32(__at(0x6fbabc), true),
+    brake: v.getFloat32(__at(0x6fbabc) + 4, true),
+    gas: v.getFloat32(__at(0x6fbabc) + 8, true),
     omega: act0 ? v.getFloat32(act0 + 0x94, true) : 0,
     limit: act0 ? v.getFloat32(act0 + 0x70, true) : 0,
-    damage: v.getInt32(m.call(0x00426f60, [index], 0x005d3460) + 0xC, true),
+    damage: v.getInt32(m.call(__at(0x00426f60), [index], __at(0x005d3460)) + 0xC, true),
     moving: phys ? m.u8[v.getUint32(v.getUint32(phys + 8, true) + 0xA4, true) + 0x5C] : 0,
   };
 };

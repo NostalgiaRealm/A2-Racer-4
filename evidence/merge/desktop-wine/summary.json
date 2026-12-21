@@ -1,0 +1,38 @@
+{
+ "package": "release/win-unpacked/a2racer4.exe, built from this working copy (version field 1.2.4)",
+ "environment": "Wine 11.23 Staging on the Fedora host, fresh prefix, private Xvfb. Not Windows.",
+ "date": "2026-12-21",
+ "results": {
+  "chooser in the Windows package": {
+   "ok": true,
+   "detail": {
+    "url": "a2racer4://game/"
+   }
+  },
+  "Dutch edition to its menu": {
+   "ok": true,
+   "detail": {
+    "form": "TfrmIntro"
+   }
+  },
+  "German edition to its menu": {
+   "ok": true,
+   "detail": {
+    "form": "TfrmIntro"
+   }
+  },
+  "German race on Amsterdam under Wine: bot drives, sound": {
+   "ok": true,
+   "detail": {
+    "chunk": 127,
+    "speed": 25,
+    "audio": "running",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6700 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+   }
+  },
+  "no page or console errors": {
+   "ok": true,
+   "detail": []
+  }
+ }
+}

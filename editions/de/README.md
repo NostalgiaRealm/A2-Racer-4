@@ -1,4 +1,23 @@
-# Autobahn Raser III – Die Polizei schlägt zurück! in the browser
+# Autobahn Raser III – Die Polizei schlägt zurück!, the German edition
+
+Since 2026-12-20 the German edition is part of the A2 Racer 4 port: one site, one set of downloads, and a choice of language before play. Players pick *Deutsch* on the first page, or later in Options, tab Browser. How the two editions share code and files: the port's [README](../../README.md) and [AGENTS.md](../../AGENTS.md). Old saves of the separate German port on games.nostalgiarealm.com stay readable: the German edition keeps their storage names.
+
+This folder holds what is the German edition's own:
+
+| Path | What |
+|---|---|
+| [`original-game-decompiled/`](original-game-decompiled/README.md) | The decompile of the German game: generated C and assembly, resources, Ghidra projects, the game's own files |
+| `large-files/` | The German `rcs.img` in two pieces, restored on `npm ci` |
+| `prepared/` | What `tools/prepare-assets.py --edition de` makes from the original. `tools/share-editions.mjs` serves it from `public/editions/de/`, storing only what differs from the Dutch files |
+| [`tools/recomp/`](tools/recomp/) | The recompiler configuration for the German `spel.dat`, its owner fixes and how it was derived from the Dutch addresses. `tools/recomp/build.py --edition de` reads it |
+| `tools/match/`, `tools/wine/`, `tools/reference-wine/`, `tools/port-text/` | Research tools of the German port: address matching against A2 Racer 4, the original under Wine, text extraction |
+| `docs/`, `evidence/`, `CHANGELOG.md` | The separate port's documents, measurements and history up to its last release, 1.0.2 of 2026-12-17 |
+
+The separate repositories, [GitHub](https://github.com/NostalgiaRealm/Autobahn-Raser-III) and [GitLab](https://gitlab.com/Nostalgia_Realm/Autobahn-Raser-III), keep that history and its releases 1.0.0 to 1.0.2; this folder was merged with it, so `git log -- editions/de` shows it.
+
+The text below is the separate port's README at 1.0.2. Its commands describe that repository, not this one.
+
+## The separate port's README at 1.0.2
 
 Tested: etappe 0 (Amsterdam) from the German menu through a whole race to the results and save, set against the original under Wine, in headless Chromium and on the live site; all 10 etappes boot with all 8 cars; the Linux package launched. Not tested: Firefox, WebKit, a real phone, the Windows and macOS packages started. Not every etappe was played through. See [what was checked](docs/validation.md) and [the feature status](docs/feature-parity.md).
 
@@ -10,7 +29,7 @@ Version 1.0.2. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.0.2.md
 
 The engineering base is the A2 Racer 4 port in `/home/rick/Documents/Rebuilds/A2 Racer 4/`: the same game in its Dutch edition. What matched and what was adapted: [`docs/reuse-map.md`](docs/reuse-map.md).
 
-## Documents
+### Documents
 
 | Document | Content |
 |---|---|
@@ -139,7 +158,7 @@ tools/deploy-website.sh
 | Steer | Left, Right | Left stick, D-pad | Wheel left and right |
 | Gas | Up | RT or A | Wheel, upper half |
 | Brake, then reverse | Down | LT, B, D-pad down | Wheel, lower half |
-| Turbo, Handbremse, Hupe | Ctrl, Alt, Space | X, RB, Y | Buttons |
+| Turbo, Handbremse, Hupe | Ctrl, Alt, Space | X, RB, Y | Buttons; the handbrake is the pedal, without a word |
 | Zurücksetzen | Enter | L3 | Gear, then Auto zurücksetzen |
 | Pause, quit | P; Esc, then J or N | Start; Back | Gear, then Rennen beenden |
 | Settings | F9 in a race; Optionen, Erweitert, tab Browser in the menu | | Gear |

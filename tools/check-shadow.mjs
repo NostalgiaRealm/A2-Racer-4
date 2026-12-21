@@ -9,6 +9,7 @@
 //   node tools/check-shadow.mjs [--seconds 20] [--hz 144] [--url http://127.0.0.1:4180/] [--out evidence/shadow/summary.json]
 import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { ed } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
@@ -35,7 +36,7 @@ if (hz) {
     };
   }, hz);
 }
-await page.goto(base + '?race=1&bot=1&bench=1');
+await page.goto(ed(base + '?race=1&bot=1&bench=1'));
 await page.waitForFunction(() => window.__race && window.__race.m && window.__renderer, null, { timeout: 180000 });
 await page.waitForTimeout(8000);
 await page.evaluate(() => {

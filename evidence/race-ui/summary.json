@@ -14,7 +14,7 @@
  "touch: wheel up is gas, car accelerates": {
   "ok": true,
   "detail": {
-   "speed": 17.315200805664062,
+   "speed": 17.276962280273438,
    "gas": 100
   }
  },
@@ -40,7 +40,7 @@
  "touch: wheel down brakes, then reverses": {
   "ok": true,
   "detail": {
-   "fastestBackward": -14.40518569946289,
+   "fastestBackward": -26.637304306030273,
    "brake": 100
   }
  },
@@ -146,7 +146,12 @@
    "effective": {
     "width": 1600,
     "height": 720,
-    "limited": false
+    "limited": false,
+    "reason": null,
+    "scale": 1,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    },
    "drawing": [
     1600,
@@ -161,13 +166,18 @@
    "effective": {
     "width": 533,
     "height": 240,
-    "limited": false
+    "limited": false,
+    "reason": null,
+    "scale": 0.5,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    },
    "target": [
     533,
     240
    ],
-   "text": "3D-beeld: 533 × 240 pixels"
+   "text": "3D-beeld: 533 × 240 pixels · schaal 0,5× · MSAA uit"
   }
  },
  "settings: survive a restart": {
@@ -176,7 +186,12 @@
    "effective": {
     "width": 533,
     "height": 240,
-    "limited": false
+    "limited": false,
+    "reason": null,
+    "scale": 0.5,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    }
   }
  },
@@ -186,7 +201,12 @@
    "effective": {
     "width": 3200,
     "height": 1440,
-    "limited": false
+    "limited": false,
+    "reason": null,
+    "scale": 2,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    },
    "target": [
     3200,
@@ -204,9 +224,92 @@
    "size": {
     "width": 2048,
     "height": 922,
-    "limited": true
+    "limited": true,
+    "reason": "gpu",
+    "scale": 1.28,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    },
-   "line": "3D-beeld: 2048 × 922 pixels · GPU-limiet"
+   "line": "3D-beeld: 2048 × 922 pixels · schaal 1,28× · MSAA uit GPU-limiet: de videokaart tekent niet groter dan 2048 pixels breed of hoog."
+  }
+ },
+ "settings: scale stops 0.25× to 5× and MSAA up to 8× render as set": {
+  "ok": true,
+  "detail": {
+   "out": [
+    {
+     "scale": 25,
+     "msaa": 0,
+     "width": 400,
+     "samples": 0,
+     "why": null,
+     "failed": false,
+     "target": [
+      400,
+      0
+     ]
+    },
+    {
+     "scale": 75,
+     "msaa": 2,
+     "width": 1200,
+     "samples": 2,
+     "why": null,
+     "failed": false,
+     "target": [
+      1200,
+      2
+     ]
+    },
+    {
+     "scale": 100,
+     "msaa": 0,
+     "width": 1600,
+     "samples": 0,
+     "why": null,
+     "failed": false,
+     "target": null
+    },
+    {
+     "scale": 150,
+     "msaa": 4,
+     "width": 2400,
+     "samples": 4,
+     "why": null,
+     "failed": false,
+     "target": [
+      2400,
+      4
+     ]
+    },
+    {
+     "scale": 300,
+     "msaa": 8,
+     "width": 4800,
+     "samples": 2,
+     "why": "memory",
+     "failed": false,
+     "target": [
+      4800,
+      2
+     ]
+    },
+    {
+     "scale": 500,
+     "msaa": 0,
+     "width": 8000,
+     "samples": 0,
+     "why": null,
+     "failed": false,
+     "target": [
+      8000,
+      0
+     ]
+    }
+   ],
+   "max": 8,
+   "steps": 20
   }
  },
  "orientation: portrait keeps the controls on screen": {
@@ -215,7 +318,12 @@
    "effective": {
     "width": 720,
     "height": 1600,
-    "limited": false
+    "limited": false,
+    "reason": null,
+    "scale": 1,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    },
    "wheel": {
     "x": 16,
@@ -238,7 +346,12 @@
    "effective": {
     "width": 1600,
     "height": 720,
-    "limited": false
+    "limited": false,
+    "reason": null,
+    "scale": 1,
+    "samples": 0,
+    "askedSamples": 0,
+    "samplesReason": null
    }
   }
  },
@@ -389,7 +502,7 @@
  "pause: the picture stays still": {
   "ok": true,
   "detail": {
-   "frames": 97,
+   "frames": 98,
    "distinct": [
     1
    ]
@@ -465,7 +578,36 @@
    "keys": 40
   }
  },
- "settings: F9 opens with the focus inside, keys stay out of the race, Esc closes": {
+ "settings: F9 hides and shows the gear once per press, a pause shows it, the race gets no key": {
+  "ok": true,
+  "detail": {
+   "cogOff": {
+    "hidden": true,
+    "setting": false
+   },
+   "cogRepeat": {
+    "hidden": true,
+    "setting": false
+   },
+   "cogPaused": {
+    "hidden": false,
+    "setting": false
+   },
+   "cogResumed": {
+    "hidden": true,
+    "setting": false
+   },
+   "cogOn": {
+    "hidden": false,
+    "setting": true
+   },
+   "pause": [
+    1,
+    0
+   ]
+  }
+ },
+ "settings: the gear opens with the focus inside, keys stay out of the race, Esc closes": {
   "ok": true,
   "detail": {
    "focusInside": true,
@@ -611,12 +753,28 @@
    "at18": 0.2682926829268293
   }
  },
+ "gamepad: Y in a pause opens the settings, D-pad changes the scale by 0.25×, B closes and the pause stays": {
+  "ok": true,
+  "detail": {
+   "pause": [
+    1,
+    1,
+    0
+   ],
+   "padOpen": true,
+   "scale": [
+    100,
+    125
+   ],
+   "padClosed": true
+  }
+ },
  "gamepad: left stick click resets the car": {
   "ok": true,
   "detail": {
    "stamp": [
     0,
-    10550
+    11466
    ]
   }
  },
@@ -636,7 +794,7 @@
    "pulses": [
     84
    ],
-   "dpad": 90,
+   "dpad": 95,
    "stick": 100
   }
  },

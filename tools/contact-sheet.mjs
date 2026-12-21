@@ -3,6 +3,7 @@
 //   node tools/contact-sheet.mjs [--count 12] [--every 8] [--out evidence/smoke] [--size 1280x720] [--gpu]
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
+import { ed } from './edition-url.mjs';
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
@@ -14,7 +15,7 @@ const browser = await chromium.launch({ headless: true, args: ['--autoplay-polic
 const page = await browser.newPage({ viewport: { width: w, height: h } });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message, (e.stack || '').split('\n').slice(0, 6).join(' | ')));
 page.on('console', (m) => { if (m.type() === 'error') console.log('[console]', m.text().slice(0, 240)); });
-await page.goto(opt('url', 'http://127.0.0.1:4180/?race=1&bot=1'));
+await page.goto(ed(opt('url', 'http://127.0.0.1:4180/?race=1&bot=1')));
 await page.waitForFunction(() => window.__race && window.__race.m, null, { timeout: 120000 });
 const count = Number(opt('count', 12));
 const every = Number(opt('every', 8));

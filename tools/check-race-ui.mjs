@@ -6,12 +6,16 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright';
+import { ed, EDITION, evidence } from './edition-url.mjs';
+// What the edition's own texts say, where a check reads them.
+const NEXT_RACE = EDITION === 'de' ? 'nächsten Rennen' : 'volgende race';
+const SETTINGS_KEY = EDITION === 'de' ? 'autobahnraser3.settings' : 'a2racer4.settings';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const out = opt('out', 'evidence/race-ui/summary.json');
+const out = opt('out', evidence('evidence/race-ui/summary.json'));
 const dir = dirname(out);
 const base = opt('url', 'http://127.0.0.1:4180/');
 const only = opt('only', '');
@@ -33,14 +37,14 @@ const STATE = `(() => {
   if (!r) return null;
   const m = r.m;
   const v = m.view;
-  const car = m.u32[0x715e50 >> 2] + m.i32[0x6fba58 >> 2] * 0xF0;
+  const car = m.u32[__at(0x715e50) >> 2] + m.i32[__at(0x6fba58) >> 2] * 0xF0;
   const a = window.__app;
   const i = a.runner.input;
   return {
     speed: v.getFloat32(car + 0xC4, true),
-    steer: v.getFloat32(0x6fbabc, true),
-    brake: v.getFloat32(0x6fbabc + 4, true),
-    gas: v.getFloat32(0x6fbabc + 8, true),
+    steer: v.getFloat32(__at(0x6fbabc), true),
+    brake: v.getFloat32(__at(0x6fbabc) + 4, true),
+    gas: v.getFloat32(__at(0x6fbabc) + 8, true),
     clock: r.clock.seconds,
     device: i ? i.device : null,
     touch: i ? { ...i.touch } : null,
@@ -53,18 +57,18 @@ const STATE = `(() => {
     effective: a.runner.effectiveSize,
     drawing: [a.runner.renderer.three.getContext().drawingBufferWidth, a.runner.renderer.three.getContext().drawingBufferHeight],
     target: a.runner.renderer.renderTarget ? [a.runner.renderer.renderTarget.width, a.runner.renderer.renderTarget.height] : null,
-    view: m.i32[0x599c80 >> 2],
+    view: m.i32[__at(0x599c80) >> 2],
     overlay: r.overlayState,
-    gameState: m.i32[0x6fb8a0 >> 2],
-    resetStamp: m.f32[0x5d1b00 >> 2],
-    trackTime: m.call(0x448470, [3]),
-    dashboard: m.i32[0x712784 >> 2],
-    detail: m.i32[0x6fb924 >> 2],
+    gameState: m.i32[__at(0x6fb8a0) >> 2],
+    resetStamp: m.f32[__at(0x5d1b00) >> 2],
+    trackTime: m.call(__at(0x448470), [3]),
+    dashboard: m.i32[__at(0x712784) >> 2],
+    detail: m.i32[__at(0x6fb924) >> 2],
   };
 })()`;
 
 async function openRace(page, query) {
-  await page.goto(`${base}?race=1&bench=1${query}`);
+  await page.goto(ed(`${base}?race=1&bench=1${query}`));
   await page.waitForFunction(() => window.__race && window.__race.m && document.getElementById('loading').hidden, null, { timeout: 180000 });
 }
 function watch(page) {
@@ -82,16 +86,16 @@ async function startRace(context, query) {
 const state = (page) => page.evaluate(STATE);
 const wait = (page, s) => page.waitForTimeout(s * 1000);
 // Game state 0: the countdown is over, so camera keys and the driving controls count.
-const racing = (page) => page.waitForFunction(() => window.__race.m.i32[0x6fb8a0 >> 2] === 0, null, { timeout: 60000 });
+const racing = (page) => page.waitForFunction(() => window.__race.m.i32[__at(0x6fb8a0) >> 2] === 0, null, { timeout: 60000 });
 const held = (page, id) => page.evaluate((i) => document.getElementById(i).classList.contains('held'), id);
 const visible = (page, id) => page.locator('#' + id).isVisible();
 const middle = (box, id) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2, id });
 // The game's own ways into its result screens: FUN_0044cda0 with state 3, and state 6 after a mode.
-const toFinish = (page) => page.evaluate(() => window.__race.m.call(0x44cda0, [3]));
+const toFinish = (page) => page.evaluate(() => window.__race.m.call(__at(0x44cda0), [3]));
 const toGameOver = (page) => page.evaluate(() => {
   const { m } = window.__race;
-  m.u32[0x59a190 >> 2] = 0;
-  m.call(0x44cda0, [6]);
+  m.u32[__at(0x59a190) >> 2] = 0;
+  m.call(__at(0x44cda0), [6]);
 });
 const overlayIs = (page, n) => page.waitForFunction((k) => window.__race.overlayState === k, n, { timeout: 30000 });
 
@@ -322,7 +326,30 @@ if (section('touch')) {
     delete r.renderer.maxTextureSize;
     return { size: r.effectiveSize, line };
   });
-  record('settings: the GPU limit is applied and shown', limited.size.width === 2048 && limited.size.limited && limited.line.includes('GPU-limiet'), limited);
+  record('settings: the GPU limit is applied and shown', limited.size.width === 2048 && limited.size.limited && limited.line.includes(EDITION === 'de' ? 'GPU-Limit' : 'GPU-limiet'), limited);
+  // The render scale's 20 stops from 0.25× to 5×, and each MSAA level as far as this GPU has it.
+  const stops = await page.evaluate(async () => {
+    const r = window.__app.runner;
+    const s = window.__app.settings;
+    const out = [];
+    for (const [scale, msaa] of [[25, 0], [75, 2], [100, 0], [150, 4], [300, 8], [500, 0]]) {
+      s.set('renderScale', scale);
+      s.set('msaa', msaa);
+      await new Promise((ok) => setTimeout(ok, 300));
+      const e = r.effectiveSize;
+      const t = r.renderer.renderTarget;
+      out.push({ scale, msaa, width: e.width, samples: e.samples, why: e.samplesReason, failed: !!e.failed, target: t ? [t.width, t.samples] : null });
+    }
+    s.set('msaa', 0);
+    const range = document.getElementById('set-scale');
+    return { out, max: r.renderer.maxSamples, steps: (Number(range.max) - Number(range.min)) / Number(range.step) + 1 };
+  });
+  const levelFor = (n) => [0, 2, 4, 8].filter((k) => k <= Math.min(n, stops.max)).pop();
+  const stopsOk = stops.steps === 20 && stops.out.every((o) => !o.failed && o.width === Math.round(1600 * o.scale / 100)
+    // Fewer samples only where the memory budget says so, and then with the reason shown.
+    && (o.samples === levelFor(o.msaa) || (o.why === 'memory' && o.samples < levelFor(o.msaa)))
+    && (o.scale === 100 && !o.msaa ? o.target === null : o.target && o.target[0] === o.width && o.target[1] === o.samples));
+  record(`settings: scale stops 0.25× to 5× and MSAA up to ${stops.max}× render as set`, stopsOk, stops);
   await page.evaluate(() => {
     const s = window.__app.settings;
     s.set('renderScale', 100);
@@ -380,7 +407,7 @@ if (section('keyboard')) {
   const gas = await state(page);
   record('keyboard: gas', gas.speed > 5 && gas.gas > 50, { speed: gas.speed, gas: gas.gas });
   // The race clocks start at a trigger on the road, S:0x457ab0.
-  await page.waitForFunction(() => window.__race.m.call(0x448470, [3]) > 0, null, { timeout: 30000 });
+  await page.waitForFunction(() => window.__race.m.call(__at(0x448470), [3]) > 0, null, { timeout: 30000 });
   await page.keyboard.down('ArrowLeft');
   await wait(page, 0.4);
   const left = await state(page);
@@ -502,8 +529,31 @@ if (section('keyboard')) {
   const armed = await state(page);
   record(`keyboard: ${forearm.length} keys held do not end the race`, !armed.ended, { ended: armed.ended, keys: forearm.length });
 
-  // The panel takes the keyboard while it is open.
+  // F9 hides and shows the gear, once per press, and nothing of it reaches the race.
+  const cog = () => page.evaluate(() => ({ hidden: document.getElementById('race-settings').hidden, setting: window.__app.settings.get('showCog') }));
   await page.keyboard.press('F9');
+  await wait(page, 0.1);
+  const cogOff = await cog();
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'F9', key: 'F9', repeat: true, cancelable: true })));
+  await wait(page, 0.1);
+  const cogRepeat = await cog();
+  await page.keyboard.press('KeyP');
+  await wait(page, 0.3);
+  const cogPaused = await cog();
+  const pausedState = await state(page);
+  await page.keyboard.press('Space');
+  await wait(page, 0.3);
+  const cogResumed = await cog();
+  await page.keyboard.press('F9');
+  await wait(page, 0.1);
+  const cogOn = await cog();
+  const afterF9 = await state(page);
+  record('settings: F9 hides and shows the gear once per press, a pause shows it, the race gets no key',
+    cogOff.hidden && !cogOff.setting && cogRepeat.hidden && pausedState.pause === 1 && !cogPaused.hidden && cogResumed.hidden && !cogOn.hidden && cogOn.setting && afterF9.pause === 0,
+    { cogOff, cogRepeat, cogPaused, cogResumed, cogOn, pause: [pausedState.pause, afterF9.pause] });
+
+  // The panel takes the keyboard while it is open.
+  await page.locator('#race-settings').click();
   await wait(page, 0.1);
   const focusInside = await page.evaluate(() => document.getElementById('settings-panel').contains(document.activeElement));
   await page.keyboard.press('KeyP');
@@ -516,7 +566,7 @@ if (section('keyboard')) {
   const afterPanel = await state(page);
   await page.keyboard.up('Escape');
   await wait(page, 0.2);
-  record('settings: F9 opens with the focus inside, keys stay out of the race, Esc closes', focusInside && closedByEsc && afterPanel.pause === 0, { focusInside, closedByEsc, pause: afterPanel.pause });
+  record('settings: the gear opens with the focus inside, keys stay out of the race, Esc closes', focusInside && closedByEsc && afterPanel.pause === 0, { focusInside, closedByEsc, pause: afterPanel.pause });
 
   // A pad that turns up during a keyboard race, and goes again.
   await page.evaluate(() => {
@@ -532,7 +582,7 @@ if (section('keyboard')) {
   const padGone = await state(page);
   await page.keyboard.press('Space');
   await wait(page, 0.3);
-  record('gamepad: found in a keyboard race gives a note, lost pauses', note.includes('volgende race') && padGone.pause === 1, { note, pause: padGone.pause });
+  record('gamepad: found in a keyboard race gives a note, lost pauses', note.includes(NEXT_RACE) && padGone.pause === 1, { note, pause: padGone.pause });
 
   // Full screen: on at the first gesture, out when the player leaves, in again when set again.
   const fullscreen = () => page.evaluate(() => ({ inside: Boolean(document.fullscreenElement), setting: window.__app.settings.get('fullscreen'), stop: !document.getElementById('race-stop').hidden }));
@@ -573,12 +623,12 @@ if (section('keyboard')) {
 
 // --- The Aanraakbediening setting, across a restart and during a race ----------------------------
 if (section('touchsetting')) {
-  const preset = (touch) => {
-    localStorage.setItem('a2racer4.settings', JSON.stringify({ touch, fullscreen: false }));
+  const preset = ({ touch, key }) => {
+    localStorage.setItem(key, JSON.stringify({ touch, fullscreen: false }));
   };
   // On, on a desktop: the wheel takes the mouse and the race binds the virtual joystick.
   let context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-  await context.addInitScript(preset, 'on');
+  await context.addInitScript(preset, { touch: 'on', key: SETTINGS_KEY });
   let page = await startRace(context, '');
   await racing(page);
   const on = await state(page);
@@ -599,7 +649,7 @@ if (section('touchsetting')) {
   await context.close();
   // Off, on a phone: no controls, and the keyboard device. It cannot come on during this race.
   context = await browser.newContext({ viewport: { width: 800, height: 360 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  await context.addInitScript(preset, 'off');
+  await context.addInitScript(preset, { touch: 'off', key: SETTINGS_KEY });
   page = await startRace(context, '');
   await racing(page);
   const off = await state(page);
@@ -608,7 +658,7 @@ if (section('touchsetting')) {
   await wait(page, 0.2);
   const note = await page.locator('#status').textContent();
   const stillOff = !(await visible(page, 'touch-wheel'));
-  record('touch setting: off on a phone gives device 1, and on waits for the next race', off.device === 1 && wheelOff && stillOff && note.includes('volgende race'), { device: off.device, note });
+  record('touch setting: off on a phone gives device 1, and on waits for the next race', off.device === 1 && wheelOff && stillOff && note.includes(NEXT_RACE), { device: off.device, note });
   await context.close();
 }
 
@@ -694,6 +744,32 @@ if (section('gamepad')) {
   const alive = await state(page);
   await padAxis(0, 0);
   record('gamepad: the deadzone follows the setting', dead.pad.steer === 0 && alive.pad.steer > 0, { at50: dead.pad.steer, at18: alive.pad.steer });
+
+  // Settings with only a controller: Start pauses, Y opens the panel, the D-pad moves and changes, B closes.
+  const press = async (n) => {
+    await padButton(n, 1);
+    await wait(page, 0.15);
+    await padButton(n, 0);
+    await wait(page, 0.15);
+  };
+  await padButton(7, 0);
+  await press(9);
+  const padPause = await state(page);
+  await press(3);
+  const padOpen = await page.locator('#settings-panel').isVisible();
+  const scaleBefore = await page.evaluate(() => window.__app.settings.get('renderScale'));
+  await press(13);
+  await press(15);
+  const scaleAfter = await page.evaluate(() => window.__app.settings.get('renderScale'));
+  await press(1);
+  const padClosed = !(await page.locator('#settings-panel').isVisible());
+  const padStill = await state(page);
+  await page.evaluate(() => window.__app.settings.set('renderScale', 100));
+  await press(9);
+  const padResumed = await state(page);
+  record('gamepad: Y in a pause opens the settings, D-pad changes the scale by 0.25×, B closes and the pause stays',
+    padPause.pause === 1 && padOpen && scaleAfter === scaleBefore + 25 && padClosed && padStill.pause === 1 && padResumed.pause === 0,
+    { pause: [padPause.pause, padStill.pause, padResumed.pause], padOpen, scale: [scaleBefore, scaleAfter], padClosed });
   await padButton(7, 0);
 
   // The added actions.
@@ -853,7 +929,7 @@ if (section('failure')) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = watch(await context.newPage());
   await page.route('**/game/spel.wasm', (r) => r.abort());
-  await page.goto(`${base}?form=TfrmMainScreen`);
+  await page.goto(ed(`${base}?form=TfrmMainScreen`));
   await page.waitForFunction(() => window.__app && window.__app.menu && window.__app.menu.screen, null, { timeout: 120000 });
   // startRace goes on into the menu's flow, which waits for the player: not awaited here.
   await page.evaluate(() => {
@@ -876,7 +952,7 @@ if (section('failure')) {
 if (section('intro')) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = watch(await context.newPage());
-  await page.goto(base);
+  await page.goto(ed(base));
   await page.waitForFunction(() => window.__app && window.__app.menu && window.__app.menu.video && window.__app.menu.video.el.currentTime > 0.2, null, { timeout: 120000 });
   const setHidden = (value) => page.evaluate((v) => {
     Object.defineProperty(document, 'hidden', { value: v, configurable: true });

@@ -4,8 +4,9 @@
 // must be in memory before it boots; a member missing from the lists falls back to one
 // synchronous request.
 import { fetchOk, syncGet } from '../fetch-retry.js';
+import { assetUrl, archiveLayout } from '../edition.js';
 
-const BASE = 'assets/game/';
+const url = (name) => assetUrl('game/' + name);
 // fread fills its buffer with at most this many bytes. Anything it reads into the caller's
 // memory directly is exactly what the caller asked for: FUN_00558b35, FUN_0055fb61.
 const CRT_BUFFER = 4096;
@@ -60,10 +61,51 @@ function memberStarts(name, ind) {
   return starts;
 }
 
+/**
+ * Where the bytes of an archive are: [{ start, end, url, at }], sorted. One piece for a plain file. The
+ * German rcs.img has the members it shares byte for byte with the Dutch one read from the Dutch file,
+ * and the rest from its own part (edition.js, tools/share-editions.mjs).
+ */
+function pieces(name, size) {
+  const layout = archiveLayout(name);
+  if (!layout) return [{ start: 0, end: size, url: url(name), at: 0 }];
+  return layout.segments.map(([start, len, file, at]) => ({ start, end: start + len, url: file, at }));
+}
+
+/** The parts of start..start+length, each with where to fetch it. */
+function split(segments, start, length) {
+  const out = [];
+  for (const s of segments) {
+    const a = Math.max(start, s.start);
+    const b = Math.min(start + length, s.end);
+    if (a < b) out.push({ url: s.url, from: s.at + a - s.start, length: b - a, to: a - start });
+  }
+  return out;
+}
+
+async function fetchPieces(segments, start, length, how) {
+  const parts = split(segments, start, length);
+  if (parts.length === 1) return fetchRange(parts[0].url, parts[0].from, length, how);
+  const out = new Uint8Array(length);
+  await Promise.all(parts.map(async (p) => out.set(await fetchRange(p.url, p.from, p.length, how), p.to)));
+  return out;
+}
+
+function syncPieces(segments, start, length) {
+  const out = new Uint8Array(length);
+  let got = 0;
+  for (const p of split(segments, start, length)) {
+    const bytes = syncRange(p.url, p.from, p.length);
+    out.set(bytes, p.to);
+    got = p.to + bytes.length;
+  }
+  return got === length ? out : out.subarray(0, got);
+}
+
 /** Sparse view of a big archive. Spans are sorted by start and may overlap: [start, end, bytes]. */
 class SparseFile {
-  constructor(url, size, starts) {
-    this.url = url;
+  constructor(name, size, starts) {
+    this.segments = pieces(name, size);
     this.size = size;
     this.starts = starts;
     this.spans = [];
@@ -116,7 +158,7 @@ class SparseFile {
     for (const [a, b] of this.gaps(pos, wanted)) {
       // The lists missed this member. The game reads on, so one request takes the rest of it.
       this.misses++;
-      this.addSpan(a, syncRange(this.url, a, this.memberEnd(b - 1) - a));
+      this.addSpan(a, syncPieces(this.segments, a, this.memberEnd(b - 1) - a));
     }
     dst.fill(0, at, at + n);
     for (const s of this.spans) {
@@ -139,14 +181,14 @@ export class GameFiles {
 
   /** Loads the INI files and everything else small and shared. */
   async loadBase(progress) {
-    this.list = await (await fetchOk(BASE + 'files.json')).json();
+    this.list = await (await fetchOk(url('files.json'))).json();
     const eager = this.list.filter((f) => !/^etappe\d\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
     const queue = [...eager];
     await Promise.all(Array.from({ length: 12 }, async () => {
       while (queue.length) {
         const f = queue.shift();
-        const r = await fetchOk(BASE + encodeURIComponent(f.name));
+        const r = await fetchOk(url(f.name));
         this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
         progress(++done, eager.length);
       }
@@ -154,7 +196,7 @@ export class GameFiles {
     for (const f of this.list) {
       if (/^(rcs|rc)\.img$/i.test(f.name)) {
         const ind = this.vfs.read(f.name.replace(/img$/i, 'ind'));
-        const sf = new SparseFile(BASE + encodeURIComponent(f.name), f.size, memberStarts(f.name, ind));
+        const sf = new SparseFile(f.name, f.size, memberStarts(f.name, ind));
         this.sparse.set(f.name.toLowerCase(), sf);
         this.vfs.files.set(f.name.toLowerCase(), {
           name: f.name, data: null, size: f.size,
@@ -163,7 +205,7 @@ export class GameFiles {
       }
     }
     try {
-      this.lists = await (await fetchOk(BASE + 'race-files.json')).json();
+      this.lists = await (await fetchOk(url('race-files.json'))).json();
     } catch {
       this.lists = null;
     }
@@ -187,7 +229,7 @@ export class GameFiles {
       if (progress) progress(done, total);
     };
     const jobs = want.map(async (f) => {
-      const r = await fetchOk(BASE + encodeURIComponent(f.name));
+      const r = await fetchOk(url(f.name));
       this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
       tick(f.size);
     });
@@ -217,7 +259,7 @@ export class GameFiles {
       while (queue.length) {
         const r = queue.shift();
         const sf = this.sparse.get(r.file);
-        sf.addSpan(r.start, await fetchRange(sf.url, r.start, r.len));
+        sf.addSpan(r.start, await fetchPieces(sf.segments, r.start, r.len));
         tick(r.len);
       }
     });
@@ -244,7 +286,7 @@ export class GameFiles {
         while (queue.length) {
           const [start, len] = queue.shift();
           try {
-            sf.addSpan(start, await fetchRange(sf.url, start, len, { quiet: true }));
+            sf.addSpan(start, await fetchPieces(sf.segments, start, len, { quiet: true }));
           } catch {
             // The next race tries again.
             this.lateStarted = false;

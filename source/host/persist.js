@@ -1,7 +1,8 @@
 // Keeps the files the game and menu write (menu.ini, game.ini, raser.ini, SaveGame<n>.RCR,
 // best times) in IndexedDB, so they survive a restart. Falls back to memory when storage
 // is refused, as in private windows.
-const DB = 'a2racer4';
+import { edition } from '../edition.js';
+const DB = edition.db;
 const STORE = 'files';
 
 export class Persist {

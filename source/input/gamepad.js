@@ -2,7 +2,7 @@
 // Back8 Start9 L3 10 R3 11 D-pad 12..15. Mapping to the game's buttons: docs/research/input.md H4.
 import { axisDeadzone } from './touch.js';
 
-const EDGE_BUTTONS = { a: 0, b: 1, lb: 4, back: 8, start: 9, reset: 10, taunt: 12 };
+const EDGE_BUTTONS = { a: 0, b: 1, y: 3, lb: 4, back: 8, start: 9, reset: 10, taunt: 12 };
 
 export class GamepadInput {
   /** deadzone: returns the current value, because the player can change it during a race. */
@@ -13,6 +13,7 @@ export class GamepadInput {
     this.padIndex = null;       // the pad in use during a race
     this.lookingBack = false;
     this.onFound = null;
+    this.onSettings = null;     // Y in a dialog: the port's settings panel
   }
 
   pad() {
@@ -74,6 +75,13 @@ export class GamepadInput {
       this.last.set('menu' + code, pressed);
       if (pressed) this.quiet.add(code);
     }
+    for (const [key, n] of Object.entries(EDGE_BUTTONS)) this.last.set(key, (p.buttons[n] ? p.buttons[n].value : 0) > 0.5);
+  }
+
+  /** Buttons held now count as already down, so their release is no press: after the settings panel. */
+  settle() {
+    const p = this.pad();
+    if (!p) return;
     for (const [key, n] of Object.entries(EDGE_BUTTONS)) this.last.set(key, (p.buttons[n] ? p.buttons[n].value : 0) > 0.5);
   }
 
@@ -142,6 +150,7 @@ export class GamepadInput {
       if (press.a) input.pulseVk(paused === 2 ? 0x4A : 0x01);
       if (press.b) input.pulseVk(paused === 2 ? 0x4E : 0x01);
       if (press.start) input.pulseVk(0x01);
+      if (press.y && this.onSettings) this.onSettings();
       return;
     }
     if (results && press.a) input.pulseVk(0x20);

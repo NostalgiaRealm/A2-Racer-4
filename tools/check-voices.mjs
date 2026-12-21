@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { Vfs } from '../source/host/vfs.js';
 import { Race } from '../source/host/race.js';
 import { pinRace } from '../source/host/race-setup.js';
+import './edition-url.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = (name, def) => {
@@ -24,12 +25,12 @@ const presses = Number(opt('presses', 4));
 const dt = 1 / 60;
 
 // spel.dat: the radio object (ai_radio.cpp) and what the T key reads, docs/behavior/audio.md.
-const RADIO = 0x005d3118;
+const RADIO = __at(0x005d3118);
 const PASSING_LISTS = 0xec;       // 7 lists of 16 bytes: capacity, count, current, entries
 const RADIO_SAMPLE = 0x1cc, RADIO_STATE = 0x1d8, RADIO_EVENT = 0x1dc;
-const RACE_RUNNING = 0x006fb8c0;  // the flag the T key is tested behind, FUN_0044ea60
-const NR_OPPONENTS = 0x005d2ab0;
-const SOUND_TYPES = 0x006fbb70;
+const RACE_RUNNING = __at(0x006fb8c0);  // the flag the T key is tested behind, FUN_0044ea60
+const NR_OPPONENTS = __at(0x005d2ab0);
+const SOUND_TYPES = __at(0x006fbb70);
 const DIK_T = 0x14;
 
 const meta = JSON.parse(readFileSync(join(gameDir, 'spel.meta.json'), 'utf8'));

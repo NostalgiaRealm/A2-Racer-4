@@ -5,6 +5,7 @@
 import { OneWayScreen, TwoWayScreen, GameMenuScreen, loadDfm } from '../base-forms.js';
 import { Form, ImageBox } from '../framework.js';
 import * as forms from './index.js';
+import { edition } from '../../edition.js';
 
 /** FUN_00480b08: two digits at least. */
 const two = (n) => String(n).padStart(2, '0');
@@ -168,7 +169,7 @@ export class TfrmIntro extends Form {
 
   showSoundNote() {
     const note = document.createElement('div');
-    note.textContent = 'Klik of druk op een toets voor geluid';
+    note.textContent = edition.text.soundNote;
     note.style.cssText = 'position:fixed;left:50%;bottom:max(4px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:2px 8px;background:#000;font-size:14px;white-space:nowrap;pointer-events:none';
     this.rt.overlay.appendChild(note);
     this.soundNote = note;
@@ -181,7 +182,7 @@ export class TfrmIntro extends Form {
   }
 }
 
-const NOTE_INTERNET = 'De website van A2 Racer 4 bestaat niet meer. Daarom kun je hier niet naar het internet.';
+const NOTE_INTERNET = edition.text.noInternet;
 
 /** TfrmMainScreen 0x49d4bc. The player picks Tour or Quick Race and opens options, player, internet. */
 export class TfrmMainScreen extends OneWayScreen {

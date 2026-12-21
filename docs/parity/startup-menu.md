@@ -374,6 +374,7 @@ From `static.ini`. n is the static index that selects art and voices, IndexInGam
 |---|---|---|---|---|
 | `SaveGame<N>.RCR`, lowest free single digit | M:0x481178, M:0x47fbd4 | yes (menu port) | checked on Amsterdam: check-flow | Save file present. `data.js` `saveFile`, `lowestFreeSave` |
 | New player from `TfrmNewPlayer` | M:0x493754, M:0x47fbd4 | yes (menu port) | checked on Amsterdam: check-flow | First player in check-flow; from the Player dialog not run |
+| New player still current after a closed browser | Port; the original writes `menu.ini` in `DataDestroy` (M:0x47f4ac) | yes (menu port) | fix check: check-new-player-close | Fixed 2026-12-21. Found by the self-host test: make a player at the first start, close the browser at once (or open a race first) and start again: the name dialog came back, because `menu.ini` still held `CURRENTPLAYER=-1`. The save file was there; the port wrote `menu.ini` only on `pagehide`, which did not land before the browser ended. Both editions, all platforms. Fix: `createPlayer` and `endPlayerDialog` call `saveProgress`. Retest: `tools/check-new-player-close.mjs`, 2 of 2 in each edition, and the self-host test's restart |
 | Defaults: Kat, Tommie, `[DEFAULTSETTINGS]` | M:0x48c24c, M:0x4a6de4 | yes (menu port) | checked on Amsterdam: check-flow | `Player.createNew`. Tommie seen; Kat not |
 | Five players, 4 slots plus current | M:0x493ed0 | yes (menu port) | form check | `player.png` |
 | Switch: free current, load clicked | M:0x4943b8 | yes (menu port) | not verified |  |

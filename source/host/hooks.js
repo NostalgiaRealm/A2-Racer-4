@@ -1,4 +1,5 @@
 // JavaScript implementations of the functions listed in tools/recomp/replacements.py.
+import { at } from '../edition.js';
 export class LongJmp extends Error {
   constructor(buf, val) {
     super('longjmp');
@@ -36,8 +37,8 @@ export function installCoreHooks(m, host) {
       }
     });
   };
-  guard('setjmpGuardA', 0x0051e7a0, 0x0074c514, 0x0051e837);
-  guard('setjmpGuardB', 0x005251c0, 0x0074c57c, 0x005251dd);
+  guard('setjmpGuardA', at(0x0051e7a0), at(0x0074c514), at(0x0051e837));
+  guard('setjmpGuardB', at(0x005251c0), at(0x0074c57c), at(0x005251dd));
 
   m.bindRaw('hook!CxxThrowException', 8, (esp) => {
     const type = u32[(esp + 8) >> 2];
@@ -63,6 +64,6 @@ export function installCoreHooks(m, host) {
 }
 
 function describeThrow(m, type, obj) {
-  if (type === 0x57d508) return JSON.stringify(m.cstr(m.u32[obj >> 2]));   // char *
+  if (type === at(0x57d508)) return JSON.stringify(m.cstr(m.u32[obj >> 2]));   // char *
   return '';
 }

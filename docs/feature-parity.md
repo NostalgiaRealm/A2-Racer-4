@@ -37,29 +37,29 @@ Implementation status, rows per value:
 
 | Area | Rows | yes (recompiled) | yes (host) | yes (menu port) | partial | no | n/a |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Start-up and menu](parity/startup-menu.md) | 542 | 27 | 11 | 455 | 11 | 15 | 23 |
+| [Start-up and menu](parity/startup-menu.md) | 543 | 27 | 11 | 456 | 11 | 15 | 23 |
 | [Race rules and content](parity/race-rules.md) | 370 | 273 | 29 | 9 | 3 | 1 | 55 |
-| [Simulation and timing](parity/sim-timing.md) | 410 | 298 | 59 | 5 | 11 | 4 | 33 |
-| [Rendering](parity/render.md) | 264 | 120 | 92 | 7 | 13 | 11 | 21 |
+| [Simulation and timing](parity/sim-timing.md) | 413 | 301 | 59 | 5 | 11 | 4 | 33 |
+| [Rendering](parity/render.md) | 270 | 120 | 98 | 7 | 13 | 11 | 21 |
 | [HUD](parity/hud.md) | 233 | 164 | 39 | 0 | 8 | 1 | 21 |
 | [Audio](parity/audio.md) | 169 | 71 | 27 | 41 | 3 | 1 | 26 |
-| [Input and platforms](parity/input-platform.md) | 529 | 92 | 261 | 110 | 18 | 13 | 35 |
-| [Host and process](parity/host.md) | 374 | 39 | 243 | 9 | 8 | 4 | 71 |
-| **All** | **2891** | **1084** | **761** | **636** | **75** | **50** | **285** |
+| [Input and platforms](parity/input-platform.md) | 538 | 92 | 270 | 110 | 18 | 13 | 35 |
+| [Host and process](parity/host.md) | 377 | 39 | 244 | 9 | 10 | 4 | 71 |
+| **All** | **2913** | **1087** | **777** | **637** | **77** | **50** | **285** |
 
 Verification status, rows per kind:
 
 | Area | Rows | compared with the original | checked on Amsterdam | boot only | form check | fix check | not verified |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Start-up and menu](parity/startup-menu.md) | 542 | 0 | 112 | 15 | 115 | 36 | 264 |
+| [Start-up and menu](parity/startup-menu.md) | 543 | 0 | 112 | 15 | 115 | 37 | 264 |
 | [Race rules and content](parity/race-rules.md) | 370 | 7 | 50 | 133 | 3 | 20 | 157 |
-| [Simulation and timing](parity/sim-timing.md) | 410 | 23 | 77 | 47 | 4 | 8 | 251 |
-| [Rendering](parity/render.md) | 264 | 17 | 62 | 36 | 9 | 28 | 112 |
+| [Simulation and timing](parity/sim-timing.md) | 413 | 23 | 80 | 47 | 4 | 8 | 251 |
+| [Rendering](parity/render.md) | 270 | 17 | 66 | 36 | 9 | 30 | 112 |
 | [HUD](parity/hud.md) | 233 | 6 | 65 | 12 | 0 | 28 | 122 |
 | [Audio](parity/audio.md) | 169 | 0 | 10 | 47 | 3 | 14 | 95 |
-| [Input and platforms](parity/input-platform.md) | 529 | 4 | 145 | 1 | 14 | 11 | 354 |
-| [Host and process](parity/host.md) | 374 | 2 | 228 | 4 | 6 | 9 | 125 |
-| **All** | **2891** | **59** | **749** | **295** | **154** | **154** | **1480** |
+| [Input and platforms](parity/input-platform.md) | 538 | 4 | 151 | 1 | 14 | 13 | 355 |
+| [Host and process](parity/host.md) | 377 | 2 | 228 | 4 | 6 | 10 | 127 |
+| **All** | **2913** | **59** | **762** | **295** | **154** | **160** | **1483** |
 
 Of the 1480 rows that are not verified, 282 are n/a and 1198 are implemented, partly or fully, and have no check. 59 rows are compared with the original, and some of them name a check as well. Rows naming each check, where one row can name several, in either kind: check-flow 353, check-race-ui 265, reference-frame 80, check-driving 39, check-software 38, run-bot 15, repeat-trace 14, check-phone-flow 7, check-traffic 3, benchmark 1.
 
@@ -297,7 +297,7 @@ Every row with Implemented `partial` or `no`: 125 rows, 75 partial and 50 no, ge
 | F11 spin in `0x00419600` | no | not verified | On purpose: F11 masked, and it stays with the browser. `intentional-differences.md`, Debug keys |
 | `13=108,separ` | no | not verified | On purpose: `vkOf` never returns 108, so it cannot be chosen. input.md H9 |
 | `CM_KEYB_RSHIFT`, DIK 0x36, VK 0xA1 | partial | not verified | Browser `ShiftRight`. VK 0x10 only; input.md H1 asks also for 0xA1. No game code polls 0xA1 |
-| `CM_KEYB_F9`, DIK 0x43, VK 0x78 | partial | not verified | Browser `F9`. Masked for the game: the port's settings key. It does not end a pause either |
+| `CM_KEYB_F9`, DIK 0x43, VK 0x78 | partial | not verified | Browser `F9`. Masked for the game: the port's key for the gear. It does not end a pause either |
 | `CM_KEYB_F10`, DIK 0x44, VK 0x79 | partial | not verified | Browser `F10`. Masked for the game. [intentional-differences.md](intentional-differences.md), Debug keys. It does not end a pause either |
 | `CM_KEYB_F11`, DIK 0x57, VK 0x7A | partial | not verified | Browser `F11`. Masked for the game, and it stays with the browser. `intentional-differences.md`, Debug keys. It does not end a pause either |
 | `CM_KEYB_F13`, DIK 0x64, VK 0x7C | partial | not verified | Browser `F13`. VK only; no DIK in `DIK`. No binding uses it |

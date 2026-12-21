@@ -2,6 +2,7 @@
 // Opens the game in headless Chromium, waits, saves a screenshot, prints the console.
 //   node tools/shot.mjs [--wait 6000] [--out evidence/shot.png] [--size 1280x720] [--url http://127.0.0.1:4180/] [--eval "js"]
 import { chromium } from 'playwright';
+import { ed } from './edition-url.mjs';
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
@@ -16,7 +17,7 @@ const context = await browser.newContext({ viewport: { width: w, height: h }, de
 const page = await context.newPage();
 page.on('console', (m) => console.log('[' + m.type() + ']', m.text().slice(0, 400)));
 page.on('pageerror', (e) => console.log('[pageerror]', e.message, (e.stack || '').split('\n').slice(0, 12).join(' | ')));
-await page.goto(opt('url', 'http://127.0.0.1:4180/'));
+await page.goto(ed(opt('url', 'http://127.0.0.1:4180/')));
 await page.waitForTimeout(Number(opt('wait', 6000)));
 const hold = opt('hold', '');
 if (hold) {

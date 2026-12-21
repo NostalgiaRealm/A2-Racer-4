@@ -1,5 +1,6 @@
 // Key state seen by the game: Windows virtual keys for GetAsyncKeyState and DirectInput
 // scan codes for the keyboard device. Mapping from docs/research/input.md H1 and C10.
+import { at } from '../edition.js';
 const DIK = {
   Escape: 0x01, Digit1: 0x02, Digit2: 0x03, Digit3: 0x04, Digit4: 0x05, Digit5: 0x06, Digit6: 0x07, Digit7: 0x08,
   Digit8: 0x09, Digit9: 0x0A, Digit0: 0x0B, Minus: 0x0C, Equal: 0x0D, Backspace: 0x0E, Tab: 0x0F, KeyQ: 0x10,
@@ -41,7 +42,7 @@ const VK_TO_DIK = {
   0x50: 0x19, 0x1B: 0x01, 0x0D: 0x1C, 0x4A: 0x24, 0x4E: 0x31, 0x44: 0x20, 0x54: 0x14,
 };
 
-/** Keys the game never sees: F11 and F10 would hang or break it (input.md H1, H7), F9 is the port's settings key. */
+/** Keys the game never sees: F11 and F10 would hang or break it (input.md H1, H7), F9 shows or hides the port's gear. */
 const MASKED = new Set(['F11', 'F10', 'F9']);
 
 /**
@@ -109,7 +110,7 @@ export class GameInput {
    * (FUN_004390c0). Key 2 selects view 0, key 4 view 3, key 1 a view from 5 up: 0x00438670.
    */
   nextCameraKey() {
-    const view = this.m.i32[0x00599c80 >> 2];
+    const view = this.m.i32[at(0x00599c80) >> 2];
     return view === 0 ? 0x34 : view === 3 ? 0x31 : 0x32;
   }
 

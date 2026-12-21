@@ -4,17 +4,36 @@
   "wikidata": "Q123980459",
   "system": "PC (Windows)",
   "type": "recomp",
-  "original": {
-    "region": "Netherlands",
-    "revision": "1.01",
-    "sha1": "92ba5b66bb05a766371dc769aa8517084e4e84f5"
-  },
+  "original": [
+    {
+      "region": "Netherlands",
+      "revision": "1.01",
+      "sha1": "92ba5b66bb05a766371dc769aa8517084e4e84f5"
+    },
+    {
+      "region": "Germany",
+      "revision": "1.01",
+      "sha1": "0fab991b1b117e68bb391be5ff78b6e0b6e49443"
+    }
+  ],
   "project": "A2 Racer 4 in the browser",
   "status": "released",
-  "targets": ["Browser", "Windows", "Linux", "macOS"],
-  "approach": "spel.dat statically recompiled from x86 to WebAssembly at build time; menu.exe rebuilt by hand from its Delphi forms; Direct3D drawn with Three.js; Electron for the desktop builds",
+  "targets": [
+    "Browser",
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "approach": "spel.dat of each edition statically recompiled from x86 to WebAssembly at build time; menu.exe rebuilt by hand from its Delphi forms; Direct3D drawn with Three.js; Electron for the desktop builds",
   "started": "2026-10-31",
-  "maintainers": [{ "name": "NostalgiaRealm", "link": "https://github.com/NostalgiaRealm" }],
-  "mirrors": ["https://gitlab.com/Nostalgia_Realm/A2-Racer-4"],
-  "notes": "The Dutch edition, version 1.01 with Davilex's two official updates. sha1 is that of Data/spel.dat, the file the recompiler is bound to. The whole game plays: menu, Tour, Quick Race, saves, both render paths. The repository also holds a decompilation of the original modules (Ghidra output, not rebuildable source)."
+  "maintainers": [
+    {
+      "name": "NostalgiaRealm",
+      "link": "https://github.com/NostalgiaRealm"
+    }
+  ],
+  "mirrors": [
+    "https://gitlab.com/Nostalgia_Realm/A2-Racer-4"
+  ],
+  "notes": "Both editions in one port: the Dutch A2 Racer 4 and the German Autobahn Raser III – Die Polizei schlägt zurück!, each version 1.01 with Davilex's two official updates, chosen before play. Each sha1 is that of the edition's Data/spel.dat, the file the recompiler is bound to. The whole game plays in either language: menu, Tour, Quick Race, saves, both render paths. The German edition was a separate port, NostalgiaRealm/Autobahn-Raser-III, until 2026-12-20. The repository also holds a decompilation of the original modules of both editions (Ghidra output, not rebuildable source)."
 }

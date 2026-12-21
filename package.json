@@ -13,7 +13,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "postinstall": "node tools/large-files.mjs restore",
+    "postinstall": "node tools/large-files.mjs restore && node tools/share-editions.mjs",
     "prepare:assets": "python3 tools/prepare-assets.py",
     "recompile": "${A2R4_PYTHON:-python3} -I tools/recomp/build.py --no-ret-store",
     "bundle": "node tools/bundle.mjs",
@@ -28,8 +28,12 @@
     "desktop:prepare": "npm run build && npm run desktop:icons",
     "desktop:linux": "npm run desktop:prepare && electron-builder --linux --x64 --publish never",
     "desktop:win": "npm run desktop:prepare && electron-builder --win --x64 --publish never",
+    "desktop:mac": "npm run desktop:prepare && electron-builder --mac --publish never",
     "check:desktop": "node tools/check-desktop.mjs",
-    "release:archives": "node tools/package-release.mjs"
+    "release:archives": "node tools/package-release.mjs",
+    "share": "node tools/share-editions.mjs",
+    "prepare:assets:de": "python3 tools/prepare-assets.py --edition de",
+    "recompile:de": "${A2R4_PYTHON:-python3} -I tools/recomp/build.py --edition de --no-ret-store"
   },
   "dependencies": {
     "three": "0.186.0"

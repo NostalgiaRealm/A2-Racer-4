@@ -2,9 +2,11 @@
 // The mobile performance measurement from docs/request.txt section 9. Same level and route
 // every time: the bot drives the first track from the start, with opponents and traffic.
 //   node tools/benchmark.mjs --out evidence/performance/run.json [--throttle 8] [--seconds 40]
-//     [--size 800x360] [--dpr 2] [--gpu] [--frameskip 1] [--url http://127.0.0.1:4180/]
+//     [--size 800x360] [--dpr 2] [--gpu] [--frameskip 1] [--url 'http://127.0.0.1:4180/?race=1&bot=1&bench=1']
+// --url replaces the whole address: keep ?race=1&bot=1&bench=1, or the page stays in the menu.
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
+import { ed } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
@@ -48,7 +50,7 @@ await page.addInitScript((skip) => {
   };
   raf(loop);
 }, Number(opt('frameskip', 1)));
-await page.goto(url);
+await page.goto(ed(url));
 await page.waitForFunction(() => window.__race && window.__race.m, null, { timeout: 180000 });
 const client = await context.newCDPSession(page);
 // Warm-up after loading: the countdown ends and shaders settle before measuring starts.
@@ -93,8 +95,14 @@ for (const f of report.frames) {
     n = 0;
   }
 }
+// Memory at the end of the run: the JS heap as V8 reports it and the race's Wasm memory, against
+// the 320 MB budget the port keeps for render targets on a touch device.
+await client.send('HeapProfiler.collectGarbage').catch(() => {});
+const heap = await client.send('Runtime.getHeapUsage');
+const wasmBytes = await page.evaluate(() => window.__race?.m?.u8?.buffer?.byteLength ?? null);
 const out = {
   date: new Date().toISOString(),
+  memory: { jsHeapUsedMB: Math.round(heap.usedSize / 1048576 * 10) / 10, jsHeapTotalMB: Math.round(heap.totalSize / 1048576 * 10) / 10, wasmMB: wasmBytes && Math.round(wasmBytes / 1048576 * 10) / 10 },
   level: 'Etappe 0, Amsterdam. The bot drives the AI waypoint route from the start grid, with opponents and traffic',
   seconds, warmSeconds: warm, throttle,
   viewportCss: report.css, dpr: report.dpr, drawingBuffer: report.drawingBuffer,

@@ -10,12 +10,14 @@ import { Race } from '../source/host/race.js';
 import { pinRace } from '../source/host/race-setup.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// A2R4_EDITION=de runs Autobahn Raser III, the German edition, from its own files.
+const DE = process.env.A2R4_EDITION === 'de';
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const gameDir = opt('game', join(ROOT, 'public/game'));
-const installDir = opt('install', join(ROOT, 'public/assets/game'));
+const gameDir = opt('game', join(ROOT, DE ? 'public/editions/de/game' : 'public/game'));
+const installDir = opt('install', join(ROOT, DE ? 'editions/de/prepared/game' : 'public/assets/game'));
 const ticks = Number(opt('ticks', 300));
 const dt = Number(opt('dt', 1 / 60));
 

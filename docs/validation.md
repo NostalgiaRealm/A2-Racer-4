@@ -298,7 +298,82 @@ Package content and launch are separate checks, and neither is gameplay testing:
 | Launch, `tools/check-desktop.mjs` | Linux package: the first screen of the menu, then a race on etappe 0 by the bot for 30 s, read through the app's own protocol with byte ranges. Also the app extracted from the AppImage, 20 s | Pass, no console errors or failed requests, on 1.0.0 and again on 1.1.0: bot at chunk 151, 16.2 m/s. `evidence/desktop/linux/` |
 | Launch under Wine, by hand through the remote debugging port | 1.0.0's Windows package, `win-unpacked/a2racer4.exe`, Wine on Linux with a throwaway prefix. Not Windows. Menu, then a race on etappe 0 by the bot for 20 s | Pass, no console errors. `evidence/desktop/wine/` |
 | Source, from a fresh clone of the tag | `npm ci` restores `rcs.img`, `npm run recompile`, `npm run build` | `spel.wasm` and every file of `dist/` byte-identical to the working copy's |
-| Not run | Windows package on Windows, macOS packages. `npm run prepare:assets` from a fresh clone | Not started |
+| Launch with both editions, 2026-12-21, `tools/check-desktop.mjs` | Linux package built from the working copy (`dist/` from the same steps as `npm run build`, then `electron-builder --linux --x64`): the chooser, each edition's first screen, a race on Amsterdam by the bot for 30 s through the app's protocol with byte ranges, a temporary profile | Pass in both editions, 0 console errors or failed requests; bot at chunk 151, 16.0 m/s. `evidence/merge/desktop-linux-nl/`, `desktop-linux-de/` |
+| Launch under Wine with both editions, 2026-12-21 | Windows package `win-unpacked/a2racer4.exe` from the same build, Wine 11.23 Staging, a fresh prefix, private Xvfb, read through the remote debugging port: the chooser, the Dutch and the German first screen, a German race on Amsterdam by the bot for 15 s | 5 of 5, 0 console errors; ANGLE on Direct3D 11, bot at 25 m/s, sound `running`. Not Windows. `evidence/merge/desktop-wine/` |
+| Not run | Windows package on Windows, macOS packages (no Mac here; `npm run desktop:mac` is documented, not run). `npm run prepare:assets` from a fresh clone | Not started |
+
+Download sizes with both editions in one package, against the two separate ports' last releases (A2 Racer 4 1.2.4 and Autobahn Raser III 1.0.2):
+
+| Package | Both editions | Dutch alone | German alone | Both separately | Saved |
+|---|---:|---:|---:|---:|---:|
+| Linux `.tar.gz` | 275,291,990 | 233,254,950 | 241,372,403 | 474,627,353 | 199.3 MB, 42 % |
+| Linux AppImage | 286,024,623 | 242,918,256 | 249,814,746 | 492,733,002 | 206.7 MB, 42 % |
+| Windows installer | 253,440,954 | 214,699,846 | 220,060,906 | 434,760,752 | 181.3 MB, 42 % |
+| macOS DMG | not built here | 244,613,690 (arm64) | 252,670,783 (arm64) | | |
+
+A Dutch player downloads about 40 MB more than before for the German edition inside.
+
+### The representative route, 2026-12-21
+
+The testing scope in `AGENTS.md`: one level played for real from a fresh profile, not every etappe. `tools/check-representative.mjs`, headless Chromium with SwiftShader, a fresh persistent profile per edition, real clicks and keys; the races are driven by the bot through the keyboard device at speed 8. The Tour cannot start on Amsterdam: its first etappe is fixed, 7 (Bodensee) in German and the Dutch Tour's first in Dutch, so Amsterdam is played as a Quick Race and the loss and retry happen on the Tour's first etappe.
+
+| Step | Dutch | German |
+|---|---|---|
+| Chooser: the card opens its edition | pass | pass |
+| Quick Race on Amsterdam: finished, `TfrmResults`, back to `TfrmQuickRace` | pass, 5th, `FINISHED=1` | pass, 5th |
+| Tour, first etappe, the car held on the grid for 8 s: results, then `TfrmLoseNormal` | pass | pass |
+| Lose and retry: `TfrmLoseNormal` leads back to the same etappe, the race runs again | pass, then qualified (4th): `TfrmQualify` | pass, lost again |
+| The Tour moves on only after qualifying (`ProcessQualify` 0x49f100) | pass, `trackReached` 1 | pass, `trackReached` 0 |
+| Browser closed and opened on the same profile: no chooser, the same edition | pass | pass |
+| The saved player: name, money, Tour place, progress equal before and after | pass | pass |
+| The Tour again to the Garage | pass | pass |
+| Page errors, console errors, failed requests | none | none |
+
+Evidence: `evidence/representative/nl/`, `evidence/representative/de/`, screenshots of each screen and `summary.json`. A German run before the final one stalled in the Tour's first race under a load average of 70 from other jobs; the check then read the previous race's objects, so whether that race was still loading is not known. The check now waits for the new race and logs the loading state; the stall did not come back in the reruns.
+
+### Two editions, 2026-12-21
+
+| Check | Result |
+|---|---|
+| `npm run test:headless`, both editions | Dutch 300 ticks, mean 0.90 ms; German 0.94 ms |
+| `tools/check-race-ui.mjs`, both editions | 78 of 78 in each, after the scale-stop check was corrected to accept fewer samples where the memory budget says so (8× at 3× came down to 2×, with the reason shown). New checks in this round: F9 hides and shows the gear once per press with no key for the race; the scale stops 0.25×, 0.75×, 1×, 1.5×, 3×, 5× with MSAA off, 2×, 4×, 8×; gamepad Y, D-pad, A and B in the panel |
+| `tools/check-new-player-close.mjs`, both editions | 2 of 2 each, after the fix of the lost new player |
+| Smoke of all etappes, headless Chromium, both editions | 20 of 20: etappes 0 to 9, etappe 9 with car 7 (the truck), each loaded in about 2 s from the local server, the car driven by the bot (speed 10 to 20 m/s after 8 s), the clock running, sound `running`, 0 console errors. Screenshots `evidence/merge/smoke/` |
+| Firefox and WebKit (Playwright builds), menu and Amsterdam, both editions | 4 of 4: the intro, then a race driving with sound, 0 errors |
+| `tools/check-phone-flow.mjs`, emulated touch 844x390 and 390x844, both editions | 7 of 7 each (the German run first failed in the check itself: its Quick Race list starts at another etappe; the check now steps to Amsterdam) |
+| `tools/check-android.mjs`, Android emulator (Medium Phone, Android 16, 1080x2400, 420 dpi), Chrome 158 | 9 of 9: a real tap on the chooser's Dutch card; in each edition a race on Amsterdam held on the touch wheel with `adb shell input swipe` (16.4 m/s, sound `running`, the drawing buffer at the device pixels 1079x2189), rotated to landscape during the race (2399x869, wheel visible, driving again at 17.5 m/s), back to portrait, 0 errors. Emulated x86 phone with SwiftShader, not a real phone. `evidence/merge/android/` |
+| `tools/check-touch-labels.mjs`, both editions, 4 phone sizes | The handbrake shows its pedal and no word, its name kept for screen readers; Roepen/Rufen, Claxon/Hupe and Turbo inside their round buttons. The Android run had shown the German `Handbremse` over the rim in landscape; Rick chose no label on the handbrake |
+| `tools/check-software.mjs`, Dutch | 17 of 17 |
+| `tools/benchmark.mjs`, slow-phone profile: 800x360 CSS, DPR 2, 8x CPU throttle, GPU, Amsterdam by the bot, 12 s warm-up, 60 s | Dutch: 60.0 FPS mean, worst second 57, frame max 50 ms, tick mean 9.86 ms (p99 15.1). German, twice: 59.4 and 59.5 FPS, worst second 35 then 50.2, tick mean 9.86 and 10.74 ms (p99 15.8, max 21.6). Memory after a forced GC: JS heap 7.2 to 7.5 MB used, 8.4 to 10.3 MB total; Wasm memory 256 MB, the size it starts at, not grown. Run in a quiet window (load average 3.4 to 6 at the start; 14 at the end of the second German run). The one 35 FPS second did not come back in the rerun, and its tick max stayed under 20 ms, so the dip was in presenting, not in the game; source not found. Ticks match the round with the owner's fixes (9.6 to 11.7 ms) and are above 2026-11-01's 7.4 ms by those fixes. `evidence/merge/bench-*.json` |
+| `tools/share-editions.mjs --check` | 806 German files rebuilt and compared by hash; 801 byte for byte, 5 chapter videos as conversions of byte-identical AVI files |
+
+What the German edition costs, from `public/editions/de/sharing.json`:
+
+| | Bytes |
+|---|---:|
+| German files, unshared | 201,473,982 (201.5 MB) |
+| Read from the Dutch files: 353 equal files (31.8 MB), 5 same-source videos (2.2 MB), `rcs.img` members (101.7 MB), `rc.img` (1.3 MB) | 136,988,943 |
+| Equal to another German file, stored once | 2,423,278 |
+| Stored for the German edition: 430 files and `rcs.img.own` (25.8 MB) | 62,061,761 (62.1 MB) |
+| Its game code (`public/editions/de/game/`) | 7.3 MB |
+| Saving against two separate copies | 139,412,221 (139.4 MB), 69 % of the German files |
+
+Browser transfers, from the copy on another site below (Chromium, one fresh profile, bytes as encoded on the wire): first visit with the chooser and a Dutch player 8.6 MB; the Dutch race on Amsterdam 54.0 MB; the switch to German in Options to its menu 1.3 MB; the German race on Amsterdam 54.7 MB; back to Dutch 0.06 MB. The German race did not profit from the Dutch race's archive parts: 34.9 MB of them came again (open finding in [host](parity/host.md#files-and-the-virtual-file-system)).
+
+### A copy on another site, 2026-12-21
+
+The export served without this project's server or the maintainer's site: the bundle built as `npm run build` builds it, copied with all of `public/` to a scratch folder, served by a separate small static server (Node `http`, written for this test: MIME types from `docs/hosting.md`, single byte ranges, `ETag` and `Last-Modified`, no `Cache-Control` except `no-cache` on HTML, JS and CSS) at `http://127.0.0.1:4391/a2racer4/`, a subfolder on another origin. A fresh Chromium profile, real clicks and keys, every request logged by that server.
+
+| Step | Result |
+|---|---|
+| MIME types, by curl | `text/html`, `text/javascript`, `application/wasm`; `Range: bytes=100-199` on `rcs.img` gives `206` with `Content-Range: bytes 100-199/114235152` and 100 bytes |
+| Chooser, Nederlands, a new player, Quick Race on Amsterdam through the menu, Up held 4 s | the car at 32 m/s, sound `running` |
+| Browser closed and opened again | no chooser, player `Gast` on the main screen (this step found the lost new player, fixed the same day) |
+| Opties, Geavanceerd, tab Browser, Deutsch | the page opens in German, choice stored; a German player of its own, Quick Race on Amsterdam, 30 m/s, sound `running` |
+| Optionen, Erweitert, Browser, Nederlands | back in Dutch, player `Gast` still there |
+| Requests | all 7 of 7 checks; every request to the copy's own origin; archive reads all `206` with exact ranges; 0 page or console errors |
+
+Not covered: HTTPS (the copy ran on plain HTTP on 127.0.0.1, which browsers treat as secure), a real web server such as Nginx or Apache, a host with a request limit (that is `tools/check-rate-limit.mjs`), Firefox and WebKit on the copy.
 
 ### Live site
 
@@ -332,7 +407,7 @@ Every other partial or missing row is in [feature-parity.md](feature-parity.md),
 - Every level except Amsterdam beyond the boot check. That includes chase and highway modes, Supercop, checkpoints, path objects, and the Tour played through. The Tour's result screens were only reached with a faked `game.ini`. The Country etappe and the truck have the boot check and one launch.
 - The original with the updates. Its reference runs used disc 1.01's data, so track 9 and car 7 have nothing to be set against.
 - Sound by ear, on any device.
-- Any real phone, tablet, gamepad, joystick or wheel, safe-area inset, or browser engine other than Chromium. Firefox, Safari, iOS and Android are implementation targets, not checked.
+- Any real phone, tablet, gamepad, joystick or wheel, or safe-area inset. Android Chrome ran on the emulator only; Firefox and WebKit as Playwright builds on Linux (menu and Amsterdam). Safari on a Mac and iOS are not checked.
 - Performance on a real mobile GPU.
 - Steering, turbo, damage, collisions and the end of a race against the original itself: those ran on the port only.
 - Period hardware: the only runs of the original are under Wine with software rendering, and on an emulated Windows 98 machine for the 8-bit path.

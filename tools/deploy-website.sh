@@ -34,7 +34,8 @@ esac
 cd "$root"
 echo "== Building the website in dist/"
 npm run --silent build
-for file in index.html src/main.js src/style.css game/spel.wasm assets/game/rcs.img assets/menu/forms.json; do
+for file in index.html src/main.js src/style.css game/spel.wasm assets/game/rcs.img assets/menu/forms.json \
+    editions/de/assets.json editions/de/game/spel.wasm editions/de/assets/game/rcs.img.own; do
   [ -s "dist/$file" ] || { echo "Build incomplete: dist/$file is missing" >&2; exit 1; }
 done
 du -sh dist | cut -f1 | sed 's/^/   size: /'
@@ -52,7 +53,7 @@ failed=
 want=$(sha256sum < dist/index.html | cut -d' ' -f1)
 if [ "$(ssh "$host" "sha256sum < '$dest/index.html'" | cut -d' ' -f1)" = "$want" ]; then echo "   index.html: the file on the server matches"
 else echo "   Warning: index.html on the server differs from the upload" >&2; failed=1; fi
-for file in src/main.js game/spel.wasm; do
+for file in src/main.js game/spel.wasm editions/de/assets.json editions/de/game/spel.wasm; do
   want=$(sha256sum < "dist/$file" | cut -d' ' -f1)
   live=$(curl -fsSL --max-time 120 -H 'Cache-Control: no-cache' "${url%/}/$file" | sha256sum | cut -d' ' -f1) || live=unreachable
   if [ "$live" = "$want" ]; then echo "   $file: live copy matches"

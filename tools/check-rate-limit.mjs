@@ -11,6 +11,7 @@ import { openSync, readSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { ed } from './edition-url.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = (name, def) => {
@@ -67,7 +68,7 @@ try {
     if (m.type() === 'error' && !/status of 429/.test(m.text())) errors.push(m.text());
   });
   const t0 = Date.now();
-  await page.goto(`http://127.0.0.1:${PORT}/?race=1&etappe=${etappe}&car=${car}&bot=1`);
+  await page.goto(ed(`http://127.0.0.1:${PORT}/?race=1&etappe=${etappe}&car=${car}&bot=1`));
   const started = await page.waitForFunction(() => window.__race && document.getElementById('loading').hidden, null, { timeout: 180000 })
     .then(() => true, () => false);
   const startS = ((Date.now() - t0) / 1000).toFixed(1);

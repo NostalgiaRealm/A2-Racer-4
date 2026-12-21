@@ -54,6 +54,70 @@ To remove the game: restore that backup or delete the `a2racer4` locations, relo
 
 ## Other hosts
 
-Any static host works, with the same needs: build `dist/` from the repository or the source archive with `npm ci` and `npm run build`, and serve its files. It does not run from `file://`.
+The complete browser game, both editions, is one folder of static files. A copy on another website runs on its own: it loads every file from that site, keeps its saves in the visitor's browser for that site, and needs no service, account or token of the maintainer, and no CD.
 
-Some hosts limit how many requests one visitor may make and answer HTTP 429 past that. A race start on a fresh page makes 135 requests in a few seconds, 37 of them ranges of `rcs.img` and `rc.img`; up to 1.2.2 it was 266. The game waits and goes on when it is refused, so a low limit makes loading slow. If it is too slow, or loading still ends in "HTTP 429", ask the host to raise the limit for the game's folder. Send `game/spel.wasm` as `application/wasm`.
+### Build the export
+
+From a clone of a release tag, with Node.js 24 and Git:
+
+```bash
+npm ci
+```
+
+```bash
+npm run build
+```
+
+`npm ci` installs the locked dependencies, rebuilds both editions' `rcs.img` from `large-files/` and `editions/de/large-files/` and checks them against `SHA256SUMS`, then writes the German edition's own files and map with `tools/share-editions.mjs`, which checks that every German file rebuilds byte for byte. `npm run build` writes the export to `dist/`, about 270 MB:
+
+| Path in `dist/` | What |
+|---|---|
+| `index.html`, `favicon.ico`, `src/` | The page, the bundled code and styles |
+| `game/spel.wasm`, `game/spel.meta.json` | The Dutch race program, recompiled |
+| `assets/` | The Dutch game files, menus, media and the race archives `assets/game/rcs.img` and `rc.img` |
+| `editions/de/` | Autobahn Raser III: its race program, `assets.json` and its own files. It reads every file it shares with the Dutch edition from `assets/`, the race archive member by member |
+
+### Put it on a server
+
+Upload all of `dist/` as it is, to the domain root or to any folder. Every path in the game is relative to its page, so the address must end in `/`: `https://example.org/a2racer4/`, with a redirect from `/a2racer4` to it. There is no base-path setting to change.
+
+The server must:
+
+- Send `Content-Type` by extension: `.html` `text/html`, `.js` `text/javascript`, `.css` `text/css`, `.json` `application/json`, `.wasm` `application/wasm`, `.png` `image/png`, `.svg` `image/svg+xml`, `.ico` `image/x-icon`, `.wav` `audio/wav`, `.mp4` `video/mp4`, everything else `application/octet-stream`. Without `application/wasm` the game still runs, with a slower compile.
+- Answer single byte ranges with `206 Partial Content` and `Content-Range`, without compression, on `assets/game/rcs.img`, `assets/game/rc.img` and `editions/de/assets/game/rcs.img.own`, and on the videos. A race start reads about 40 pieces of them. Compressing text, JSON and `.wasm` is fine.
+- Serve HTTPS, or `localhost` for a test. Browsers allow the gamepad on secure pages only.
+- Allow at least 150 requests in a few seconds from one visitor, see below.
+
+No cross-origin isolation headers are needed: the game uses no `SharedArrayBuffer` and no workers.
+
+Caching: `index.html` and `src/` should be revalidated on each visit (`Cache-Control: no-cache`, with `ETag` or `Last-Modified`). Other files may be cached by validators too. Upload a release as a whole, so a visitor never gets the code of one release with the files of another: copy `dist/` to a new folder and switch the site's folder or symlink to it in one step, or let rsync put the files in place at the end (`--delay-updates`). Keep a validator only while the bytes stay the same; a server that derives `ETag` from size and time, as Nginx and Apache do, does that by itself.
+
+A minimal Nginx location, as on the live site:
+
+```nginx
+location = /a2racer4 { return 301 /a2racer4/$is_args$args; }
+location /a2racer4/ {
+    root /var/www/example.org;          # dist/ copied to /var/www/example.org/a2racer4
+    index index.html;
+    try_files $uri $uri/ =404;
+    gzip on;
+    gzip_types application/json text/javascript text/css image/svg+xml application/wasm;
+    location ~ \.(html|js|css)$ { add_header Cache-Control no-cache; }
+}
+```
+
+Nginx serves byte ranges of static files by default, and its `mime.types` has `application/wasm`; add `audio/wav wav;` if it lacks it. Apache needs `AddType application/wasm .wasm` where its `mime.types` is old. GitHub Pages, Netlify and similar static hosts work as they are.
+
+It does not run from `file://`. For a local test of the export alone:
+
+```bash
+node tools/serve.mjs --dist
+```
+
+### Request limits
+
+Some hosts limit how many requests one visitor may make and answer HTTP 429 past that. A race start on a fresh page makes 135 requests in a few seconds, 37 of them ranges of `rcs.img` and `rc.img`; up to 1.2.2 it was 266. The German edition makes a few more, because its race archive comes from two files. The game waits and goes on when it is refused, so a low limit makes loading slow. If it is too slow, or loading still ends in "HTTP 429", ask the host to raise the limit for the game's folder.
+
+### Tested
+
+On 2026-12-21 a copy of the export ran on another origin, in a subfolder, from a plain static server (MIME types and byte ranges as above, no project code), in a fresh Chromium profile: chooser, a new player, a race through the menu with sound, a browser restart with the player kept, the switch to German and back in Options. Every request went to that origin and every archive read came back as an exact `206`. Not tested there: HTTPS, Nginx or Apache themselves, other browser engines. Details: [validation, a copy on another site](validation.md#a-copy-on-another-site).

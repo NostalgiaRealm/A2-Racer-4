@@ -13,6 +13,7 @@ import { fetchOk, onServerBusy } from './fetch-retry.js';
 import { Settings, fullscreenElement } from './settings.js';
 import { GamepadInput } from './input/gamepad.js';
 import * as forms from './menu/forms/index.js';
+import { edition, assetUrl } from './edition.js';
 
 // Esc for the quit prompt. T, N and W are default turbo chords a browser would take: input.md H8.
 const LOCKED_KEYS = ['Escape', 'KeyT', 'KeyN', 'KeyW'];
@@ -64,7 +65,7 @@ export class App {
     this.say('Laden...');
     this.persist = new Persist();
     await this.persist.open();
-    onServerBusy((ms) => this.say('De server heeft het druk. Het laden gaat zo verder.', ms + 2000));
+    onServerBusy((ms) => this.say(edition.text.serverBusy, ms + 2000));
     this.files = new GameFiles(this.vfs);
     await this.files.loadBase((a, b) => this.say(`Laden ${a}/${b}`));
     await this.persist.restoreInto(this.vfs);
@@ -75,7 +76,7 @@ export class App {
     this.data = new GameData(this.vfs, { files: this.files });
     await this.data.load();
     this.menu = new MenuRuntime({ canvas: this.canvasMenu, overlay: this.overlay, assets, data: this.data, sound });
-    this.menu.forms = await (await fetchOk('assets/menu/forms.json')).json();
+    this.menu.forms = await (await fetchOk(assetUrl('menu/forms.json'))).json();
     this.data.app = this;
     this.runner = new RaceRunner(this);
     this.menuPad = new GamepadInput(() => this.settings.get('deadzone'));

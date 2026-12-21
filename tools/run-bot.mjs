@@ -12,12 +12,14 @@ import { GameInput } from '../source/input/keyboard.js';
 import { Bot } from '../source/dev/bot.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// A2R4_EDITION=de runs Autobahn Raser III, the German edition, from its own files.
+const DE = process.env.A2R4_EDITION === 'de';
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const installDir = join(ROOT, 'public/assets/game');
-const gameDir = join(ROOT, 'public/game');
+const installDir = join(ROOT, DE ? 'editions/de/prepared/game' : 'public/assets/game');
+const gameDir = join(ROOT, DE ? 'public/editions/de/game' : 'public/game');
 const meta = JSON.parse(readFileSync(join(gameDir, 'spel.meta.json'), 'utf8'));
 const dt = 1 / 60;
 const vfs = new Vfs();

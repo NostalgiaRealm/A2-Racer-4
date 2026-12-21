@@ -1,0 +1,66 @@
+{
+ "url": "http://127.0.0.1:4391/a2racer4/",
+ "results": {
+  "Dutch: Quick Race on Amsterdam through the menu, the car drives on the keyboard, with sound": {
+   "ok": true,
+   "detail": {
+    "track": 0,
+    "speed": 32.450706481933594,
+    "audio": "running",
+    "lang": "nl"
+   }
+  },
+  "save and reopen: the edition and the player survive a browser restart": {
+   "ok": true,
+   "detail": {
+    "chooser": 0,
+    "first": "TfrmMainScreen",
+    "player": "Gast"
+   }
+  },
+  "Opties, Geavanceerd, tab Browser: Deutsch opens the German edition": {
+   "ok": true,
+   "detail": [
+    "de",
+    "de"
+   ]
+  },
+  "German: its own new player, Quick Race on Amsterdam drives, with sound": {
+   "ok": true,
+   "detail": {
+    "deFirst": "TfrmNewPlayer",
+    "track": 0,
+    "speed": 30.34221076965332,
+    "audio": "running",
+    "lang": "de"
+   }
+  },
+  "Optionen, Erweitert, Browser: Nederlands goes back, the Dutch player is still there": {
+   "ok": true,
+   "detail": {
+    "back": [
+     "nl",
+     "nl"
+    ],
+    "backFirst": "TfrmMainScreen",
+    "backPlayer": "Gast"
+   }
+  },
+  "every request went to the copy's own origin": {
+   "ok": true,
+   "detail": []
+  },
+  "no page or console errors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "transferred": {
+  "1 first visit, Dutch: chooser, new player, menu": 8590621,
+  "2 Dutch race on Amsterdam": 53951940,
+  "3 browser restart: the player is still there": 821,
+  "4 switch to German in Options": 1269863,
+  "5 German race on Amsterdam": 54739264,
+  "6 switch back to Dutch": 61648
+ }
+}

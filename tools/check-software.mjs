@@ -6,12 +6,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { ed, evidence } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const out = opt('out', 'evidence/software/flow');
+const out = opt('out', evidence('evidence/software/flow'));
 const speed = Number(opt('speed', 8));
 const base = opt('url', 'http://127.0.0.1:4180/');
 mkdirSync(out, { recursive: true });
@@ -112,7 +113,7 @@ const raceState = () => page.evaluate(() => {
   return { indexed: r.indexed, mode: [r.modeW, r.modeH], clipY: r.clipY, effective: [c.width, c.height], ticks: r.stats.ticksCaptured, verts: r.stats.verts };
 });
 
-await page.goto(`${base}?bot=1&bench=1&speed=${speed}`);
+await page.goto(ed(`${base}?bot=1&bench=1&speed=${speed}`));
 await waitForm('TfrmIntro');
 await page.waitForTimeout(1500);
 await page.keyboard.press('Enter');

@@ -13,6 +13,7 @@ import { Race } from '../source/host/race.js';
 import { pinRace } from '../source/host/race-setup.js';
 import { GameInput } from '../source/input/keyboard.js';
 import { Bot } from '../source/dev/bot.js';
+import './edition-url.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = (name, def) => {
@@ -44,7 +45,7 @@ host.input = input;
 race.boot();
 const bot = new Bot(race, input);
 const v = m.view;
-const SLOTS = 0x5d1ba8;
+const SLOTS = __at(0x5d1ba8);
 const f = (a) => v.getFloat32(a, true);
 const tracks = new Map();
 const peaks = [];
@@ -56,9 +57,9 @@ for (let k = 0; k < seconds * hz; k++) {
   for (let s = 0; s < 50; s++) {
     const objIndex = v.getInt32(SLOTS + s * 0x38, true);
     if (objIndex <= 0) continue;
-    const car = m.u32[0x715e50 >> 2] + objIndex * 0xF0;
+    const car = m.u32[__at(0x715e50) >> 2] + objIndex * 0xF0;
     const vz = f(car + 0xC4);
-    const fy = Math.abs(f(m.u32[0x73b0d0 >> 2] + v.getInt32(car + 0x24, true) * 0xA9 + 0x34));
+    const fy = Math.abs(f(m.u32[__at(0x73b0d0) >> 2] + v.getInt32(car + 0x24, true) * 0xA9 + 0x34));
     if (!Number.isFinite(fy)) continue;
     let t = tracks.get(s);
     if (!t) {

@@ -1,9 +1,10 @@
 // A repeatable driver for benchmarks and smoke checks: drives the player's car with the keyboard
 // device along the waypoint links the game's own AI follows. Not part of the game; ?bot=1 turns
 // it on. Links and speed rule: docs/research/gameplay-systems.md, route following.
+import { at } from '../edition.js';
 const DIK = { UP: 0xC8, DOWN: 0xD0, LEFT: 0xCB, RIGHT: 0xCD };
-const WAYPOINTS = 0x715eb8;
-const NEAREST_WAYPOINT = 0x4aac20;
+const WAYPOINTS = at(0x715eb8);
+const NEAREST_WAYPOINT = at(0x4aac20);
 
 export class Bot {
   constructor(race, input) {
@@ -18,9 +19,9 @@ export class Bot {
   carState() {
     const { m } = this;
     const v = m.view;
-    const index = m.i32[0x6fba58 >> 2];
-    const car = m.u32[0x715e50 >> 2] + index * 0xF0;
-    const obj = m.u32[0x73b0d0 >> 2] + v.getInt32(car + 0x24, true) * 0xA9;
+    const index = m.i32[at(0x6fba58) >> 2];
+    const car = m.u32[at(0x715e50) >> 2] + index * 0xF0;
+    const obj = m.u32[at(0x73b0d0) >> 2] + v.getInt32(car + 0x24, true) * 0xA9;
     const f = (o) => v.getFloat32(obj + o, true);
     return {
       index,

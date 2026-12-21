@@ -1,9 +1,10 @@
 // The menu's TSoundManager: one music loop, one voice at a time, overlapping effects.
 // Names are MenuRcs members without extension, or files in assets/media. audio.md section 16.
 import { fetchOk } from '../fetch-retry.js';
+import { assetUrl } from '../edition.js';
 
 export class MenuSound {
-  constructor(getContext, getOutput = null, base = 'assets/menu/') {
+  constructor(getContext, getOutput = null, base = 'menu/') {
     this.getContext = getContext;
     this.getOutput = getOutput;
     this.base = base;
@@ -37,7 +38,7 @@ export class MenuSound {
       p = (async () => {
         const c = this.getContext();
         if (!c) return null;
-        const r = await fetchOk(base + key + '.wav');
+        const r = await fetchOk(assetUrl(base + key + '.wav'));
         const data = await r.arrayBuffer();
         const bytes = data.byteLength; // decodeAudioData detaches the buffer
         const audio = await c.decodeAudioData(data);
@@ -76,7 +77,7 @@ export class MenuSound {
     const token = {};
     this.music = token;
     const gain = this.musicOn ? this.volumes.music : 0;
-    const v = await this.start('menumsc', gain, true, 'assets/media/', () => this.music === token);
+    const v = await this.start('menumsc', gain, true, 'media/', () => this.music === token);
     if (this.music !== token) {
       if (v) v.source.stop();
       return;

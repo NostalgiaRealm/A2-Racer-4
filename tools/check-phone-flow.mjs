@@ -6,12 +6,13 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { ed, evidence } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
-const out = opt('out', 'evidence/flow-phone');
+const out = opt('out', evidence('evidence/flow-phone'));
 const base = opt('url', 'http://127.0.0.1:4180/');
 mkdirSync(out, { recursive: true });
 
@@ -78,7 +79,7 @@ const record = (name, ok, detail) => {
   console.log(ok ? 'ok  ' : 'FAIL', name, JSON.stringify(detail));
 };
 
-await page.goto(base);
+await page.goto(ed(base));
 await waitForm('TfrmIntro');
 await page.waitForTimeout(1200);
 await page.touchscreen.tap(400, 200);
@@ -108,7 +109,8 @@ await shot('04-difficulty-portrait');
 await tap('btnNext');
 await waitForm('TfrmQuickRace');
 await page.waitForTimeout(400);
-await tap('btnNextTrack');
+// Step through the Quick Race list to etappe 0, Amsterdam: one step in Dutch, more in German.
+for (let k = 0; k < 12 && (await page.evaluate(() => window.__app.data.player.trackToDrive)) !== 0; k++) await tap('btnNextTrack');
 await page.waitForTimeout(500);
 await shot('05-quickrace-portrait');
 record('portrait menu by tap', (await page.evaluate(() => window.__app.data.player.trackToDrive)) === 0, { track: await page.evaluate(() => window.__app.data.player.trackToDrive) });
@@ -131,7 +133,7 @@ await page.waitForTimeout(5000);
 const speed = await page.evaluate(() => {
   const r = window.__race;
   const { m } = r;
-  return m.view.getFloat32(m.u32[0x715e50 >> 2] + m.i32[0x6fba58 >> 2] * 0xF0 + 0xC4, true);
+  return m.view.getFloat32(m.u32[__at(0x715e50) >> 2] + m.i32[__at(0x6fba58) >> 2] * 0xF0 + 0xC4, true);
 });
 await shot('07-race');
 await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });

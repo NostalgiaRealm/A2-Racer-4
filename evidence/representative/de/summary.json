@@ -1,0 +1,129 @@
+{
+ "edition": "de",
+ "speed": 8,
+ "results": {
+  "chooser: the card opens its edition": {
+   "ok": true,
+   "detail": {
+    "lang": "de"
+   }
+  },
+  "Quick race on Amsterdam: finished, results shown, back to the track list": {
+   "ok": true,
+   "detail": {
+    "quickTrack": 0,
+    "outcome": "TfrmQuickRace",
+    "rank": 4,
+    "ini": {
+     "finished": "1",
+     "position": "4",
+     "money": "550",
+     "time": "603433"
+    },
+    "seconds": 77
+   }
+  },
+  "Tour, first etappe, the car held on the grid: the race ends with results and the lose screen": {
+   "ok": true,
+   "detail": {
+    "route": [
+     "TfrmDifficulty",
+     "TfrmCurrentChar",
+     "TfrmTrack",
+     "TfrmGarage",
+     "TfrmStartInfoKeyBoard",
+     "race"
+    ],
+    "outcome": "TfrmLoseNormal",
+    "rank": 4,
+    "ini": {
+     "finished": "1",
+     "position": "4",
+     "money": "4300",
+     "time": "991416"
+    },
+    "seconds": 118,
+    "player": {
+     "name": "Testrijder",
+     "euro": 4300,
+     "trackToDrive": 7,
+     "tourTrack": 7,
+     "reached": 0,
+     "resultEuro": 4300
+    }
+   }
+  },
+  "lose and retry: the lose screen leads back to the same etappe and the race runs again": {
+   "ok": true,
+   "detail": {
+    "again": {
+     "name": "Testrijder",
+     "euro": 4300,
+     "trackToDrive": 7,
+     "tourTrack": 7,
+     "reached": 0,
+     "resultEuro": 4300
+    },
+    "outcome": "TfrmLoseNormal",
+    "rank": 4,
+    "ini": {
+     "finished": "1",
+     "position": "4",
+     "money": "5600",
+     "time": "907950"
+    },
+    "seconds": 115
+   }
+  },
+  "the Tour moves on after qualifying only": {
+   "ok": true,
+   "detail": {
+    "lastOutcome": "TfrmLoseNormal",
+    "reached": 0
+   }
+  },
+  "relaunch: the edition is remembered, no chooser": {
+   "ok": true,
+   "detail": {
+    "chooserAgain": 0
+   }
+  },
+  "relaunch: the saved player comes back with its money and Tour place": {
+   "ok": true,
+   "detail": {
+    "after": "TfrmMainScreen",
+    "kept": {
+     "name": "Testrijder",
+     "euro": 5600,
+     "trackToDrive": 7,
+     "tourTrack": 7,
+     "reached": 0,
+     "resultEuro": 5600
+    },
+    "reloaded": {
+     "name": "Testrijder",
+     "euro": 5600,
+     "trackToDrive": 7,
+     "tourTrack": 7,
+     "reached": 0,
+     "resultEuro": 5600
+    }
+   }
+  },
+  "relaunch: the Tour reaches the Garage": {
+   "ok": true,
+   "detail": {
+    "seen": [
+     "TfrmDifficulty",
+     "TfrmCurrentChar",
+     "TfrmTrack",
+     "TfrmGarage"
+    ]
+   }
+  },
+  "no page errors, console errors or failed requests": {
+   "ok": true,
+   "detail": []
+  }
+ }
+}

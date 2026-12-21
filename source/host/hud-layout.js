@@ -3,9 +3,10 @@
 // get offset, and restored afterwards, so game code never sees the changed values.
 // Component layout and group table: docs/research/hud-overlay.md sections 6, 10, B and C.
 
-const TOP = 0x007126ec;         // pointer to the root composite
-const STRINGS = 0x007126fc;     // string list object
-const OVERLAY_STATE = 0x0071277c;
+import { at } from '../edition.js';
+const TOP = at(0x007126ec);         // pointer to the root composite
+const STRINGS = at(0x007126fc);     // string list object
+const OVERLAY_STATE = at(0x0071277c);
 const STATE_FINISH = 5;
 
 // Finish table, 0x00492980: strings slide from world x 1.0 to 0.1, portraits from their slot

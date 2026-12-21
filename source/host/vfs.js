@@ -1,12 +1,13 @@
 // Virtual file system for the game's files and INI handling. Paths are matched
 // case-insensitively and any drive or directory prefix is reduced to the name
 // relative to the game folder, which is what the original's files use.
+import { edition } from '../edition.js';
 
 export function normalizePath(path) {
   let p = path.replace(/\\/g, '/').toLowerCase();
   p = p.replace(/^[a-z]:\//, '').replace(/^\.\//, '').replace(/^\/+/, '');
   p = p.replace(/\/\.\//g, '/');
-  if (p.startsWith('a2racer4/')) p = p.slice(9);
+  if (p.startsWith(edition.vfsPrefix)) p = p.slice(edition.vfsPrefix.length);
   return p;
 }
 

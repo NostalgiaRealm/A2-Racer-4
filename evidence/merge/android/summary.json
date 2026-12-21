@@ -1,0 +1,297 @@
+{
+ "info": {
+  "model": "sdk_gphone64_x86_64",
+  "serial": "emulator-5560",
+  "android": "16",
+  "chrome": "158.0.8127.125\n    versionName",
+  "screen": "Physical size: 1080x2400",
+  "density": "Physical density: 420"
+ },
+ "results": {
+  "chooser: a real tap on Nederlands opens the Dutch edition": {
+   "ok": true,
+   "detail": {
+    "stored": "nl"
+   }
+  },
+  "nl: portrait, touch wheel held for gas, the car drives, sound runs": {
+   "ok": true,
+   "detail": {
+    "css": [
+     411,
+     834
+    ],
+    "lang": "nl",
+    "speed": 16.451984405517578,
+    "device": 2,
+    "touch": {
+     "steer": 0,
+     "gas": true,
+     "brake": false,
+     "buttons": 0
+    },
+    "audio": "running",
+    "drawing": [
+     1079,
+     2189
+    ],
+    "effective": {
+     "width": 1079,
+     "height": 2189,
+     "limited": false,
+     "reason": null,
+     "scale": 1,
+     "samples": 0,
+     "askedSamples": 0,
+     "samplesReason": null
+    },
+    "wheel": true
+   }
+  },
+  "nl: rotated during the race, view and controls follow": {
+   "ok": true,
+   "detail": {
+    "css": [
+     914,
+     331
+    ],
+    "lang": "nl",
+    "speed": 8.34255313873291,
+    "device": 2,
+    "touch": {
+     "steer": 0,
+     "gas": false,
+     "brake": false,
+     "buttons": 0
+    },
+    "audio": "running",
+    "drawing": [
+     2399,
+     869
+    ],
+    "effective": {
+     "width": 2399,
+     "height": 869,
+     "limited": false,
+     "reason": null,
+     "scale": 1,
+     "samples": 0,
+     "askedSamples": 0,
+     "samplesReason": null
+    },
+    "wheel": true
+   }
+  },
+  "nl: landscape, the wheel drives again": {
+   "ok": true,
+   "detail": {
+    "css": [
+     914,
+     331
+    ],
+    "lang": "nl",
+    "speed": 17.60249137878418,
+    "device": 2,
+    "touch": {
+     "steer": 0,
+     "gas": true,
+     "brake": false,
+     "buttons": 0
+    },
+    "audio": "running",
+    "drawing": [
+     2399,
+     869
+    ],
+    "effective": {
+     "width": 2399,
+     "height": 869,
+     "limited": false,
+     "reason": null,
+     "scale": 1,
+     "samples": 0,
+     "askedSamples": 0,
+     "samplesReason": null
+    },
+    "wheel": true
+   }
+  },
+  "nl: back to portrait, no crash": {
+   "ok": true,
+   "detail": {
+    "back": {
+     "css": [
+      411,
+      834
+     ],
+     "lang": "nl",
+     "speed": 8.639997482299805,
+     "device": 2,
+     "touch": {
+      "steer": 0,
+      "gas": false,
+      "brake": false,
+      "buttons": 0
+     },
+     "audio": "running",
+     "drawing": [
+      1079,
+      2189
+     ],
+     "effective": {
+      "width": 1079,
+      "height": 2189,
+      "limited": false,
+      "reason": null,
+      "scale": 1,
+      "samples": 0,
+      "askedSamples": 0,
+      "samplesReason": null
+     },
+     "wheel": true
+    },
+    "errors": []
+   }
+  },
+  "de: portrait, touch wheel held for gas, the car drives, sound runs": {
+   "ok": true,
+   "detail": {
+    "css": [
+     411,
+     834
+    ],
+    "lang": "de",
+    "speed": 16.435039520263672,
+    "device": 2,
+    "touch": {
+     "steer": 0,
+     "gas": true,
+     "brake": false,
+     "buttons": 0
+    },
+    "audio": "running",
+    "drawing": [
+     1079,
+     2189
+    ],
+    "effective": {
+     "width": 1079,
+     "height": 2189,
+     "limited": false,
+     "reason": null,
+     "scale": 1,
+     "samples": 0,
+     "askedSamples": 0,
+     "samplesReason": null
+    },
+    "wheel": true
+   }
+  },
+  "de: rotated during the race, view and controls follow": {
+   "ok": true,
+   "detail": {
+    "css": [
+     914,
+     331
+    ],
+    "lang": "de",
+    "speed": 8.384576797485352,
+    "device": 2,
+    "touch": {
+     "steer": 0,
+     "gas": false,
+     "brake": false,
+     "buttons": 0
+    },
+    "audio": "running",
+    "drawing": [
+     2399,
+     869
+    ],
+    "effective": {
+     "width": 2399,
+     "height": 869,
+     "limited": false,
+     "reason": null,
+     "scale": 1,
+     "samples": 0,
+     "askedSamples": 0,
+     "samplesReason": null
+    },
+    "wheel": true
+   }
+  },
+  "de: landscape, the wheel drives again": {
+   "ok": true,
+   "detail": {
+    "css": [
+     914,
+     331
+    ],
+    "lang": "de",
+    "speed": 17.517805099487305,
+    "device": 2,
+    "touch": {
+     "steer": 0,
+     "gas": true,
+     "brake": false,
+     "buttons": 0
+    },
+    "audio": "running",
+    "drawing": [
+     2399,
+     869
+    ],
+    "effective": {
+     "width": 2399,
+     "height": 869,
+     "limited": false,
+     "reason": null,
+     "scale": 1,
+     "samples": 0,
+     "askedSamples": 0,
+     "samplesReason": null
+    },
+    "wheel": true
+   }
+  },
+  "de: back to portrait, no crash": {
+   "ok": true,
+   "detail": {
+    "back": {
+     "css": [
+      411,
+      834
+     ],
+     "lang": "de",
+     "speed": 7.96412467956543,
+     "device": 2,
+     "touch": {
+      "steer": 0,
+      "gas": false,
+      "brake": false,
+      "buttons": 0
+     },
+     "audio": "running",
+     "drawing": [
+      1079,
+      2189
+     ],
+     "effective": {
+      "width": 1079,
+      "height": 2189,
+      "limited": false,
+      "reason": null,
+      "scale": 1,
+      "samples": 0,
+      "askedSamples": 0,
+      "samplesReason": null
+     },
+     "wheel": true
+    },
+    "errors": []
+   }
+  }
+ },
+ "errors": []
+}

@@ -5,6 +5,7 @@
 
 import { safeAreaInsets } from '../ui/safe-area.js';
 import { fetchOk, loadImage } from '../fetch-retry.js';
+import { assetUrl } from '../edition.js';
 export const SCREEN_W = 800;
 export const SCREEN_H = 600;
 
@@ -16,7 +17,7 @@ const STATE_DISABLED = 4;
 
 /** Loads and caches menu images and click regions. Names follow the original: 'mainscre.bmp', 'chara_00.tga'. */
 export class MenuAssets {
-  constructor(base = 'assets/menu/') {
+  constructor(base = 'menu/') {
     this.base = base;
     this.images = new Map();
     this.regions = new Map();
@@ -24,7 +25,7 @@ export class MenuAssets {
   }
 
   async init() {
-    this.index = await (await fetchOk(this.base + 'index.json')).json();
+    this.index = await (await fetchOk(assetUrl(this.base + 'index.json'))).json();
   }
 
   has(name) {
@@ -41,7 +42,7 @@ export class MenuAssets {
     p = new Promise((resolve) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      loadImage(img, this.base + file, () => resolve(null));
+      loadImage(img, assetUrl(this.base + file), () => resolve(null));
     });
     this.images.set(key, p);
     return p;
@@ -1163,7 +1164,7 @@ export class MenuRuntime {
   playVideo(file, form, x, y, w, h, options = {}) {
     this.stopVideo();
     const v = document.createElement('video');
-    v.src = 'assets/media/' + file;
+    v.src = assetUrl('media/' + file);
     v.playsInline = true;
     v.className = 'menu-video';
     v.muted = options.muted ?? false;

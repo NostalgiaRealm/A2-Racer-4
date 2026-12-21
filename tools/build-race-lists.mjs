@@ -13,8 +13,10 @@ import { Race } from '../source/host/race.js';
 import { pinRace } from '../source/host/race-setup.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const gameDir = join(ROOT, 'public/game');
-const installDir = join(ROOT, 'public/assets/game');
+// A2R4_EDITION=de lists Autobahn Raser III's races, into editions/de/prepared/ (tools/share-editions.mjs serves it).
+const DE = process.env.A2R4_EDITION === 'de';
+const gameDir = join(ROOT, DE ? 'public/editions/de/game' : 'public/game');
+const installDir = join(ROOT, DE ? 'editions/de/prepared/game' : 'public/assets/game');
 const meta = JSON.parse(readFileSync(join(gameDir, 'spel.meta.json'), 'utf8'));
 const module_ = new WebAssembly.Module(readFileSync(join(gameDir, 'spel.wasm')));
 
@@ -220,5 +222,5 @@ const wavs = INDEX['rcs.img'].filter((m) => /\.wav$/i.test(m.name) && !isMusic.h
 out.late['rcs.img'] = toRanges('rcs.img', wavs);
 const lateBytes = out.late['rcs.img'].reduce((a, r) => a + r[1], 0);
 console.log('late audio', (lateBytes / 1048576).toFixed(1), 'MB');
-writeFileSync(join(ROOT, 'public/assets/game/race-files.json'), JSON.stringify(out));
+writeFileSync(join(installDir, 'race-files.json'), JSON.stringify(out));
 console.log('written; common total', (summary / 1048576).toFixed(1), 'MB');

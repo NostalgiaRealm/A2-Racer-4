@@ -79,6 +79,7 @@
 // Test route ?form=TfrmX: mode=1 or 2 (default 2) sets raceMode and prevState, flags=<n> sets resultFlags.
 import { encodeLatin1 } from '../host/vfs.js';
 import { startUp, afterRace, closeRequested, askPlayerName, startInfoThenRace, showNote, helpRequested, unexpectedError } from './flow.js';
+import { edition } from '../edition.js';
 
 export const RR = { CHASE: 0x01, QUALIFY: 0x02, WINRACE: 0x04, WINTRACK: 0x08, BESTLAP: 0x20 };
 
@@ -766,7 +767,7 @@ export class GameData {
       this.player = Player.fromBytes(this.static, this.vfs.read(saveFile(n)));
     } else {
       // Edgar in both modes: the shipped game.ini has cars 1 to 4 as his opponents.
-      this.player = Player.createNew(this.static, 'Speler');
+      this.player = Player.createNew(this.static, edition.newPlayer);
       this.player.tour.charIx = 0;
       this.player.qr.charIx = 0;
     }
@@ -948,6 +949,9 @@ export class GameData {
     this.player = player;
     this.menuIni.currentPlayer = this.lowestFreeSave();
     this.savePlayer();
+    // Port: menu.ini too, so the new player is the current one after a closed tab or browser.
+    // The original wrote it in DataDestroy only, which a closed tab never reaches.
+    this.saveProgress();
     this.applySoundSettings({ music: false });
   }
 
@@ -993,10 +997,13 @@ export class GameData {
   endPlayerDialog(modalResult) {
     const backup = this.playerDialogBackup;
     this.playerDialogBackup = null;
-    if (modalResult !== 2 || !backup) return;
-    for (const path of this.saveNames()) this.removeSave(path);
-    for (const [path, bytes] of backup.files) this.vfs.write(path, bytes);
-    this.loadPlayer(backup.current);
+    if (modalResult === 2 && backup) {
+      for (const path of this.saveNames()) this.removeSave(path);
+      for (const [path, bytes] of backup.files) this.vfs.write(path, bytes);
+      this.loadPlayer(backup.current);
+    }
+    // Port: the player chosen, made or kept here is the current one in menu.ini at once.
+    this.saveProgress();
   }
 
   /** ReadInstalledResolution 0x48c07c. */

@@ -5,10 +5,11 @@
 // Up to 1.1.4, from about 940 rows on the HUD shared the last row and vanished.
 //   node tools/check-hud-spray.mjs [EXTRA=900] [screenshot.png]   (npm start running)
 import { chromium } from 'playwright';
+import { ed } from './edition-url.mjs';
 const extra = Number(process.argv[2] || 900), shot = process.argv[3] || 'evidence/hud/spray.png';
 const b = await chromium.launch({ headless: true, args: ['--use-angle=vulkan', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const p = await b.newPage({ viewport: { width: 960, height: 540 } });
-await p.goto('http://127.0.0.1:4180/?race=1&bot=1&bench=1&etappe=7');
+await p.goto(ed('http://127.0.0.1:4180/?race=1&bot=1&bench=1&etappe=7'));
 await p.waitForFunction(() => window.__race && window.__race.m && window.__renderer, null, { timeout: 180000 });
 await p.waitForTimeout(3000);
 const res = await p.evaluate(async (extra) => {

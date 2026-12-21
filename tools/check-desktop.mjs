@@ -7,13 +7,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { _electron as electron } from 'playwright';
+import { EDITION, evidence } from './edition-url.mjs';
 
 const opt = (name, def) => {
   const k = process.argv.indexOf('--' + name);
   return k < 0 ? def : process.argv[k + 1];
 };
 const exe = opt('exe');
-const out = opt('out', 'evidence/desktop/linux');
+const out = opt('out', evidence('evidence/desktop/linux'));
 const seconds = Number(opt('seconds', 30));
 mkdirSync(out, { recursive: true });
 const report = { exe, errors: [], http: [], checks: {} };
@@ -39,6 +40,11 @@ async function start(query) {
   const { app, page, profile } = await start('');
   const info = await app.evaluate(({ app }) => ({ packaged: app.isPackaged, version: app.getVersion(), name: app.getName(), electron: process.versions.electron, chrome: process.versions.chrome }));
   Object.assign(report, info);
+  // A fresh profile starts at the edition chooser: pick A2R4_EDITION's card, as a player would.
+  await page.waitForSelector('#edition-chooser .edition-card', { timeout: 120000 });
+  await page.screenshot({ path: join(out, 'chooser.png') });
+  await page.click(`.edition-card[lang=${EDITION}]`);
+  report.edition = EDITION;
   await page.waitForFunction(() => {
     const m = window.__app?.menu;
     return m && (m.modals.at(-1) || m.screen);
@@ -56,7 +62,7 @@ async function start(query) {
 
 // A race, by the bot.
 {
-  const { app, page, profile } = await start('race=1&bot=1&bench=1');
+  const { app, page, profile } = await start(`edition=${EDITION}&race=1&bot=1&bench=1`);
   await page.waitForFunction(() => window.__race && window.__race.m, null, { timeout: 300000 });
   await page.waitForTimeout(seconds * 1000);
   report.checks.race = await page.evaluate(() => {

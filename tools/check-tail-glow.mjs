@@ -7,6 +7,7 @@
 // its car, does not. The difference, in game units, is the flicker.
 //   node tools/check-tail-glow.mjs [HZ=165] [ETAPPE=0] [SECONDS=5]   (npm start running)
 import { chromium } from 'playwright';
+import { ed } from './edition-url.mjs';
 
 const hz = Number(process.argv[2] || 165);
 const etappe = Number(process.argv[3] || 0);
@@ -14,7 +15,7 @@ const seconds = Number(process.argv[4] || 5);
 const b = await chromium.launch({ headless: true, args: ['--use-angle=vulkan', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const p = await b.newPage({ viewport: { width: 960, height: 540 } });
 if (hz) await p.addInitScript((rate) => { const t0 = performance.now(); let n = 0; window.requestAnimationFrame = (cb) => { n++; const due = t0 + n * 1000 / rate; return setTimeout(() => cb(performance.now()), Math.max(0, due - performance.now())); }; }, hz);
-await p.goto(`http://127.0.0.1:4180/?race=1&bot=1&bench=1&etappe=${etappe}`);
+await p.goto(ed(`http://127.0.0.1:4180/?race=1&bot=1&bench=1&etappe=${etappe}`));
 await p.waitForFunction(() => window.__race && window.__race.m && window.__renderer && window.__bot && window.__bot.state, null, { timeout: 180000 });
 await p.waitForTimeout(8000);
 const out = await p.evaluate(async (ms) => {
@@ -22,7 +23,7 @@ const out = await p.evaluate(async (ms) => {
   const M = r.tmpV.constructor;
   // ALPHABLENDENABLE with ONE, INVSRCCOLOR: the car lights.
   const isLight = () => r.state[27] && r.state[19] === 2 && r.state[20] === 4;
-  const pose = () => { const car = m.u32[0x715e50 >> 2] + m.u32[0x6fba58 >> 2] * 0xf0, ob = m.u32[0x73b0d0 >> 2] + v.getInt32(car + 0x24, true) * 0xa9 + 0x10; return Array.from({ length: 16 }, (_, k) => v.getFloat32(ob + k * 4, true)); };
+  const pose = () => { const car = m.u32[__at(0x715e50) >> 2] + m.u32[__at(0x6fba58) >> 2] * 0xf0, ob = m.u32[__at(0x73b0d0) >> 2] + v.getInt32(car + 0x24, true) * 0xa9 + 0x10; return Array.from({ length: 16 }, (_, k) => v.getFloat32(ob + k * 4, true)); };
   let cur = [], body = -1, P = null, lightRows = [], bodyRow = -1;
   const o = r.drawIndexed.bind(r);
   r.drawIndexed = (...a) => { const res = o(...a); const row = r.currentWorld; const w = r.capturing.matrices;

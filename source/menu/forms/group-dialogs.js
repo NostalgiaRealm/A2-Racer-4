@@ -4,6 +4,7 @@ import { CoolDialog, buttonDef, delphiColor, loadDfm } from '../base-forms.js';
 import { Component, Form, Label, wrapLines } from '../framework.js';
 import { useTouch } from '../../settings.js';
 import { fetchOk } from '../../fetch-retry.js';
+import { edition } from '../../edition.js';
 
 const FONT_ARIAL = 'Arial, Helvetica, sans-serif';
 
@@ -227,7 +228,7 @@ export class TfrmPlayer extends CoolDialog {
  * Port addition below the original art, docs/intentional-differences.md, Input. The labels are
  * the ones on the on-screen controls in source/index.html.
  */
-const TOUCH_NOTE = 'Op een aanraakscherm: het stuur links op het scherm stuurt naar links en rechts, boven op het stuur is gas, onder is remmen en achteruit. Knoppen: Claxon, Turbo, Handrem, Roepen en Terugkijken. Onder het tandwiel: Auto terugzetten en Race stoppen.';
+const TOUCH_NOTE = edition.text.touchNote;
 const TOUCH_NOTE_FONT = { color: '#F1D240', bold: true };
 
 /** TfrmStartInfo, FormStartInfo 0x4975f0. The reminder before a race for joystick, gamepad or wheel. */
@@ -592,8 +593,8 @@ class HelpWindow extends Form {
       return b;
     };
     button('Index', () => this.go(this.indexTopic()));
-    this.btnBack = button('Terug', () => this.back());
-    button('Sluiten', () => this.close());
+    this.btnBack = button(edition.text.back, () => this.back());
+    button(edition.text.close, () => this.close());
     panel.append(this.titleBar, this.body, buttons);
     this.rt.overlay.appendChild(panel);
     this.panel = panel;
@@ -736,7 +737,7 @@ export class TfrmException2 extends Form {
     icon.style.cssText = 'width:39px;height:41px;flex:none';
     const text = document.createElement('div');
     text.style.whiteSpace = 'pre-wrap';
-    const message = errorString(this.rt, 'errormessage', 'Er is een onverwachte fout opgetreden.');
+    const message = errorString(this.rt, 'errormessage', edition.text.unexpected);
     text.textContent = message.filter((line) => !line.includes('Davi-Service')).join('\n');
     top.append(icon, text);
     const radio = (key, fallback, checked) => {
@@ -750,8 +751,8 @@ export class TfrmException2 extends Form {
       label.append(input, errorString(this.rt, key, fallback)[0]);
       return { label, input };
     };
-    this.closeApp = radio('close', 'Afsluiten', true);
-    this.ignore = radio('ignore', 'Negeren', false);
+    this.closeApp = radio('close', edition.text.errClose ?? errorString(this.rt, 'close', '%s beenden').join(' '), true);
+    this.ignore = radio('ignore', edition.text.errIgnore ?? errorString(this.rt, 'ignore', 'Fehler ignorieren').join(' '), false);
     const more = document.createElement('div');
     more.hidden = true;
     more.style.cssText = 'padding:0 8px 8px 56px';
@@ -761,7 +762,7 @@ export class TfrmException2 extends Form {
     memo.value = details;
     memo.style.cssText = 'width:100%;box-sizing:border-box;font:12px monospace';
     // lblMessage of the DFM. FormKeyPress 0x4a808c copies the text once it shows.
-    more.append('Foutmelding (Toets Ctrl+C om de melding naar het klembord te kopiëren)', memo);
+    more.append(edition.text.errDetails, memo);
     const buttons = document.createElement('div');
     buttons.style.cssText = 'display:flex;justify-content:space-between;padding:8px 8px 8px 56px;border-top:1px solid #808080;margin-top:8px';
     const btnDetails = document.createElement('button');

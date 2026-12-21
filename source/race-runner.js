@@ -12,7 +12,8 @@ import { GamepadInput } from './input/gamepad.js';
 import { Bot } from './dev/bot.js';
 import { SettingsPanel } from './ui/settings-panel.js';
 import { safeAreaInsets } from './ui/safe-area.js';
-import { useTouch, fullscreenElement } from './settings.js';
+import { useTouch, fullscreenElement, memoryBudget } from './settings.js';
+import { at, edition, assetUrl } from './edition.js';
 
 // One pass of the original main loop per tick. docs/original-behavior.md, timing section.
 export const TICK_SECONDS = 1 / 60;
@@ -48,14 +49,14 @@ export class RaceRunner {
   }
 
   async loadCode() {
-    if (!this.meta) this.meta = await (await fetchOk('game/spel.meta.json')).json();
+    if (!this.meta) this.meta = await (await fetchOk(edition.game + 'spel.meta.json')).json();
     if (!this.wasmModule) {
-      const r = await fetchOk('game/spel.wasm');
+      const r = await fetchOk(edition.game + 'spel.wasm');
       try {
         this.wasmModule = await WebAssembly.compileStreaming(r);
       } catch {
         // A server that does not send application/wasm. The body is then mostly still unread.
-        const again = r.bodyUsed ? await fetchOk('game/spel.wasm') : r;
+        const again = r.bodyUsed ? await fetchOk(edition.game + 'spel.wasm') : r;
         this.wasmModule = await WebAssembly.compile(await again.arrayBuffer());
       }
     }
@@ -76,8 +77,16 @@ export class RaceRunner {
     const cssW = area.w / dpr;
     const cssH = area.h / dpr;
     const grid = this.renderer.indexed ? this.renderer.modeGrid(area) : null;
-    const size = app.settings.renderSize(cssW, cssH, dpr, this.renderer.maxTextureSize, grid);
-    this.renderer.setRenderSize(cw, ch, area, size);
+    const caps = { maxSamples: this.renderer.maxSamples, budget: memoryBudget(), indexed: this.renderer.indexed };
+    let size = app.settings.renderSize(cssW, cssH, dpr, this.renderer.maxTextureSize, grid, caps);
+    if (!this.renderer.setRenderSize(cw, ch, area, size)) {
+      // The GPU could not make that one: keep the last size that worked, or the plain view.
+      const wanted = size;
+      const good = this.goodSize && { ...this.goodSize, scale: this.goodSize.width / area.w };
+      size = good && this.renderer.setRenderSize(cw, ch, area, good) ? good : { width: area.w, height: area.h, scale: 1, samples: 0 };
+      if (size !== good) this.renderer.setRenderSize(cw, ch, area, size);
+      size = { ...size, failed: { width: wanted.width, height: wanted.height, samples: wanted.samples } };
+    } else this.goodSize = { width: size.width, height: size.height, samples: size.samples };
     this.effectiveSize = size;
     if (this.panel && this.panel.isOpen) this.panel.refresh(size);
     // CSS pixels per unit of the 640x480 canvas, hud-overlay.md section B: style.css places the
@@ -131,7 +140,7 @@ export class RaceRunner {
       // result, so a failure comes back to the menu: startup-flow.md section 5. A GameExit has
       // already put its message up.
       console.error('Race not started:', e);
-      if (!(e instanceof GameExit)) app.say('De race kon niet starten: ' + e.message, NOTE_MS);
+      if (!(e instanceof GameExit)) app.say(edition.text.raceFailed + e.message, NOTE_MS);
       // A fetch fails before S:0x4491f0 clears this, and the last race's value would read as a result.
       app.vfs.iniSet('game.ini', 'PLAYER', 'finished', '0');
       this.cleanup();
@@ -164,7 +173,7 @@ export class RaceRunner {
     const resolution = parseInt(app.vfs.parsedIni('raser.ini').get('PROGRAM', 'RESOLUTION'), 10);
     const eight = resolution === 0 || resolution === 1;
     const art = document.getElementById('loading-art');
-    const artFile = `assets/loading/e${String(etappe).padStart(2, '0')}${eight ? (resolution === 0 ? '-lo' : '-8') : ''}.png`;
+    const artFile = assetUrl(`loading/e${String(etappe).padStart(2, '0')}${eight ? (resolution === 0 ? '-lo' : '-8') : ''}.png`);
     loadImage(art, artFile);
     document.getElementById('loading').style.setProperty('--loading-art', `url("${new URL(artFile, document.baseURI).href}")`);
     document.getElementById('loading-stage').classList.toggle('pixels', eight);
@@ -174,7 +183,7 @@ export class RaceRunner {
     this.barFrames[eight] = this.barFrames[eight] || Array.from({ length: BAR_FRAMES }, (_, k) => {
       const frame = new Image();
       frame.onload = () => this.showBar(this.barPercent);
-      loadImage(frame, `assets/loading/bar${eight ? '8' : ''}-${String(k).padStart(2, '0')}.png`);
+      loadImage(frame, assetUrl(`loading/bar${eight ? '8' : ''}-${String(k).padStart(2, '0')}.png`));
       return frame;
     });
     this.barSet = this.barFrames[eight];
@@ -225,7 +234,7 @@ export class RaceRunner {
     this.input.onClear = () => this.touch.releaseAll();
     this.gamepad.resync();
     this.chooseDevice();
-    document.getElementById('race-settings').hidden = false;
+    this.updateCog();
     document.getElementById('fps').hidden = !app.settings.get('showFps');
     this.updateStop();
     app.canvasRace.classList.add('no-pointer');
@@ -257,9 +266,10 @@ export class RaceRunner {
     this.gamepad = new GamepadInput(() => app.settings.get('deadzone'));
     this.gamepad.onFound = () => {
       // DEVICE is read once at load, 0x0046ee10: a pad cannot take over a keyboard race.
-      if (this.input && this.input.device === 1 && !app.params.has('bot')) app.say('Gamepad werkt vanaf de volgende race', 4000);
+      if (this.input && this.input.device === 1 && !app.params.has('bot')) app.say(edition.text.padNextRace, 4000);
     };
     this.panel = new SettingsPanel(document.getElementById('settings-panel'), app.settings, {
+      maxSize: () => (this.renderer ? this.renderer.maxTextureSize : Infinity),
       onOpenChange: (open, closedBy) => {
         this.panelOpen = open;
         if (this.input) this.input.clear();
@@ -268,6 +278,8 @@ export class RaceRunner {
           if (this.audio) this.audio.suspend();
         } else {
           if (this.input && closedBy) this.input.ignoreCode = closedBy;
+          // The button that closed it is still down: no press for the race.
+          if (this.gamepad) this.gamepad.settle();
           this.lastFrame = performance.now();
           this.acc = 0;
           if (this.audio && !this.holdsSound()) this.audio.resume();
@@ -286,11 +298,17 @@ export class RaceRunner {
       else this.panel.open(this.effectiveSize);
     };
     onRelease(document.getElementById('race-settings'), togglePanel);
+    // Y in a pause or quit prompt: the settings, for a player with only a controller.
+    this.gamepad.onSettings = () => {
+      if (!this.panel.isOpen) this.panel.open(this.effectiveSize);
+    };
     window.addEventListener('keydown', (e) => {
       if (!this.race) return;
       if (e.code === 'F9') {
+        // Hides or shows the gear, once per press; the game never sees F9.
         e.preventDefault();
-        if (!e.repeat) togglePanel();
+        e.stopImmediatePropagation();
+        if (!e.repeat) app.settings.set('showCog', !app.settings.get('showCog'));
       } else if (e.code === 'Escape' && this.panelOpen) {
         e.preventDefault();
         if (!e.repeat) this.panel.close(e.code);
@@ -376,6 +394,7 @@ export class RaceRunner {
       return;
     }
     requestAnimationFrame((t) => this.frame(t));
+    if (this.panelOpen && this.gamepad) this.panel.pollPad(this.gamepad.pad(), this.app.settings.get('deadzone'));
     const bench = window.__bench && window.__bench.recording ? window.__bench : null;
     // ?speed=N runs N ticks of game time per tick of real time, for flow checks with the bot.
     const speed = this.speed || 1;
@@ -404,7 +423,7 @@ export class RaceRunner {
         } catch (e) {
           // A fault in the recompiled code or the host: end the race, keep the page alive.
           console.error('Race stopped:', e);
-          this.app.say('Race gestopt door een fout: ' + e.message, NOTE_MS);
+          this.app.say(edition.text.raceError + e.message, NOTE_MS);
           race.ended = true;
           alive = false;
         }
@@ -463,6 +482,16 @@ export class RaceRunner {
     document.getElementById('dlg-no').hidden = kind !== 2;
     document.getElementById('dlg-go').hidden = kind !== 1;
     document.getElementById('dlg-results').hidden = !results;
+    this.updateCog();
+  }
+
+  /**
+   * The gear: shown unless F9 or the setting hid it. In a pause or quit prompt it is always there, so
+   * a player who hid it can get the settings back by touch or mouse; a hidden gear takes no input.
+   */
+  updateCog() {
+    if (!this.race) return;
+    document.getElementById('race-settings').hidden = !(this.app.settings.get('showCog') || this.pauseKind);
   }
 
   /** 0x0044c990 scans VK 0 to 255, so a mouse button ends a pause. input.md H1, H6: a tap as well. */
@@ -488,10 +517,12 @@ export class RaceRunner {
 
   settingChanged(key) {
     if (!this.race) return;
-    if (key === 'resolution' || key === 'renderScale') {
+    if (key === 'resolution' || key === 'renderScale' || key === 'msaa') {
       this.layout();
     } else if (key === 'touch') {
       this.touchSettingChanged();
+    } else if (key === 'showCog') {
+      this.updateCog();
     } else if (key === 'showFps') {
       document.getElementById('fps').hidden = !this.app.settings.get('showFps');
     }
@@ -502,7 +533,7 @@ export class RaceRunner {
     const on = useTouch(this.app.settings);
     // The wheel feeds the virtual joystick, which a keyboard race does not have: 0x0046ee10.
     if (on && this.input.device === 1) {
-      this.app.say('Aanraakbediening werkt vanaf de volgende race', 4000);
+      this.app.say(edition.text.touchNextRace, 4000);
       return;
     }
     this.useTouch = on;
@@ -535,8 +566,8 @@ export class RaceRunner {
     if (this.tickCount % 60) return;
     const { m } = race;
     const v = m.view;
-    const cars = m.u32[0x715e50 >> 2];
-    const objects = m.u32[0x73b0d0 >> 2];
+    const cars = m.u32[at(0x715e50) >> 2];
+    const objects = m.u32[at(0x73b0d0) >> 2];
     let h = 0x811C9DC5;
     let bodies = 0;
     for (let k = 0; k < OBJECT_SLOTS; k++) {

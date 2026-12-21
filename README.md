@@ -1,12 +1,14 @@
 # A2 Racer 4 – De politie slaat terug! in the browser
 
-Tested: etappe 0 (Amsterdam) in headless Chromium, set against the original under Wine and Windows 98; other etappes have a boot check at most; the Linux package launched, and the Windows package under Wine in 1.2.3. Not tested: Firefox, WebKit, a real phone, Windows itself, macOS. Not every etappe was played through. Details: [what was checked](docs/validation.md), [feature status](docs/feature-parity.md).
+**Tested** (2026-12-21, both editions): Amsterdam played as a Quick Race to its results, the Tour's first etappe lost and retried, then the browser closed and reopened with the player, money and Tour place kept; the language chosen at the start, switched in Options and back; all ten etappes loaded and driven briefly, the Country etappe with the truck included; Chromium, Firefox and WebKit (Playwright); Android Chrome on the emulator with real touches, turned mid-race; the Linux package and the Windows package under Wine to the menu and into a race; a copy of the site on another origin. Not tested: Windows itself, macOS, a real phone, an iPhone. The Dutch edition was compared with the original under Wine and Windows 98 on Amsterdam. Not every etappe, mode or the whole Tour was played through. Details: [what was checked](docs/validation.md), [feature status](docs/feature-parity.md).
 
 **Play it: <https://games.nostalgiarealm.com/a2racer4/>**
 
 Version 1.2.4. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.2.4.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4).
 
-A port of the Dutch racing game from 2000 to WebGL and Three.js, built from the original game files. The race itself is the original code: `spel.dat` is recompiled from x86 to WebAssembly, so its physics, AI, rules and HUD logic run as shipped. The menu is rewritten by hand from the original forms and code. All artwork, music, speech and text are the originals, in Dutch.
+A port of the Dutch racing game from 2000 to WebGL and Three.js, built from the original game files, together with its German edition, *Autobahn Raser III – Die Polizei schlägt zurück!*. The race itself is the original code: each edition's `spel.dat` is recompiled from x86 to WebAssembly, so its physics, AI, rules and HUD logic run as shipped. The menu is rewritten by hand from the original forms and code. All artwork, music, speech and text are the originals, in Dutch or in German.
+
+**Two editions.** The first page asks for the language, *Nederlands* or *Deutsch*, each with its own title and picture, and remembers the choice. Options, `Geavanceerd`, tab `Browser`, changes it later. Each edition keeps its own players and settings; the German one keeps those of the separate Autobahn Raser III port, which this one replaces. The German edition stores only what differs from the Dutch files: of its 201.5 MB, 139.4 MB are read from the Dutch files, so the site and each download grow by 62.1 MB for it instead of 201.5 MB. Details: [`editions/de/`](editions/de/README.md), [sharing](docs/validation.md#two-editions).
 
 Status, measurements and what was checked: [`docs/feature-parity.md`](docs/feature-parity.md), [`docs/validation.md`](docs/validation.md). Changes on purpose: [`docs/intentional-differences.md`](docs/intentional-differences.md). Continuing the work: [`docs/LLM_GUIDE.md`](docs/LLM_GUIDE.md), [`PLAN.md`](PLAN.md). All documents: [below](#documents).
 
@@ -30,7 +32,7 @@ npm ci
 npm start
 ```
 
-Open <http://127.0.0.1:4180/>. Click once: that allows sound and enters full screen. Another port: `PORT=8080 npm start`.
+Open <http://127.0.0.1:4180/> and pick the language. Click once more: that allows sound and enters full screen. Another port: `PORT=8080 npm start`. `?edition=nl` or `?edition=de` opens an edition without the question.
 
 ## Development
 
@@ -42,7 +44,7 @@ npm run bundle
 
 ## Desktop
 
-The same game in Electron, with its files inside the package. `npm run desktop` starts it from this folder. `npm run desktop:linux` and `npm run desktop:win` build the packages into `release/`. macOS comes from `.github/workflows/macos-release.yml`. The quit path in the menu returns to the first screen, as in the browser: close the window to leave. Releases: [`docs/releasing.md`](docs/releasing.md).
+The same game in Electron, with its files inside the package. `npm run desktop` starts it from this folder. `npm run desktop:linux`, `npm run desktop:win` and, on a Mac, `npm run desktop:mac` build the packages into `release/`, with both editions inside. A package you build yourself is unsigned (macOS: ad-hoc signed, as the released DMGs are; neither is notarized, so macOS asks once to allow it in System Settings, Privacy & Security). The released macOS packages come from `.github/workflows/macos-release.yml`, the same commands on GitHub's Macs. The quit path in the menu returns to the first screen, as in the browser: close the window to leave. Releases: [`docs/releasing.md`](docs/releasing.md).
 
 ## Controls
 
@@ -52,7 +54,7 @@ The same game in Electron, with its files inside the package. `npm run desktop` 
 | Gas | Up | RT or A | Wheel, upper half |
 | Brake, then reverse | Down | LT, B, D-pad down or stick down | Wheel, lower half |
 | Turbo | Ctrl | X | Turbo |
-| Handbrake | Alt | RB | Handrem |
+| Handbrake | Alt | RB | Pedal button (no label) |
 | Horn | Space | Y | Claxon |
 | Cameras | 1, 2, 4, also 6 to 0 | LB, next of 1, 2, 4 | None |
 | Look back, while held | 3 | R3 | Terugkijken |
@@ -64,7 +66,7 @@ The same game in Electron, with its files inside the package. `npm run desktop` 
 | Quit | Esc, then J or Y. Esc or N stays | Back, then A or B | Gear, then Race stoppen, then Ja or Nee |
 | Leave finish table or game over | Esc, Enter or Space | A | Verder |
 | Full screen | On at the first gesture. Leaving it turns the setting off and, in a race, opens the quit prompt. With a mouse in full screen: Stop beside the gear | | |
-| Settings | In a race F9, also closes; Esc closes. In the menu `Opties`, `Geavanceerd`, tab `Browser` | | In a race the gear button. In the menu the same dialog |
+| Settings | In a race the gear, by mouse. F9 hides or shows the gear; Esc closes the panel. In the menu `Opties`, `Geavanceerd`, tab `Browser` | In a pause or quit prompt Y opens them; D-pad up and down choose, left and right change, A ticks or presses, B closes | In a race the gear button; a hidden gear is back in every pause and quit prompt. In the menu the same dialog |
 | Menu | Mouse and keyboard, as in the original | D-pad or stick moves, A is Enter, B is Esc, RB is Tab | Tap |
 
 The keys in the first six rows are the `Standaard` values and can be changed in `Opties`. The others cannot, as in the original.
@@ -73,7 +75,7 @@ The game has no reverse gear or gear keys. Holding brake at a standstill is how 
 
 On macOS, Ctrl+Left and Ctrl+Right switch desktops, so bind turbo elsewhere in `Opties`.
 
-Both settings places hold 3D-resolutie, Renderschaal, Volume, Beeldjes per seconde tonen, Volledig scherm, Aanraakbediening and Deadzone gamepad. They are saved per browser. No pad button opens them.
+Both settings places hold 3D-resolutie, Renderschaal (0,25× to 5× in steps of 0,25×), MSAA (uit, 2×, 4×, 8×), Volume, Beeldjes per seconde tonen, Volledig scherm, Tandwiel tonen, Aanraakbediening and Deadzone gamepad; the menu's tab also the language. They are saved per browser and edition. Below the scale they show the 3D picture's size, scale and samples, and what was lowered and why: the GPU's size or sample limit, the memory budget at large scales, or the 8-bit modes, which have no MSAA. If the GPU cannot make the chosen size, the last one that worked stays.
 
 Touch controls show on a touch screen, or with Aanraakbediening on. A pad connected at race start drives that race; one found later works from the next race. The race pauses if the pad in use goes away.
 
@@ -116,6 +118,28 @@ python3 tools/prepare-assets.py --only help,loading-bar,touch,error-icon
 
 `--only` runs the named steps and keeps the other entries of the asset map. The steps are `race`, `menu`, `error-icon`, `agent`, `help`, `loading`, `loading-bar`, `touch` and `media`. `--skip-video` leaves the videos out of `media`. A video whose MP4 already exists is not converted again, with or without it: delete the MP4 to redo it.
 
+The German edition from its own decompile in `editions/de/original-game-decompiled/`, into `editions/de/prepared/` and `public/editions/de/game/`; `npm run share` then serves it:
+
+```bash
+python3 tools/prepare-assets.py --edition de
+```
+
+```bash
+python3 tools/convert-dfm.py --edition de
+```
+
+```bash
+~/.local/share/reverse-engineering/python-analysis/bin/python -I tools/recomp/build.py --edition de --no-ret-store
+```
+
+```bash
+A2R4_EDITION=de node tools/build-race-lists.mjs
+```
+
+```bash
+npm run share
+```
+
 ## Build a static site
 
 ```bash
@@ -126,7 +150,7 @@ npm run build
 npm run preview
 ```
 
-`dist/` is plain static files. The server should support HTTP range requests for `rcs.img` and `rc.img`; nginx, Apache and GitHub Pages do. Without them each read fetches the whole archive. Only `tools/serve.mjs` was run.
+`dist/` is plain static files with both editions, ready to put on any web server, at its root or in a folder. What the server needs, an Nginx example and how a copy on another site was tested: [`docs/hosting.md`](docs/hosting.md#other-hosts).
 
 ## Checks
 
