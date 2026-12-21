@@ -394,6 +394,16 @@ Found and fixed on the way ([host: A range read after the site's update](parity/
 
 Not covered here: the live switch (below, once deployed), Firefox and WebKit, gzip as the live server sends it.
 
+### Website update 1.2.4 → 1.3.0, live switch, 2026-12-21
+
+The same steps on <https://games.nostalgiarealm.com/a2racer4/>, without a host mapping, Chromium 145.0.7632.6, persistent disposable profiles (`evidence/upgrade/live-1.3.0/`). Before the deploy, on live 1.2.4: the returning profile made player "Upgrade", set Renderschaal 145% and the FPS counter in the race's panel, and raced Amsterdam to its results (37 ranges, all `206`), then closed; the open-tab profile made player "Tab", raced Amsterdam and stayed open at the Dutch main screen. `tools/deploy-website.sh --dry-run` listed `index.html`, `src/main.js` and `src/style.css` as changed and only new files otherwise, nothing removed; the deploy (15:26 CET) found the live `index.html`, `main.js`, both `spel.wasm` and `editions/de/assets.json` equal to the build. `rcs.img` kept its `ETag` `"6b22d207-6cf1710"` across the deploy. After the switch:
+
+- **Open tab:** still 1.2.4 without a reload; the Tour's first etappe to its results with sound, 69 requests, 7 ranges all `206`, none to `main.js` or `editions/`, no `404`. Closed and opened: 1.3.0, the chooser once, player "Tab" with its 500 euro and Tour place, the Tour to the Garage. 7 of 7, 0 page errors.
+- **Returning player:** 1.3.0 (`main.js` `a8f99297…`), the chooser once, player "Upgrade" without a new-player form, FPS kept and 145% read as 1,5×; the Tour's first etappe to its results and the Qualify screen with sound, 39 ranges all `206`; closed and opened: no chooser, the player with its 50 euro and Tour place, the Tour to the Garage. 9 of 9, 0 page errors.
+- **Clean control:** 1.3.0 in a new profile, Dutch and German Quick Races on Amsterdam to their results, sound running, the German one with 124 requests to `editions/de/` and 111 ranges all `206`. 5 of 5, 0 page errors.
+
+The live server's log was not read; the validator change on the same bytes was tested on staging only.
+
 ### Request limits, 1.3.0
 
 `node tools/check-rate-limit.mjs` on the release bundle, Amsterdam, car 0, a local server that answers 429 past 60 requests in 10 s (`evidence/rate-limit/1.3.0-*.json`):
