@@ -14,6 +14,7 @@ The radio's unused lines can be heard: a new setting, on by default. [Release no
 - `tools/check-radio-lines.mjs` is new: the lines of the five categories and their speakers, every line sent by name into the game's queue, each moment picking a fitting line, a race with the setting on that shows one, and one with it off that sends none.
 - `tools/check-representative.mjs` holds the car on the grid for 32 s' worth of ticks instead of 16 before the race it must lose: in one run the opponents' rubber band let the held car finish third and qualify.
 - `tools/check-upgrade.mjs` tells the open tab's build by the `main.js` it received and a mark on its page from before the switch. `window.__at`, which it used, is in every build since 1.3.0.
+- `tools/publish-release.sh` rewrites links to `../file.md#anchor` in the release notes too; its check refused them before.
 - `tools/check-android.mjs` taps up to three times to find where the page lies on the screen: on a freshly booted emulator the first tap after Chrome started never reached the page.
 
 ## 1.3.1 — 2026-12-22

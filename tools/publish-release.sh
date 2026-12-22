@@ -47,7 +47,7 @@ import re, sys
 src, out, v = sys.argv[1:4]
 base = 'https://github.com/NostalgiaRealm/A2-Racer-4/blob/v%s/' % v
 t = open(src).read().replace('](../../CHANGELOG.md)', '](%sCHANGELOG.md)' % base)
-t = re.sub(r'\]\(\.\./([a-z-]+\.md)\)', lambda m: '](%sdocs/%s)' % (base, m.group(1)), t)
+t = re.sub(r'\]\(\.\./([a-z-]+\.md(?:#[a-z0-9-]+)?)\)', lambda m: '](%sdocs/%s)' % (base, m.group(1)), t)
 t = re.sub(r'\]\(([0-9.]+\.md)\)', lambda m: '](%sdocs/releases/%s)' % (base, m.group(1)), t)
 assert '](../' not in t
 open(out, 'w').write(t)
