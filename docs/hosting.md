@@ -97,7 +97,7 @@ Upload all of `dist/` as it is, to the domain root or to any folder. Every path 
 
 The server must:
 
-- Send `Content-Type` by extension: `.html` `text/html`, `.js` `text/javascript`, `.css` `text/css`, `.json` `application/json`, `.wasm` `application/wasm`, `.png` `image/png`, `.svg` `image/svg+xml`, `.ico` `image/x-icon`, `.wav` `audio/wav`, `.mp4` `video/mp4`, `.ttf` `font/ttf` (the chooser's font; browsers also take it as `application/octet-stream`, which is what this site's Nginx sends), everything else `application/octet-stream`. Without `application/wasm` the game still runs, with a slower compile.
+- Send `Content-Type` by extension: `.html` `text/html`, `.js` `text/javascript`, `.css` `text/css`, `.json` `application/json`, `.wasm` `application/wasm`, `.png` `image/png`, `.svg` `image/svg+xml`, `.ico` `image/x-icon`, `.wav` `audio/wav`, `.mp4` `video/mp4`, `.ttf` `font/ttf` (the chooser's font; browsers also take it as `application/octet-stream`; this site's Nginx sends `font/ttf` from its stock `mime.types`), everything else `application/octet-stream`. Without `application/wasm` the game still runs, with a slower compile.
 - Answer single byte ranges with `206 Partial Content` and `Content-Range`, without compression, on `assets/game/rcs.img`, `assets/game/rc.img` and `editions/de/assets/game/rcs.img.own`, and on the videos. A race start reads about 40 pieces of them. Compressing text, JSON and `.wasm` is fine.
 - Serve HTTPS, or `localhost` for a test. Browsers allow the gamepad on secure pages only.
 - Allow at least 150 requests in a few seconds from one visitor, see below.

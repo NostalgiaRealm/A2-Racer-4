@@ -439,6 +439,10 @@ The chooser on every visit, in the game's art and the Hammer Fat font of `menu.e
 
 Not run, at the owner's request: the other etappes, the packages started, the website update rehearsal and the live switch check, the request limit, the speed check.
 
+Deployed 2026-12-22 with `tools/deploy-website.sh`: the dry run listed only the font, the menu indexes, the edition map, `src/main.js` and `src/style.css`; the script's own check found `index.html`, `src/main.js` and both `spel.wasm` live and matching. `assets/menu/hammerfat.ttf` is served `200`, `font/ttf`, 38,784 bytes; `/autobahnraser3/` still answers `301` to `/a2racer4/?edition=de`. No game was played on the live site for this release.
+
+Published 2026-12-22 with `A2R4_SKIP_MAC=1 tools/publish-release.sh 1.3.1` (the owner chose not to wait for the macOS runner): 9 files on GitHub and GitLab, each downloaded without signing in and matching `SHA256SUMS.txt`; tag `v1.3.1` at `cb7ec1ebb1b6` on both hosts. The macOS workflow (run 50930415912) was still queued then; it adds the `.dmg` files to the GitHub release when it runs. They are not in `SHA256SUMS.txt` or on GitLab.
+
 ### Live site
 
 Run on 2026-11-01 from this machine against <https://games.nostalgiarealm.com/a2racer4/>, on the build of tag `v1.0.0`. The server's files have the same tree hash as `dist/`. This covers the server and the build, from a desktop browser on the server's own network. It does not say how fast the game loads for a player elsewhere.

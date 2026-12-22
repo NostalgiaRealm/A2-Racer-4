@@ -36,7 +36,8 @@ trap 'rm -rf "$work"' EXIT
 cd "$dir"
 if [ -z "$check_only" ]; then
 if [ -z "$gitlab_only" ]; then
-gh release download "v$version" --repo NostalgiaRealm/A2-Racer-4 --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
+# A2R4_SKIP_MAC=1 publishes without waiting for the macOS workflow; its upload adds the .dmg files later.
+[ -n "${A2R4_SKIP_MAC:-}" ] || gh release download "v$version" --repo NostalgiaRealm/A2-Racer-4 --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
 ls -1 | grep -v -e '^SHA256SUMS.txt$' -e '\.blockmap$' -e '\.yml$' -e '\.zip$' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
 echo "$version: $(wc -l < SHA256SUMS.txt) files, $(grep -h Tree integrity-*.json | sort -u | wc -l) distinct game tree hash"
 fi
