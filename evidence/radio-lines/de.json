@@ -1,0 +1,138 @@
+{
+ "edition": "de",
+ "etappe": 3,
+ "seconds": 150,
+ "lines": {
+  "game_position_01": [
+   "HONNEY_CGP07_10",
+   "ERIC_CGP00_13",
+   "HAGEN_CGP02_01",
+   "HAGEN_CGP02_02",
+   "ARIANE_CGP04_00",
+   "JAN_CGP01_00",
+   "JAN_CGP01_01",
+   "JAN_CGP01_02",
+   "NOA_CGP03_00",
+   "NOA_CGP03_01"
+  ],
+  "warning_about_harry": [
+   "HONNEY_CWA07_00",
+   "HONNEY_CWA07_03",
+   "HONNEY_CWA07_04",
+   "HONNEY_CPO07_04",
+   "HONNEY_CPO07_05",
+   "HAGEN_CWA02_02",
+   "HAGEN_CWA02_03",
+   "ARIANE_CWA04_03",
+   "JAN_CWA01_00",
+   "JAN_CWA01_01",
+   "JAN_CWA01_02",
+   "JAN_CWA01_03",
+   "NOA_CWA03_00",
+   "NOA_CWA03_01",
+   "NOA_CWA03_02"
+  ],
+  "a_lotta_damage": [
+   "HONNEY_CKO07_00",
+   "HONNEY_CKO07_01",
+   "HONNEY_CKO07_03"
+  ],
+  "reactions_on_warnings": [
+   "ERIC_CRW00_00",
+   "ERIC_CRW00_01",
+   "ERIC_CRW00_02",
+   "HAGEN_CRW02_01",
+   "HAGEN_CRW02_00",
+   "JAN_CCF01_03"
+  ],
+  "reactions_on_challenge": [
+   "NOA_CRC03_00",
+   "NOA_CRC03_01"
+  ]
+ },
+ "queuedByName": {
+  "sent": 36,
+  "missing": []
+ },
+ "moments": [
+  {
+   "event": "lead -1",
+   "category": "game_position_01",
+   "name": "HONNEY_CGP07_10"
+  },
+  {
+   "event": "lead 1",
+   "category": "game_position_01",
+   "name": "JAN_CGP01_01"
+  },
+  {
+   "event": "chase",
+   "category": "warning_about_harry",
+   "name": "HONNEY_CWA07_04"
+  },
+  {
+   "event": "escape",
+   "category": "warning_about_harry",
+   "name": "HONNEY_CPO07_05"
+  },
+  {
+   "event": "damage",
+   "category": "a_lotta_damage",
+   "name": "HONNEY_CKO07_03"
+  },
+  {
+   "event": "reaction",
+   "category": "reactions_on_warnings",
+   "name": "HAGEN_CRW02_00"
+  },
+  {
+   "event": "reaction",
+   "category": "reactions_on_challenge",
+   "name": "NOA_CRC03_01"
+  }
+ ],
+ "on": {
+  "sent": [
+   {
+    "t": 3498,
+    "kind": "reaction",
+    "name": "NOA_CRC03_00"
+   }
+  ],
+  "shown": [
+   {
+    "s": 22.3,
+    "name": "HAGEN_CBP02_03"
+   },
+   {
+    "s": 33.3,
+    "name": "KRUGER_CWA05_10"
+   },
+   {
+    "s": 55.3,
+    "name": "ARIANE_CCO04_01"
+   },
+   {
+    "s": 66.3,
+    "name": "NOA_CRC03_00"
+   }
+  ]
+ },
+ "off": {
+  "sent": [],
+  "shown": [
+   {
+    "s": 22.3,
+    "name": "HAGEN_CBP02_03"
+   },
+   {
+    "s": 33.3,
+    "name": "KRUGER_CWA05_10"
+   },
+   {
+    "s": 55.3,
+    "name": "ARIANE_CCO04_01"
+   }
+  ]
+ }
+}

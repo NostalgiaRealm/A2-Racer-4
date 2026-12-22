@@ -207,6 +207,8 @@ export class RaceRunner {
         app.say(`${c}: ${t}`);
       },
       onStdout: () => {},
+      // Radio lines the original recorded but never sends: source/host/radio-lines.js.
+      radioLines: () => Boolean(app.settings.get('radioLines')),
       onPauseChange: (kind) => {
         this.pauseKind = kind;
         if (!kind) this.dialogByPointer = false;

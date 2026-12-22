@@ -369,6 +369,8 @@ try {
     check('old build: a race on Amsterdam, back to the Dutch menu', before.finished && (await form()) === 'TfrmMainScreen', before);
     phase('before');
     await shot('waiting');
+    // A mark on this document: still there after the switch means the tab was never reloaded.
+    await page.evaluate(() => { window.__sameDocument = true; });
     if (waitFile) {
       writeFileSync(waitFile + '.ready', 'ready\n');
       console.log(`tab: waiting at the Dutch menu for ${waitFile}`);
@@ -377,7 +379,9 @@ try {
     }
     const race = await tourRace('unvisited');
     const net = phase('after-switch');
-    const stillOld = await page.evaluate(() => typeof window.__at === 'undefined');
+    // The old build is the main.js this page received (window.__at told 1.2.4 from 1.3.0, but every
+    // build since 1.3.0 has it), and the document is the one marked before the switch.
+    const stillOld = build() === 'old' && (await page.evaluate(() => window.__sameDocument === true));
     check('open tab, without a reload: still the old build; an unvisited etappe to its results', stillOld && race.track !== 0 && race.finished && race.rank !== null && race.audio === 'running', { stillOld, race });
     check('open tab: only the old build\'s files, exact 206 ranges, nothing missing', net.editionFiles === 0 && !net.list.some((r) => /\/src\/main\.js/.test(r.url)) && net.rangeNot206.length === 0 && net.notFound.length === 0, { requests: net.requests, ranges: net.ranges, status: net.status, notFound: net.notFound });
     await relaunchCheck('Tab', await player());

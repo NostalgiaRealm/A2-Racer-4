@@ -52,6 +52,7 @@ export class SettingsPanel {
       <label class="check"><input id="set-fps" type="checkbox"> ${L('Beeldjes per seconde tonen', 'Bilder pro Sekunde zeigen')}</label>
       <label class="check"><input id="set-full" type="checkbox"> ${L('Volledig scherm', 'Vollbild')}</label>
       <label class="check"><input id="set-cog" type="checkbox"> ${L('Tandwiel tonen (F9)', 'Zahnrad zeigen (F9)')}</label>
+      <label class="check"><input id="set-radio" type="checkbox"> ${L('Ongebruikte radioberichten', 'Unbenutzte Funksprüche')}</label>
       <div id="set-race"><button id="set-reset">${L('Auto terugzetten', 'Auto zurücksetzen')}</button><button id="set-stop">${L('Race stoppen', 'Rennen beenden')}</button></div>
       <button id="set-close">${L('Sluiten', 'Schließen')}</button>`;
     const $ = (id) => root.querySelector('#' + id);
@@ -65,6 +66,7 @@ export class SettingsPanel {
     $('set-fps').addEventListener('change', (e) => this.apply('showFps', e.target.checked));
     $('set-full').addEventListener('change', (e) => this.apply('fullscreen', e.target.checked));
     $('set-cog').addEventListener('change', (e) => this.apply('showCog', e.target.checked));
+    $('set-radio').addEventListener('change', (e) => this.apply('radioLines', e.target.checked));
     // No such switch on an iPhone: the row goes, with nothing else to say about it.
     const page = document.documentElement;
     if (!page.requestFullscreen && !page.webkitRequestFullscreen) $('set-full').closest('label').hidden = true;
@@ -116,6 +118,7 @@ export class SettingsPanel {
     $('set-fps').checked = s.get('showFps');
     $('set-full').checked = s.get('fullscreen');
     $('set-cog').checked = s.get('showCog');
+    $('set-radio').checked = s.get('radioLines');
     this.effective = effective;
     if (effective) $('set-effective').textContent = describeView(effective, this.maxSize()).join(' ');
   }

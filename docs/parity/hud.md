@@ -131,7 +131,7 @@ What the verification words mean here. A check covers only what it says.
 | Categories `knock_out`, `police_outsmarted`, `attack`, `warning_from_harry` | `0x0041f9f0`, `0x0041f070`, `0x004200e0`, `0x0041f350` | yes (recompiled) | not verified | |
 | Categories `junction_ahead_left`, `junction_ahead_right` | `0x00456390`, `0x00456470` | yes (recompiled) | not verified | |
 | Categories `racer0..4collision`, `racer0..4passing`, `racer0..4passed` | `0x0041a5b0`, `0x004128a0` | yes (recompiled) | not verified | |
-| Categories `warning_about_harry`, `a_lotta_damage`, `reactions_on_warnings`, `reactions_on_challenge` | no sender literal; `audio.md` 12 | n/a | not verified | Unreachable in the original |
+| Categories `warning_about_harry`, `a_lotta_damage`, `reactions_on_warnings`, `reactions_on_challenge` | no sender literal; `audio.md` 12 | port addition, setting Ongebruikte radioberichten | `tools/check-radio-lines.mjs` | The port sends them, and `game_position_01`, at its own moments (`docs/intentional-differences.md`, Sound). Unreachable in the original |
 | `testmode`, `testmessages` | `communi.ini` false; `0x0048f250`, `0x0048f720` | n/a | not verified | Off as shipped |
 | End-of-race photos | `0x0048fc90`, `0x0048fc70`, no reference | n/a | not verified | Dead code |
 

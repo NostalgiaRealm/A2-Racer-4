@@ -1,0 +1,4118 @@
+{
+ "step": "clean",
+ "profile": "/home/rick/.cache/claude-tmp/claude-1000/-home-rick-Documents-Rebuilds-A2-Racer-4/dc7224f9-a649-4a2d-ad94-1e6598710c25/scratchpad/upgrade/r132/p-clean",
+ "map": "127.0.0.1:8444",
+ "started": "2026-12-22T01:44:01.344Z",
+ "checks": [
+  {
+   "name": "clean profile: the new build, the chooser, a new player",
+   "ok": true,
+   "info": {
+    "build": "new",
+    "start": {
+     "chooser": true,
+     "asked": "TfrmNewPlayer",
+     "lang": "nl"
+    }
+   }
+  },
+  {
+   "name": "clean profile: Dutch Quick race on Amsterdam to its results",
+   "ok": true,
+   "info": {
+    "startTrack": 2,
+    "track": 0,
+    "finished": true,
+    "rank": 4,
+    "ini": {
+     "finished": "1",
+     "position": "4",
+     "time": "619916"
+    },
+    "audio": "running",
+    "applied": null,
+    "seconds": 79
+   }
+  },
+  {
+   "name": "clean profile: German edition, its own new player, Quick race on Amsterdam to its results",
+   "ok": true,
+   "info": {
+    "de": {
+     "chooser": false,
+     "asked": "TfrmNewPlayer",
+     "lang": "de"
+    },
+    "deRace": {
+     "startTrack": 7,
+     "track": 0,
+     "finished": true,
+     "rank": 4,
+     "ini": {
+      "finished": "1",
+      "position": "4",
+      "time": "604767"
+     },
+     "audio": "running",
+     "applied": null,
+     "seconds": 77
+    }
+   }
+  },
+  {
+   "name": "clean profile: the German race read its files and the Dutch shared ones, exact 206 ranges",
+   "ok": true,
+   "info": {
+    "requests": 345,
+    "editionFiles": 124,
+    "ranges": 111
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [],
+ "phases": {
+  "nl": {
+   "requests": 273,
+   "status": {
+    "200": 236,
+    "206": 37
+   },
+   "ranges": 37,
+   "rangeNot206": [],
+   "bytes": 64674403,
+   "editionFiles": 1,
+   "notFound": [],
+   "list": [
+    {
+     "url": "/?bot=1&speed=8",
+     "status": 200,
+     "etag": "\"6b2936f8-964\"",
+     "size": 2404
+    },
+    {
+     "url": "/src/style.css",
+     "status": 200,
+     "etag": "\"6b29be54-3f9b\"",
+     "size": 16283
+    },
+    {
+     "url": "/assets/touch/brake-pedal.svg",
+     "status": 200,
+     "etag": "\"6b22d208-2f68\"",
+     "size": 12136
+    },
+    {
+     "url": "/assets/touch/steering-wheel.svg",
+     "status": 200,
+     "etag": "\"6b22d208-7121\"",
+     "size": 28961
+    },
+    {
+     "url": "/src/main.js",
+     "status": 200,
+     "etag": "\"6b29d55c-c6d2d\"",
+     "size": 814381
+    },
+    {
+     "url": "/assets/menu/quick.png",
+     "status": 200,
+     "etag": "\"6b22d208-45ba6\"",
+     "size": 285606
+    },
+    {
+     "url": "/assets/menu/qr_ch06.png",
+     "status": 200,
+     "etag": "\"6b22d208-1a05b\"",
+     "size": 106587
+    },
+    {
+     "url": "/editions/de/assets/menu/qr_ch06.png",
+     "status": 200,
+     "etag": "\"6b2936f8-168f9\"",
+     "size": 92409
+    },
+    {
+     "url": "/assets/menu/hammerfat.ttf",
+     "status": 200,
+     "etag": "\"6b29be54-9780\"",
+     "size": 38784
+    },
+    {
+     "url": "/assets/game/files.json",
+     "status": 200,
+     "etag": "\"6b22d207-158b\"",
+     "size": 5515
+    },
+    {
+     "url": "/assets/game/Uninst32.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 5466
+    },
+    {
+     "url": "/assets/game/Unwise.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 5466
+    },
+    {
+     "url": "/assets/game/agent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-eb6\"",
+     "size": 3766
+    },
+    {
+     "url": "/assets/game/anmtypes.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae6\"",
+     "size": 2790
+    },
+    {
+     "url": "/assets/game/behavior.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1a8a\"",
+     "size": 6794
+    },
+    {
+     "url": "/assets/game/bonus.dso",
+     "status": 200,
+     "etag": "\"6b22d207-6259\"",
+     "size": 25177
+    },
+    {
+     "url": "/assets/game/car_cfg.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2508\"",
+     "size": 9480
+    },
+    {
+     "url": "/assets/game/car_snd.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2b71\"",
+     "size": 11121
+    },
+    {
+     "url": "/assets/game/carupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1ac\"",
+     "size": 428
+    },
+    {
+     "url": "/assets/game/cops.ini",
+     "status": 200,
+     "etag": "\"6b22d207-9f3\"",
+     "size": 2547
+    },
+    {
+     "url": "/assets/game/damage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-3188\"",
+     "size": 12680
+    },
+    {
+     "url": "/assets/game/debug.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe\"",
+     "size": 254
+    },
+    {
+     "url": "/assets/game/e00_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe3\"",
+     "size": 4067
+    },
+    {
+     "url": "/assets/game/communi.ini",
+     "status": 200,
+     "etag": "\"6b22d207-5544\"",
+     "size": 21828
+    },
+    {
+     "url": "/assets/game/e01_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-db7\"",
+     "size": 3511
+    },
+    {
+     "url": "/assets/game/e02_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bba\"",
+     "size": 3002
+    },
+    {
+     "url": "/assets/game/e03_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e2c\"",
+     "size": 3628
+    },
+    {
+     "url": "/assets/game/e04_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e28\"",
+     "size": 3624
+    },
+    {
+     "url": "/assets/game/e05_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bbc\"",
+     "size": 3004
+    },
+    {
+     "url": "/assets/game/e06_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-f72\"",
+     "size": 3954
+    },
+    {
+     "url": "/assets/game/e07_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d6b\"",
+     "size": 3435
+    },
+    {
+     "url": "/assets/game/e08_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d1a\"",
+     "size": 3354
+    },
+    {
+     "url": "/assets/game/e09_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-898\"",
+     "size": 2200
+    },
+    {
+     "url": "/assets/game/game.ini",
+     "status": 200,
+     "etag": "\"6b22d207-432e\"",
+     "size": 17198
+    },
+    {
+     "url": "/assets/game/garage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-cbf\"",
+     "size": 3263
+    },
+    {
+     "url": "/assets/game/gen_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-52b5\"",
+     "size": 21173
+    },
+    {
+     "url": "/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 2686
+    },
+    {
+     "url": "/assets/game/l1_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 2686
+    },
+    {
+     "url": "/assets/game/l2_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 2686
+    },
+    {
+     "url": "/assets/game/menu.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae2\"",
+     "size": 2786
+    },
+    {
+     "url": "/assets/game/intel.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1526\"",
+     "size": 5414
+    },
+    {
+     "url": "/assets/game/language.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe0\"",
+     "size": 4064
+    },
+    {
+     "url": "/assets/game/overlay2.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e95\"",
+     "size": 20117
+    },
+    {
+     "url": "/assets/game/overlay3.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 20119
+    },
+    {
+     "url": "/assets/game/menucaps.ini",
+     "status": 200,
+     "etag": "\"6b22d207-225d\"",
+     "size": 8797
+    },
+    {
+     "url": "/assets/game/opponent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2254\"",
+     "size": 8788
+    },
+    {
+     "url": "/assets/game/overlay0.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e8f\"",
+     "size": 20111
+    },
+    {
+     "url": "/assets/game/overlay1.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 20119
+    },
+    {
+     "url": "/assets/game/rc.ind",
+     "status": 200,
+     "etag": "\"6b22d207-2ea\"",
+     "size": 746
+    },
+    {
+     "url": "/assets/game/overlay7.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4fb7\"",
+     "size": 20407
+    },
+    {
+     "url": "/assets/game/raser.ini",
+     "status": 200,
+     "etag": "\"6b22d207-24f9\"",
+     "size": 9465
+    },
+    {
+     "url": "/assets/game/overlay4.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 20119
+    },
+    {
+     "url": "/assets/game/overlay5.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 20119
+    },
+    {
+     "url": "/assets/game/overlay6.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4f29\"",
+     "size": 20265
+    },
+    {
+     "url": "/assets/game/trackupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1b2\"",
+     "size": 434
+    },
+    {
+     "url": "/assets/game/traffic.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b34\"",
+     "size": 2868
+    },
+    {
+     "url": "/assets/game/tru.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1d82\"",
+     "size": 7554
+    },
+    {
+     "url": "/assets/game/static.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2fee\"",
+     "size": 12270
+    },
+    {
+     "url": "/assets/game/rcs.ind",
+     "status": 200,
+     "etag": "\"6b22d207-1054a\"",
+     "size": 66890
+    },
+    {
+     "url": "/assets/game/sound.ini",
+     "status": 200,
+     "etag": "\"6b22d207-210b\"",
+     "size": 8459
+    },
+    {
+     "url": "/assets/game/tru_A00.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-2cd\"",
+     "size": 717
+    },
+    {
+     "url": "/assets/game/tru_A01.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 1316
+    },
+    {
+     "url": "/assets/game/tru_A02.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-168\"",
+     "size": 360
+    },
+    {
+     "url": "/assets/game/tru_A03.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-171\"",
+     "size": 369
+    },
+    {
+     "url": "/assets/game/tru_A04.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-432\"",
+     "size": 1074
+    },
+    {
+     "url": "/assets/game/tru_A05.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 909
+    },
+    {
+     "url": "/assets/game/tru_A06.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 378
+    },
+    {
+     "url": "/assets/game/tru_A07.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 852
+    },
+    {
+     "url": "/assets/game/tru_A08.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 1316
+    },
+    {
+     "url": "/assets/game/tru_A09.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 852
+    },
+    {
+     "url": "/assets/game/tru_A10.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 909
+    },
+    {
+     "url": "/assets/game/tru_A11.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-30c\"",
+     "size": 780
+    },
+    {
+     "url": "/assets/game/tru_ram.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-364\"",
+     "size": 868
+    },
+    {
+     "url": "/assets/game/tru_wie.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 1316
+    },
+    {
+     "url": "/assets/game/version.txt",
+     "status": 200,
+     "etag": "\"6b22d207-70\"",
+     "size": 112
+    },
+    {
+     "url": "/assets/game/tru_bot.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1314\"",
+     "size": 4884
+    },
+    {
+     "url": "/assets/game/tru_drv.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-fba\"",
+     "size": 4026
+    },
+    {
+     "url": "/assets/game/vdyns.dat",
+     "status": 200,
+     "etag": "\"6b22d207-f0a0\"",
+     "size": 61600
+    },
+    {
+     "url": "/assets/game/race-files.json",
+     "status": 200,
+     "etag": "\"6b22d207-604a\"",
+     "size": 24650
+    },
+    {
+     "url": "/assets/menu/index.json",
+     "status": 200,
+     "etag": "\"6b29be54-452e\"",
+     "size": 17710
+    },
+    {
+     "url": "/assets/menu/forms.json",
+     "status": 200,
+     "etag": "\"6b22d208-21089\"",
+     "size": 135305
+    },
+    {
+     "url": "/assets/menu/newplaye.png",
+     "status": 200,
+     "etag": "\"6b22d207-2dfe\"",
+     "size": 11774
+    },
+    {
+     "url": "/assets/menu/okay_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-734\"",
+     "size": 1844
+    },
+    {
+     "url": "/assets/menu/okay_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c7\"",
+     "size": 2503
+    },
+    {
+     "url": "/assets/menu/okay_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-77d\"",
+     "size": 1917
+    },
+    {
+     "url": "/assets/menu/okay_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-73e\"",
+     "size": 1854
+    },
+    {
+     "url": "/assets/menu/okay_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-743\"",
+     "size": 1859
+    },
+    {
+     "url": "/assets/menu/okay_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-19e\"",
+     "size": 414
+    },
+    {
+     "url": "/assets/menu/cross_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-607\"",
+     "size": 1543
+    },
+    {
+     "url": "/assets/menu/cross_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-769\"",
+     "size": 1897
+    },
+    {
+     "url": "/assets/menu/cross_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-652\"",
+     "size": 1618
+    },
+    {
+     "url": "/assets/menu/cross_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-5cd\"",
+     "size": 1485
+    },
+    {
+     "url": "/assets/menu/cross_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-66e\"",
+     "size": 1646
+    },
+    {
+     "url": "/assets/menu/cross_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1af\"",
+     "size": 431
+    },
+    {
+     "url": "/assets/menu/helpm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-7b9\"",
+     "size": 1977
+    },
+    {
+     "url": "/assets/menu/helpm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-980\"",
+     "size": 2432
+    },
+    {
+     "url": "/assets/menu/helpm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-80f\"",
+     "size": 2063
+    },
+    {
+     "url": "/assets/menu/helpm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-7da\"",
+     "size": 2010
+    },
+    {
+     "url": "/assets/menu/helpm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-7de\"",
+     "size": 2014
+    },
+    {
+     "url": "/assets/menu/helpm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-12f\"",
+     "size": 303
+    },
+    {
+     "url": "/assets/menu/okas_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-7a7\"",
+     "size": 1959
+    },
+    {
+     "url": "/assets/menu/okas_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-ab4\"",
+     "size": 2740
+    },
+    {
+     "url": "/assets/menu/okas_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-7ac\"",
+     "size": 1964
+    },
+    {
+     "url": "/assets/menu/okas_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-766\"",
+     "size": 1894
+    },
+    {
+     "url": "/assets/menu/okas_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-7bc\"",
+     "size": 1980
+    },
+    {
+     "url": "/assets/menu/okas_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-210\"",
+     "size": 528
+    },
+    {
+     "url": "/assets/menu/cance_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a21\"",
+     "size": 2593
+    },
+    {
+     "url": "/assets/menu/cance_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-bb7\"",
+     "size": 2999
+    },
+    {
+     "url": "/assets/menu/cance_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9f6\"",
+     "size": 2550
+    },
+    {
+     "url": "/assets/menu/cance_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9a5\"",
+     "size": 2469
+    },
+    {
+     "url": "/assets/menu/cance_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c3\"",
+     "size": 2499
+    },
+    {
+     "url": "/assets/menu/cance_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-22b\"",
+     "size": 555
+    },
+    {
+     "url": "/assets/media/menumsc.wav",
+     "status": 200,
+     "etag": "\"6b22d208-56381a\"",
+     "size": 5650458
+    },
+    {
+     "url": "/assets/menu/nexts_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-1489\"",
+     "size": 5257
+    },
+    {
+     "url": "/assets/menu/nexts_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-1590\"",
+     "size": 5520
+    },
+    {
+     "url": "/assets/menu/nexts_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-18a1\"",
+     "size": 6305
+    },
+    {
+     "url": "/assets/menu/nexts_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-14f7\"",
+     "size": 5367
+    },
+    {
+     "url": "/assets/menu/nexts_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-134f\"",
+     "size": 4943
+    },
+    {
+     "url": "/assets/menu/nexts_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-48b\"",
+     "size": 1163
+    },
+    {
+     "url": "/assets/menu/mainscre_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-a36f\"",
+     "size": 41839
+    },
+    {
+     "url": "/assets/menu/end_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-979\"",
+     "size": 2425
+    },
+    {
+     "url": "/assets/menu/end_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-bb6\"",
+     "size": 2998
+    },
+    {
+     "url": "/assets/menu/end_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-973\"",
+     "size": 2419
+    },
+    {
+     "url": "/assets/menu/end_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-8df\"",
+     "size": 2271
+    },
+    {
+     "url": "/assets/menu/end_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-92b\"",
+     "size": 2347
+    },
+    {
+     "url": "/assets/menu/end_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-196\"",
+     "size": 406
+    },
+    {
+     "url": "/assets/menu/optio_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-a7d\"",
+     "size": 2685
+    },
+    {
+     "url": "/assets/menu/optio_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-d2e\"",
+     "size": 3374
+    },
+    {
+     "url": "/assets/menu/optio_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-aaf\"",
+     "size": 2735
+    },
+    {
+     "url": "/assets/menu/optio_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-a2f\"",
+     "size": 2607
+    },
+    {
+     "url": "/assets/menu/optio_fo.png",
+     "status": 200,
+     "etag": "\"6b22d208-ac1\"",
+     "size": 2753
+    },
+    {
+     "url": "/assets/menu/optio_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-190\"",
+     "size": 400
+    },
+    {
+     "url": "/assets/menu/inter_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a80\"",
+     "size": 2688
+    },
+    {
+     "url": "/assets/menu/inter_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-d99\"",
+     "size": 3481
+    },
+    {
+     "url": "/assets/menu/inter_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-a99\"",
+     "size": 2713
+    },
+    {
+     "url": "/assets/menu/inter_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e0\"",
+     "size": 2528
+    },
+    {
+     "url": "/assets/menu/inter_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-ac8\"",
+     "size": 2760
+    },
+    {
+     "url": "/assets/menu/inter_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a2\"",
+     "size": 418
+    },
+    {
+     "url": "/assets/menu/tour_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-696\"",
+     "size": 1686
+    },
+    {
+     "url": "/assets/menu/tour_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-709\"",
+     "size": 1801
+    },
+    {
+     "url": "/assets/menu/tour_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-696\"",
+     "size": 1686
+    },
+    {
+     "url": "/assets/menu/tour_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-99\"",
+     "size": 153
+    },
+    {
+     "url": "/assets/menu/quick_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 2773
+    },
+    {
+     "url": "/assets/menu/quick_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-b7d\"",
+     "size": 2941
+    },
+    {
+     "url": "/assets/menu/quick_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 2773
+    },
+    {
+     "url": "/assets/menu/quick_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-99\"",
+     "size": 153
+    },
+    {
+     "url": "/assets/menu/playe_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-9f0\"",
+     "size": 2544
+    },
+    {
+     "url": "/assets/menu/playe_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-c70\"",
+     "size": 3184
+    },
+    {
+     "url": "/assets/menu/playe_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-9ec\"",
+     "size": 2540
+    },
+    {
+     "url": "/assets/menu/playe_di.png",
+     "status": 200,
+     "etag": "\"6b22d208-a09\"",
+     "size": 2569
+    },
+    {
+     "url": "/assets/menu/playe_fo.png",
+     "status": 200,
+     "etag": "\"6b22d208-b28\"",
+     "size": 2856
+    },
+    {
+     "url": "/assets/menu/playe_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-ac\"",
+     "size": 172
+    },
+    {
+     "url": "/assets/menu/tour.png",
+     "status": 200,
+     "etag": "\"6b22d208-4d19d\"",
+     "size": 315805
+    },
+    {
+     "url": "/assets/menu/start.wav",
+     "status": 200,
+     "etag": "\"6b22d208-ffc\"",
+     "size": 4092
+    },
+    {
+     "url": "/assets/menu/backm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9a3\"",
+     "size": 2467
+    },
+    {
+     "url": "/assets/menu/backm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-b45\"",
+     "size": 2885
+    },
+    {
+     "url": "/assets/menu/backm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e2\"",
+     "size": 2530
+    },
+    {
+     "url": "/assets/menu/backm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-930\"",
+     "size": 2352
+    },
+    {
+     "url": "/assets/menu/backm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9fb\"",
+     "size": 2555
+    },
+    {
+     "url": "/assets/menu/backm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 378
+    },
+    {
+     "url": "/assets/menu/quickdif_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-a43b\"",
+     "size": 42043
+    },
+    {
+     "url": "/assets/menu/easy_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ef\"",
+     "size": 2543
+    },
+    {
+     "url": "/assets/menu/easy_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a55\"",
+     "size": 2645
+    },
+    {
+     "url": "/assets/menu/easy_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ef\"",
+     "size": 2543
+    },
+    {
+     "url": "/assets/menu/easy_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 153
+    },
+    {
+     "url": "/assets/menu/norma_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9de\"",
+     "size": 2526
+    },
+    {
+     "url": "/assets/menu/norma_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a69\"",
+     "size": 2665
+    },
+    {
+     "url": "/assets/menu/norma_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9de\"",
+     "size": 2526
+    },
+    {
+     "url": "/assets/menu/norma_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 153
+    },
+    {
+     "url": "/assets/menu/hard_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9b6\"",
+     "size": 2486
+    },
+    {
+     "url": "/assets/menu/hard_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a0e\"",
+     "size": 2574
+    },
+    {
+     "url": "/assets/menu/hard_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9b6\"",
+     "size": 2486
+    },
+    {
+     "url": "/assets/menu/hard_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 153
+    },
+    {
+     "url": "/assets/menu/nextm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-1622\"",
+     "size": 5666
+    },
+    {
+     "url": "/assets/menu/nextm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-19d2\"",
+     "size": 6610
+    },
+    {
+     "url": "/assets/menu/nextm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-169c\"",
+     "size": 5788
+    },
+    {
+     "url": "/assets/menu/nextm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-150a\"",
+     "size": 5386
+    },
+    {
+     "url": "/assets/menu/nextm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-1516\"",
+     "size": 5398
+    },
+    {
+     "url": "/assets/menu/nextm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-4f2\"",
+     "size": 1266
+    },
+    {
+     "url": "/assets/menu/headquic.png",
+     "status": 200,
+     "etag": "\"6b22d207-71e\"",
+     "size": 1822
+    },
+    {
+     "url": "/assets/menu/diffic01.png",
+     "status": 200,
+     "etag": "\"6b22d207-1d444\"",
+     "size": 119876
+    },
+    {
+     "url": "/assets/menu/quickrac_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-ce0c\"",
+     "size": 52748
+    },
+    {
+     "url": "/assets/menu/back2_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a79\"",
+     "size": 2681
+    },
+    {
+     "url": "/assets/menu/back2_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-cf0\"",
+     "size": 3312
+    },
+    {
+     "url": "/assets/menu/back2_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e8\"",
+     "size": 2536
+    },
+    {
+     "url": "/assets/menu/back2_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ba\"",
+     "size": 2490
+    },
+    {
+     "url": "/assets/menu/back2_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c2\"",
+     "size": 2498
+    },
+    {
+     "url": "/assets/menu/back2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a4\"",
+     "size": 420
+    },
+    {
+     "url": "/assets/menu/next2_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a00\"",
+     "size": 2560
+    },
+    {
+     "url": "/assets/menu/next2_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-c34\"",
+     "size": 3124
+    },
+    {
+     "url": "/assets/menu/next2_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-a97\"",
+     "size": 2711
+    },
+    {
+     "url": "/assets/menu/next2_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-988\"",
+     "size": 2440
+    },
+    {
+     "url": "/assets/menu/next2_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-a0a\"",
+     "size": 2570
+    },
+    {
+     "url": "/assets/menu/next2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-19b\"",
+     "size": 411
+    },
+    {
+     "url": "/assets/menu/klrondje.png",
+     "status": 200,
+     "etag": "\"6b22d207-355\"",
+     "size": 853
+    },
+    {
+     "url": "/assets/menu/trname02.png",
+     "status": 200,
+     "etag": "\"6b22d208-895\"",
+     "size": 2197
+    },
+    {
+     "url": "/assets/menu/chara_01.png",
+     "status": 200,
+     "etag": "\"6b22d207-a3b\"",
+     "size": 2619
+    },
+    {
+     "url": "/assets/menu/qtc02_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-15581\"",
+     "size": 87425
+    },
+    {
+     "url": "/assets/menu/qr_ch01.png",
+     "status": 200,
+     "etag": "\"6b22d208-20323\"",
+     "size": 131875
+    },
+    {
+     "url": "/assets/menu/trname00.png",
+     "status": 200,
+     "etag": "\"6b22d208-7d7\"",
+     "size": 2007
+    },
+    {
+     "url": "/assets/menu/qtc00_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-1b477\"",
+     "size": 111735
+    },
+    {
+     "url": "/assets/menu/popstrt0.png",
+     "status": 200,
+     "etag": "\"6b22d208-4c08\"",
+     "size": 19464
+    },
+    {
+     "url": "/assets/menu/check_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 248
+    },
+    {
+     "url": "/assets/menu/check_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-484\"",
+     "size": 1156
+    },
+    {
+     "url": "/assets/menu/check_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 248
+    },
+    {
+     "url": "/assets/menu/check_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 248
+    },
+    {
+     "url": "/assets/loading/bar-00.png",
+     "status": 200,
+     "etag": "\"6b22d208-4f9b\"",
+     "size": 20379
+    },
+    {
+     "url": "/assets/loading/bar-01.png",
+     "status": 200,
+     "etag": "\"6b22d208-558a\"",
+     "size": 21898
+    },
+    {
+     "url": "/assets/loading/bar-02.png",
+     "status": 200,
+     "etag": "\"6b22d208-59b3\"",
+     "size": 22963
+    },
+    {
+     "url": "/assets/loading/bar-03.png",
+     "status": 200,
+     "etag": "\"6b22d208-5d2a\"",
+     "size": 23850
+    },
+    {
+     "url": "/game/spel.meta.json",
+     "status": 200,
+     "etag": "\"6b22d207-2dbec\"",
+     "size": 187372
+    },
+    {
+     "url": "/assets/loading/e00.png",
+     "status": 200,
+     "etag": "\"6b22d208-5c3aa\"",
+     "size": 377770
+    },
+    {
+     "url": "/assets/loading/bar-05.png",
+     "status": 200,
+     "etag": "\"6b22d208-641f\"",
+     "size": 25631
+    },
+    {
+     "url": "/assets/loading/bar-04.png",
+     "status": 200,
+     "etag": "\"6b22d208-614e\"",
+     "size": 24910
+    },
+    {
+     "url": "/assets/loading/bar-06.png",
+     "status": 200,
+     "etag": "\"6b22d208-6796\"",
+     "size": 26518
+    },
+    {
+     "url": "/assets/loading/bar-07.png",
+     "status": 200,
+     "etag": "\"6b22d208-6acf\"",
+     "size": 27343
+    },
+    {
+     "url": "/assets/loading/bar-08.png",
+     "status": 200,
+     "etag": "\"6b22d208-6a3d\"",
+     "size": 27197
+    },
+    {
+     "url": "/assets/loading/bar-09.png",
+     "status": 200,
+     "etag": "\"6b22d208-67d0\"",
+     "size": 26576
+    },
+    {
+     "url": "/assets/loading/bar-10.png",
+     "status": 200,
+     "etag": "\"6b22d208-65b8\"",
+     "size": 26040
+    },
+    {
+     "url": "/game/spel.wasm",
+     "status": 200,
+     "etag": "\"6b22d207-630137\"",
+     "size": 6488375
+    },
+    {
+     "url": "/assets/game/etappe0.pth",
+     "status": 200,
+     "etag": "\"6b22d207-1c8\"",
+     "size": 456
+    },
+    {
+     "url": "/assets/game/etappe0.cmp",
+     "status": 200,
+     "etag": "\"6b22d207-379c\"",
+     "size": 14236
+    },
+    {
+     "url": "/assets/game/etappe0.dmp",
+     "status": 200,
+     "etag": "\"6b22d207-cc10\"",
+     "size": 52240
+    },
+    {
+     "url": "/assets/game/etappe0.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b95b\"",
+     "size": 47451
+    },
+    {
+     "url": "/assets/game/etappe0.omp",
+     "status": 200,
+     "etag": "\"6b22d207-11378\"",
+     "size": 70520
+    },
+    {
+     "url": "/assets/game/etappe0.pmp",
+     "status": 200,
+     "etag": "\"6b22d207-4d54\"",
+     "size": 19796
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=342842-354298",
+     "contentRange": "bytes 342842-354298/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 11457
+    },
+    {
+     "url": "/assets/game/rc.img",
+     "status": 206,
+     "range": "bytes=0-141644",
+     "contentRange": "bytes 0-141644/1259939",
+     "etag": "\"6b22d207-1339a3\"",
+     "size": 141645
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=929-161657",
+     "contentRange": "bytes 929-161657/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 160729
+    },
+    {
+     "url": "/assets/game/rc.img",
+     "status": 206,
+     "range": "bytes=275898-733627",
+     "contentRange": "bytes 275898-733627/1259939",
+     "etag": "\"6b22d207-1339a3\"",
+     "size": 457730
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11208686-11410530",
+     "contentRange": "bytes 11208686-11410530/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 201845
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=1991878-2913521",
+     "contentRange": "bytes 1991878-2913521/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 921644
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11477513-12164541",
+     "contentRange": "bytes 11477513-12164541/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 687029
+    },
+    {
+     "url": "/assets/game/etappe0.rmp",
+     "status": 200,
+     "etag": "\"6b22d207-d87d4\"",
+     "size": 886740
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62030721-62286493",
+     "contentRange": "bytes 62030721-62286493/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 255773
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12368271-16760586",
+     "contentRange": "bytes 12368271-16760586/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 4392316
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=63829972-64088099",
+     "contentRange": "bytes 63829972-64088099/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 258128
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=64284752-64481898",
+     "contentRange": "bytes 64284752-64481898/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 197147
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66133444-66145749",
+     "contentRange": "bytes 66133444-66145749/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 12306
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=17416549-21747350",
+     "contentRange": "bytes 17416549-21747350/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 4330802
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66226868-66941197",
+     "contentRange": "bytes 66226868-66941197/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 714330
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=70161062-72256257",
+     "contentRange": "bytes 70161062-72256257/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2095196
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=80013564-81885342",
+     "contentRange": "bytes 80013564-81885342/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1871779
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82422803-82481974",
+     "contentRange": "bytes 82422803-82481974/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 59172
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82609505-82751776",
+     "contentRange": "bytes 82609505-82751776/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 142272
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82854273-83447538",
+     "contentRange": "bytes 82854273-83447538/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 593266
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=83552529-84287048",
+     "contentRange": "bytes 83552529-84287048/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 734520
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=85437109-86463228",
+     "contentRange": "bytes 85437109-86463228/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1026120
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=86780855-86828146",
+     "contentRange": "bytes 86780855-86828146/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 47292
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90311071-90330038",
+     "contentRange": "bytes 90311071-90330038/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 18968
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=79979878-82077029",
+     "contentRange": "bytes 79979878-82077029/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82077030-84174181",
+     "contentRange": "bytes 82077030-84174181/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=84174182-86271333",
+     "contentRange": "bytes 84174182-86271333/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=86271334-88368485",
+     "contentRange": "bytes 86271334-88368485/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=88368486-90465637",
+     "contentRange": "bytes 88368486-90465637/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90465638-92562789",
+     "contentRange": "bytes 90465638-92562789/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=92562790-94659941",
+     "contentRange": "bytes 92562790-94659941/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=94659942-96757093",
+     "contentRange": "bytes 94659942-96757093/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=96757094-98854245",
+     "contentRange": "bytes 96757094-98854245/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=98854246-100951397",
+     "contentRange": "bytes 98854246-100951397/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=100951398-103048549",
+     "contentRange": "bytes 100951398-103048549/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=103048550-105145701",
+     "contentRange": "bytes 103048550-105145701/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=105145702-107242853",
+     "contentRange": "bytes 105145702-107242853/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=107242854-107444650",
+     "contentRange": "bytes 107242854-107444650/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 201797
+    },
+    {
+     "url": "/assets/menu/quickres_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-b000\"",
+     "size": 45056
+    },
+    {
+     "url": "/assets/menu/focus.png",
+     "status": 200,
+     "etag": "\"6b22d207-ce\"",
+     "size": 206
+    },
+    {
+     "url": "/assets/menu/win_ch02.png",
+     "status": 200,
+     "etag": "\"6b22d208-964a\"",
+     "size": 38474
+    },
+    {
+     "url": "/assets/menu/res_ch02.png",
+     "status": 200,
+     "etag": "\"6b22d208-179b\"",
+     "size": 6043
+    },
+    {
+     "url": "/assets/menu/res_ch03.png",
+     "status": 200,
+     "etag": "\"6b22d208-1b7b\"",
+     "size": 7035
+    },
+    {
+     "url": "/assets/menu/res_ch04.png",
+     "status": 200,
+     "etag": "\"6b22d208-1a1c\"",
+     "size": 6684
+    },
+    {
+     "url": "/assets/menu/res_ch00.png",
+     "status": 200,
+     "etag": "\"6b22d208-1c66\"",
+     "size": 7270
+    },
+    {
+     "url": "/assets/menu/res_ch01.png",
+     "status": 200,
+     "etag": "\"6b22d208-219a\"",
+     "size": 8602
+    },
+    {
+     "url": "/assets/menu/aud2.wav",
+     "status": 200,
+     "etag": "\"6b22d207-52870\"",
+     "size": 338032
+    }
+   ]
+  },
+  "de": {
+   "requests": 345,
+   "status": {
+    "200": 198,
+    "206": 111,
+    "304": 36
+   },
+   "ranges": 111,
+   "rangeNot206": [],
+   "bytes": 57674706,
+   "editionFiles": 124,
+   "notFound": [],
+   "list": [
+    {
+     "url": "/?edition=de&bot=1&speed=8",
+     "status": 200,
+     "etag": "\"6b2936f8-964\"",
+     "size": 2404
+    },
+    {
+     "url": "/src/style.css",
+     "status": 200,
+     "etag": "\"6b29be54-3f9b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/steering-wheel.svg",
+     "status": 304,
+     "etag": "\"6b22d208-7121\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/brake-pedal.svg",
+     "status": 304,
+     "etag": "\"6b22d208-2f68\"",
+     "size": 0
+    },
+    {
+     "url": "/src/main.js",
+     "status": 200,
+     "etag": "\"6b29d55c-c6d2d\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets.json",
+     "status": 200,
+     "etag": "\"6b29be54-d2d5\"",
+     "size": 53973
+    },
+    {
+     "url": "/editions/de/assets/game/files.json",
+     "status": 200,
+     "etag": "\"6b2936f8-158a\"",
+     "size": 5514
+    },
+    {
+     "url": "/editions/de/assets/game/Uninst32.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-1784\"",
+     "size": 6020
+    },
+    {
+     "url": "/editions/de/assets/game/carupd.txt",
+     "status": 200,
+     "etag": "\"6b2936f8-1d1\"",
+     "size": 465
+    },
+    {
+     "url": "/editions/de/assets/game/agent.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-f37\"",
+     "size": 3895
+    },
+    {
+     "url": "/assets/game/anmtypes.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae6\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/bonus.dso",
+     "status": 200,
+     "etag": "\"6b2936f8-6259\"",
+     "size": 25177
+    },
+    {
+     "url": "/assets/game/behavior.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1a8a\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/communi.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-5599\"",
+     "size": 21913
+    },
+    {
+     "url": "/editions/de/assets/game/damage.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-3188\"",
+     "size": 12680
+    },
+    {
+     "url": "/assets/game/car_cfg.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2508\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/Uninst32.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-1784\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_snd.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2b71\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/cops.ini",
+     "status": 200,
+     "etag": "\"6b22d207-9f3\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/debug.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-5b\"",
+     "size": 91
+    },
+    {
+     "url": "/assets/game/e00_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e01_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-db7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e02_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e03_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e2c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e04_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e05_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bbc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e06_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-f72\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e07_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d6b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e08_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d1a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e09_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-898\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/game.ini",
+     "status": 200,
+     "etag": "\"6b22d207-432e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/garage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-cbf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/gen_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-52b5\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-a7e\"",
+     "size": 2686
+    },
+    {
+     "url": "/editions/de/assets/game/menu.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-aed\"",
+     "size": 2797
+    },
+    {
+     "url": "/assets/game/intel.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1526\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/language.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-fe3\"",
+     "size": 4067
+    },
+    {
+     "url": "/editions/de/assets/game/overlay2.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-505a\"",
+     "size": 20570
+    },
+    {
+     "url": "/editions/de/assets/game/overlay3.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-505c\"",
+     "size": 20572
+    },
+    {
+     "url": "/editions/de/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/menucaps.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-23c2\"",
+     "size": 9154
+    },
+    {
+     "url": "/editions/de/assets/game/overlay0.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-5054\"",
+     "size": 20564
+    },
+    {
+     "url": "/editions/de/assets/game/overlay1.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-505e\"",
+     "size": 20574
+    },
+    {
+     "url": "/assets/game/opponent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2254\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/overlay4.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-505c\"",
+     "size": 20572
+    },
+    {
+     "url": "/editions/de/assets/game/overlay5.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-505c\"",
+     "size": 20572
+    },
+    {
+     "url": "/editions/de/assets/game/overlay6.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-50ee\"",
+     "size": 20718
+    },
+    {
+     "url": "/editions/de/assets/game/overlay7.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-5176\"",
+     "size": 20854
+    },
+    {
+     "url": "/editions/de/assets/game/raser.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-249d\"",
+     "size": 9373
+    },
+    {
+     "url": "/assets/game/rc.ind",
+     "status": 200,
+     "etag": "\"6b22d207-2ea\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/trackupd.txt",
+     "status": 200,
+     "etag": "\"6b2936f8-1d6\"",
+     "size": 470
+    },
+    {
+     "url": "/assets/game/sound.ini",
+     "status": 200,
+     "etag": "\"6b22d207-210b\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/static.ini",
+     "status": 200,
+     "etag": "\"6b2936f8-3335\"",
+     "size": 13109
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.ind",
+     "status": 200,
+     "etag": "\"6b2936f8-117aa\"",
+     "size": 71594
+    },
+    {
+     "url": "/assets/game/traffic.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b34\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1d82\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A00.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-2cd\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A01.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A02.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-168\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A03.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-171\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A04.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-432\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A05.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A06.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A07.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A08.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A09.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A10.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A11.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-30c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_bot.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1314\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/version.txt",
+     "status": 200,
+     "etag": "\"6b2936f8-7c\"",
+     "size": 124
+    },
+    {
+     "url": "/assets/game/tru_drv.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-fba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_ram.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-364\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_wie.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/vdyns.dat",
+     "status": 200,
+     "etag": "\"6b22d207-f0a0\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/race-files.json",
+     "status": 200,
+     "etag": "\"6b2936f8-61c0\"",
+     "size": 25024
+    },
+    {
+     "url": "/editions/de/assets/menu/index.json",
+     "status": 200,
+     "etag": "\"6b29be54-499e\"",
+     "size": 18846
+    },
+    {
+     "url": "/editions/de/assets/menu/forms.json",
+     "status": 200,
+     "etag": "\"6b2936f8-210a2\"",
+     "size": 135330
+    },
+    {
+     "url": "/editions/de/assets/menu/newplaye.png",
+     "status": 200,
+     "etag": "\"6b2936f8-35c4\"",
+     "size": 13764
+    },
+    {
+     "url": "/assets/menu/okay_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-734\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-9c7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-77d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-73e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-743\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-19e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/media/menumsc.wav",
+     "status": 200,
+     "etag": "\"6b22d208-56381a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-607\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-769\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-652\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-5cd\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-66e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-1af\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/helpm_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-754\"",
+     "size": 1876
+    },
+    {
+     "url": "/editions/de/assets/menu/helpm_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-8eb\"",
+     "size": 2283
+    },
+    {
+     "url": "/editions/de/assets/menu/helpm_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-7a2\"",
+     "size": 1954
+    },
+    {
+     "url": "/editions/de/assets/menu/helpm_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-75e\"",
+     "size": 1886
+    },
+    {
+     "url": "/editions/de/assets/menu/helpm_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-797\"",
+     "size": 1943
+    },
+    {
+     "url": "/assets/menu/helpm_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-12f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okas_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-7a7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okas_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-ab4\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okas_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-7ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okas_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-766\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okas_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-7bc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okas_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-210\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/cance_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-ab3\"",
+     "size": 2739
+    },
+    {
+     "url": "/editions/de/assets/menu/cance_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c5d\"",
+     "size": 3165
+    },
+    {
+     "url": "/editions/de/assets/menu/cance_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c2e\"",
+     "size": 3118
+    },
+    {
+     "url": "/editions/de/assets/menu/cance_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a2d\"",
+     "size": 2605
+    },
+    {
+     "url": "/editions/de/assets/menu/cance_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a42\"",
+     "size": 2626
+    },
+    {
+     "url": "/assets/menu/back2_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-1a4\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/nexts_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-1343\"",
+     "size": 4931
+    },
+    {
+     "url": "/editions/de/assets/menu/nexts_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-14db\"",
+     "size": 5339
+    },
+    {
+     "url": "/editions/de/assets/menu/nexts_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-1450\"",
+     "size": 5200
+    },
+    {
+     "url": "/editions/de/assets/menu/nexts_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-184f\"",
+     "size": 6223
+    },
+    {
+     "url": "/editions/de/assets/menu/nexts_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-146c\"",
+     "size": 5228
+    },
+    {
+     "url": "/assets/menu/nexts_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-48b\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/mainscre_b.png",
+     "status": 200,
+     "etag": "\"6b2936f8-abff\"",
+     "size": 44031
+    },
+    {
+     "url": "/editions/de/assets/menu/end_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-928\"",
+     "size": 2344
+    },
+    {
+     "url": "/editions/de/assets/menu/end_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-b6c\"",
+     "size": 2924
+    },
+    {
+     "url": "/editions/de/assets/menu/end_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-985\"",
+     "size": 2437
+    },
+    {
+     "url": "/editions/de/assets/menu/end_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-919\"",
+     "size": 2329
+    },
+    {
+     "url": "/editions/de/assets/menu/end_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-8de\"",
+     "size": 2270
+    },
+    {
+     "url": "/assets/menu/end_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-196\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/optio_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c05\"",
+     "size": 3077
+    },
+    {
+     "url": "/editions/de/assets/menu/optio_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-e3c\"",
+     "size": 3644
+    },
+    {
+     "url": "/editions/de/assets/menu/optio_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c2a\"",
+     "size": 3114
+    },
+    {
+     "url": "/editions/de/assets/menu/optio_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-b45\"",
+     "size": 2885
+    },
+    {
+     "url": "/editions/de/assets/menu/optio_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c48\"",
+     "size": 3144
+    },
+    {
+     "url": "/assets/menu/optio_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d208-190\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-a80\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-d99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-a99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-9e0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-ac8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-1a2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_hi.png",
+     "status": 304,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_do.png",
+     "status": 304,
+     "etag": "\"6b22d208-709\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_hi.png",
+     "status": 304,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_do.png",
+     "status": 304,
+     "etag": "\"6b22d208-b7d\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/playe_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a8b\"",
+     "size": 2699
+    },
+    {
+     "url": "/editions/de/assets/menu/playe_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-cd1\"",
+     "size": 3281
+    },
+    {
+     "url": "/editions/de/assets/menu/playe_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a89\"",
+     "size": 2697
+    },
+    {
+     "url": "/editions/de/assets/menu/playe_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a92\"",
+     "size": 2706
+    },
+    {
+     "url": "/editions/de/assets/menu/playe_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9d2\"",
+     "size": 2514
+    },
+    {
+     "url": "/assets/menu/buy_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ac\"",
+     "size": 172
+    },
+    {
+     "url": "/editions/de/assets/menu/tour.png",
+     "status": 200,
+     "etag": "\"6b2936f8-4e238\"",
+     "size": 320056
+    },
+    {
+     "url": "/assets/menu/start.wav",
+     "status": 200,
+     "etag": "\"6b22d208-ffc\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/quick.png",
+     "status": 200,
+     "etag": "\"6b2936f8-45bb4\"",
+     "size": 285620
+    },
+    {
+     "url": "/editions/de/assets/menu/backm_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a7c\"",
+     "size": 2684
+    },
+    {
+     "url": "/editions/de/assets/menu/backm_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-bf8\"",
+     "size": 3064
+    },
+    {
+     "url": "/editions/de/assets/menu/backm_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-af7\"",
+     "size": 2807
+    },
+    {
+     "url": "/editions/de/assets/menu/backm_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9e2\"",
+     "size": 2530
+    },
+    {
+     "url": "/editions/de/assets/menu/backm_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-acd\"",
+     "size": 2765
+    },
+    {
+     "url": "/assets/menu/backm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/quickdif_b.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a8bd\"",
+     "size": 43197
+    },
+    {
+     "url": "/editions/de/assets/menu/easy_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-881\"",
+     "size": 2177
+    },
+    {
+     "url": "/editions/de/assets/menu/easy_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-8ed\"",
+     "size": 2285
+    },
+    {
+     "url": "/editions/de/assets/menu/norma_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9ad\"",
+     "size": 2477
+    },
+    {
+     "url": "/editions/de/assets/menu/norma_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a3f\"",
+     "size": 2623
+    },
+    {
+     "url": "/editions/de/assets/menu/hard_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a73\"",
+     "size": 2675
+    },
+    {
+     "url": "/editions/de/assets/menu/hard_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-ab6\"",
+     "size": 2742
+    },
+    {
+     "url": "/editions/de/assets/menu/nextm_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-15ff\"",
+     "size": 5631
+    },
+    {
+     "url": "/editions/de/assets/menu/nextm_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-1a0e\"",
+     "size": 6670
+    },
+    {
+     "url": "/editions/de/assets/menu/nextm_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-1690\"",
+     "size": 5776
+    },
+    {
+     "url": "/editions/de/assets/menu/nextm_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-150e\"",
+     "size": 5390
+    },
+    {
+     "url": "/editions/de/assets/menu/nextm_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-14f5\"",
+     "size": 5365
+    },
+    {
+     "url": "/editions/de/assets/menu/nextm_re_b.png",
+     "status": 200,
+     "etag": "\"6b2936f8-410\"",
+     "size": 1040
+    },
+    {
+     "url": "/assets/menu/headquic.png",
+     "status": 200,
+     "etag": "\"6b22d207-71e\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/diffic01.png",
+     "status": 200,
+     "etag": "\"6b2936f8-21f4a\"",
+     "size": 139082
+    },
+    {
+     "url": "/editions/de/assets/menu/quickrac_b.png",
+     "status": 200,
+     "etag": "\"6b2936f8-e0db\"",
+     "size": 57563
+    },
+    {
+     "url": "/editions/de/assets/menu/back2_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a38\"",
+     "size": 2616
+    },
+    {
+     "url": "/editions/de/assets/menu/back2_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c28\"",
+     "size": 3112
+    },
+    {
+     "url": "/editions/de/assets/menu/back2_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9b2\"",
+     "size": 2482
+    },
+    {
+     "url": "/editions/de/assets/menu/back2_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9f8\"",
+     "size": 2552
+    },
+    {
+     "url": "/editions/de/assets/menu/back2_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9fd\"",
+     "size": 2557
+    },
+    {
+     "url": "/editions/de/assets/menu/next2_up.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9d8\"",
+     "size": 2520
+    },
+    {
+     "url": "/editions/de/assets/menu/next2_do.png",
+     "status": 200,
+     "etag": "\"6b2936f8-c48\"",
+     "size": 3144
+    },
+    {
+     "url": "/editions/de/assets/menu/next2_hi.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a6d\"",
+     "size": 2669
+    },
+    {
+     "url": "/editions/de/assets/menu/next2_di.png",
+     "status": 200,
+     "etag": "\"6b2936f8-977\"",
+     "size": 2423
+    },
+    {
+     "url": "/editions/de/assets/menu/next2_fo.png",
+     "status": 200,
+     "etag": "\"6b2936f8-9e0\"",
+     "size": 2528
+    },
+    {
+     "url": "/assets/menu/next2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-19b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/klrondje.png",
+     "status": 200,
+     "etag": "\"6b22d207-355\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/trname07.png",
+     "status": 200,
+     "etag": "\"6b2936f8-6c0\"",
+     "size": 1728
+    },
+    {
+     "url": "/editions/de/assets/menu/chara_01.png",
+     "status": 200,
+     "etag": "\"6b2936f8-8d3\"",
+     "size": 2259
+    },
+    {
+     "url": "/assets/menu/qr_ch01.png",
+     "status": 200,
+     "etag": "\"6b22d208-20323\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/qtc07_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-1ce48\"",
+     "size": 118344
+    },
+    {
+     "url": "/editions/de/assets/menu/trname08.png",
+     "status": 200,
+     "etag": "\"6b2936f8-a2a\"",
+     "size": 2602
+    },
+    {
+     "url": "/editions/de/assets/menu/qtc08_00.png",
+     "status": 200,
+     "etag": "\"6b2936f8-1933c\"",
+     "size": 103228
+    },
+    {
+     "url": "/editions/de/assets/menu/trname03.png",
+     "status": 200,
+     "etag": "\"6b2936f8-4e8\"",
+     "size": 1256
+    },
+    {
+     "url": "/assets/menu/qtc03_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-18a55\"",
+     "size": 100949
+    },
+    {
+     "url": "/editions/de/assets/menu/trname05.png",
+     "status": 200,
+     "etag": "\"6b2936f8-8c2\"",
+     "size": 2242
+    },
+    {
+     "url": "/editions/de/assets/menu/qtc05_00.png",
+     "status": 200,
+     "etag": "\"6b2936f8-13fbb\"",
+     "size": 81851
+    },
+    {
+     "url": "/editions/de/assets/menu/trname06.png",
+     "status": 200,
+     "etag": "\"6b2936f8-b5b\"",
+     "size": 2907
+    },
+    {
+     "url": "/assets/menu/qtc06_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-14d83\"",
+     "size": 85379
+    },
+    {
+     "url": "/editions/de/assets/menu/trname04.png",
+     "status": 200,
+     "etag": "\"6b2936f8-567\"",
+     "size": 1383
+    },
+    {
+     "url": "/editions/de/assets/menu/qtc04_00.png",
+     "status": 200,
+     "etag": "\"6b2936f8-17082\"",
+     "size": 94338
+    },
+    {
+     "url": "/assets/menu/trname02.png",
+     "status": 200,
+     "etag": "\"6b22d208-895\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/qtc02_00.png",
+     "status": 200,
+     "etag": "\"6b2936f8-151b9\"",
+     "size": 86457
+    },
+    {
+     "url": "/assets/menu/trname00.png",
+     "status": 200,
+     "etag": "\"6b22d208-7d7\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/qtc00_00.png",
+     "status": 200,
+     "etag": "\"6b2936f8-1b5a5\"",
+     "size": 112037
+    },
+    {
+     "url": "/editions/de/assets/menu/popstrt0.png",
+     "status": 200,
+     "etag": "\"6b2936f8-7a8d\"",
+     "size": 31373
+    },
+    {
+     "url": "/assets/menu/check_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/check_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-484\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-00.png",
+     "status": 200,
+     "etag": "\"6b22d208-4f9b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-01.png",
+     "status": 200,
+     "etag": "\"6b22d208-558a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-02.png",
+     "status": 200,
+     "etag": "\"6b22d208-59b3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-03.png",
+     "status": 200,
+     "etag": "\"6b22d208-5d2a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-04.png",
+     "status": 200,
+     "etag": "\"6b22d208-614e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-05.png",
+     "status": 200,
+     "etag": "\"6b22d208-641f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-06.png",
+     "status": 200,
+     "etag": "\"6b22d208-6796\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-07.png",
+     "status": 200,
+     "etag": "\"6b22d208-6acf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-08.png",
+     "status": 200,
+     "etag": "\"6b22d208-6a3d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-09.png",
+     "status": 200,
+     "etag": "\"6b22d208-67d0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-10.png",
+     "status": 200,
+     "etag": "\"6b22d208-65b8\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/game/spel.meta.json",
+     "status": 200,
+     "etag": "\"6b2936f9-33801\"",
+     "size": 210945
+    },
+    {
+     "url": "/editions/de/assets/loading/e00.png",
+     "status": 200,
+     "etag": "\"6b2936f8-5caf5\"",
+     "size": 379637
+    },
+    {
+     "url": "/editions/de/game/spel.wasm",
+     "status": 200,
+     "etag": "\"6b2936f9-6b9789\"",
+     "size": 7051145
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11398159-11410530",
+     "contentRange": "bytes 11398159-11410530/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 12372
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11305832-11369129",
+     "contentRange": "bytes 11305832-11369129/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 63298
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11208686-11305831",
+     "contentRange": "bytes 11208686-11305831/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 97146
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11477513-11681771",
+     "contentRange": "bytes 11477513-11681771/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 204259
+    },
+    {
+     "url": "/assets/game/rc.img",
+     "status": 206,
+     "range": "bytes=0-141644",
+     "contentRange": "bytes 0-141644/1259939",
+     "etag": "\"6b22d207-1339a3\"",
+     "size": 141645
+    },
+    {
+     "url": "/assets/game/rc.img",
+     "status": 206,
+     "range": "bytes=275898-733627",
+     "contentRange": "bytes 275898-733627/1259939",
+     "etag": "\"6b22d207-1339a3\"",
+     "size": 457730
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=342842-354298",
+     "contentRange": "bytes 342842-354298/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 11457
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11693331-11733629",
+     "contentRange": "bytes 11693331-11733629/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 40299
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11681772-11693330",
+     "contentRange": "bytes 11681772-11693330/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 11559
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11733630-11757791",
+     "contentRange": "bytes 11733630-11757791/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 24162
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11800386-11823231",
+     "contentRange": "bytes 11800386-11823231/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 22846
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11756476-11800385",
+     "contentRange": "bytes 11756476-11800385/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 43910
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11908975-11910864",
+     "contentRange": "bytes 11908975-11910864/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1890
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11824548-11863252",
+     "contentRange": "bytes 11824548-11863252/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 38705
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11873570-11895068",
+     "contentRange": "bytes 11873570-11895068/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 21499
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11863253-11873569",
+     "contentRange": "bytes 11863253-11873569/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 10317
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=0-921643",
+     "contentRange": "bytes 0-921643/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 921644
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11895069-11908974",
+     "contentRange": "bytes 11895069-11908974/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 13906
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11956153-11959754",
+     "contentRange": "bytes 11956153-11959754/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 3602
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11983674-11985157",
+     "contentRange": "bytes 11983674-11985157/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1484
+    },
+    {
+     "url": "/assets/game/etappe0.cmp",
+     "status": 200,
+     "etag": "\"6b22d207-379c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11918422-11939248",
+     "contentRange": "bytes 11918422-11939248/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 20827
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11910865-11918421",
+     "contentRange": "bytes 11910865-11918421/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 7557
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11959755-11974751",
+     "contentRange": "bytes 11959755-11974751/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 14997
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11939249-11956152",
+     "contentRange": "bytes 11939249-11956152/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 16904
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11974752-11983673",
+     "contentRange": "bytes 11974752-11983673/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 8922
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11985158-12002247",
+     "contentRange": "bytes 11985158-12002247/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 17090
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12013329-12037867",
+     "contentRange": "bytes 12013329-12037867/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 24539
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12006373-12013328",
+     "contentRange": "bytes 12006373-12013328/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 6956
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12037868-12053352",
+     "contentRange": "bytes 12037868-12053352/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 15485
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12002248-12006372",
+     "contentRange": "bytes 12002248-12006372/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 4125
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12064032-12083013",
+     "contentRange": "bytes 12064032-12083013/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 18982
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12053353-12064031",
+     "contentRange": "bytes 12053353-12064031/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 10679
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12083014-12114637",
+     "contentRange": "bytes 12083014-12114637/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 31624
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12127109-12130918",
+     "contentRange": "bytes 12127109-12130918/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 3810
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12114638-12127108",
+     "contentRange": "bytes 12114638-12127108/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 12471
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12113322-12114637",
+     "contentRange": "bytes 12113322-12114637/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1316
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12132235-12164541",
+     "contentRange": "bytes 12132235-12164541/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 32307
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=107444651-107494418",
+     "contentRange": "bytes 107444651-107494418/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 49768
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16206334-16273924",
+     "contentRange": "bytes 16206334-16273924/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 67591
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=9781662-9978808",
+     "contentRange": "bytes 9781662-9978808/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 197147
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16205726-16206333",
+     "contentRange": "bytes 16205726-16206333/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 608
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16205726-16206333",
+     "contentRange": "bytes 16205726-16206333/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 608
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16274533-16318134",
+     "contentRange": "bytes 16274533-16318134/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 43602
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16205726-16206333",
+     "contentRange": "bytes 16205726-16206333/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 608
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16318743-16453623",
+     "contentRange": "bytes 16318743-16453623/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 134881
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16617562-16617903",
+     "contentRange": "bytes 16617562-16617903/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 342
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16453624-16617561",
+     "contentRange": "bytes 16453624-16617561/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 163938
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16618264-16761820",
+     "contentRange": "bytes 16618264-16761820/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 143557
+    },
+    {
+     "url": "/assets/game/etappe0.dmp",
+     "status": 200,
+     "etag": "\"6b22d207-cc10\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/etappe0.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b95b\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=8601996-9781661",
+     "contentRange": "bytes 8601996-9781661/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 1179666
+    },
+    {
+     "url": "/assets/game/etappe0.omp",
+     "status": 200,
+     "etag": "\"6b22d207-11378\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/etappe0.pmp",
+     "status": 200,
+     "etag": "\"6b22d207-4d54\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/etappe0.pth",
+     "status": 200,
+     "etag": "\"6b22d207-1c8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62030721-62074561",
+     "contentRange": "bytes 62030721-62074561/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 43841
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62073366-62074561",
+     "contentRange": "bytes 62073366-62074561/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1196
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62110716-62112601",
+     "contentRange": "bytes 62110716-62112601/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1886
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62075758-62214436",
+     "contentRange": "bytes 62075758-62214436/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 138679
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62216323-62243212",
+     "contentRange": "bytes 62216323-62243212/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 26890
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62246059-62270074",
+     "contentRange": "bytes 62246059-62270074/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 24016
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=13547937-15962207",
+     "contentRange": "bytes 13547937-15962207/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2414271
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=18599431-19779096",
+     "contentRange": "bytes 18599431-19779096/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1179666
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=17416549-18599430",
+     "contentRange": "bytes 17416549-18599430/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1182882
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62243439-62243798",
+     "contentRange": "bytes 62243439-62243798/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 360
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=19779097-21747350",
+     "contentRange": "bytes 19779097-21747350/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1968254
+    },
+    {
+     "url": "/assets/game/etappe0.rmp",
+     "status": 200,
+     "etag": "\"6b22d207-d87d4\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62270435-62271421",
+     "contentRange": "bytes 62270435-62271421/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 987
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62243213-62246058",
+     "contentRange": "bytes 62243213-62246058/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2846
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62271422-62271647",
+     "contentRange": "bytes 62271422-62271647/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 226
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62284119-62286099",
+     "contentRange": "bytes 62284119-62286099/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1981
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62271648-62283178",
+     "contentRange": "bytes 62271648-62283178/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 11531
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=111485287-111486432",
+     "contentRange": "bytes 111485287-111486432/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1146
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62283179-62284118",
+     "contentRange": "bytes 62283179-62284118/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 940
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62286100-62286493",
+     "contentRange": "bytes 62286100-62286493/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 394
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=63829972-63891447",
+     "contentRange": "bytes 63829972-63891447/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 61476
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66226868-66288864",
+     "contentRange": "bytes 66226868-66288864/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 61997
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=64284752-64481898",
+     "contentRange": "bytes 64284752-64481898/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 197147
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66133444-66145749",
+     "contentRange": "bytes 66133444-66145749/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 12306
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66288865-66427609",
+     "contentRange": "bytes 66288865-66427609/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 138745
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=16265863-16269570",
+     "contentRange": "bytes 16265863-16269570/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 3708
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66431318-66941197",
+     "contentRange": "bytes 66431318-66941197/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 509880
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=70161062-72256257",
+     "contentRange": "bytes 70161062-72256257/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2095196
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=80013564-81885342",
+     "contentRange": "bytes 80013564-81885342/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1871779
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82422803-82481974",
+     "contentRange": "bytes 82422803-82481974/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 59172
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82609505-82751776",
+     "contentRange": "bytes 82609505-82751776/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 142272
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82854273-83447538",
+     "contentRange": "bytes 82854273-83447538/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 593266
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=83552529-84287048",
+     "contentRange": "bytes 83552529-84287048/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 734520
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=85437109-86154086",
+     "contentRange": "bytes 85437109-86154086/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 716978
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=85678005-85987146",
+     "contentRange": "bytes 85678005-85987146/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 309142
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=86780855-86828146",
+     "contentRange": "bytes 86780855-86828146/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 47292
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90311071-90330038",
+     "contentRange": "bytes 90311071-90330038/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 18968
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=24749396-24946542",
+     "contentRange": "bytes 24749396-24946542/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 197147
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=25281989-25443171",
+     "contentRange": "bytes 25281989-25443171/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 161183
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=79979878-82077029",
+     "contentRange": "bytes 79979878-82077029/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82077030-84174181",
+     "contentRange": "bytes 82077030-84174181/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=84174182-86154086",
+     "contentRange": "bytes 84174182-86154086/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1979905
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=85795252-85987146",
+     "contentRange": "bytes 85795252-85987146/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 191895
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=85678005-85795251",
+     "contentRange": "bytes 85678005-85795251/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 117247
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=86463229-88368485",
+     "contentRange": "bytes 86463229-88368485/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1905257
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=88368486-90465637",
+     "contentRange": "bytes 88368486-90465637/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90465638-92562789",
+     "contentRange": "bytes 90465638-92562789/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=92562790-94659941",
+     "contentRange": "bytes 92562790-94659941/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=94659942-95543862",
+     "contentRange": "bytes 94659942-95543862/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 883921
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=97724251-97860974",
+     "contentRange": "bytes 97724251-97860974/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 136724
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=98649867-98715412",
+     "contentRange": "bytes 98649867-98715412/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 65546
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=98762015-98877608",
+     "contentRange": "bytes 98762015-98877608/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 115594
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=100132917-100179678",
+     "contentRange": "bytes 100132917-100179678/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 46762
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=102553663-102729308",
+     "contentRange": "bytes 102553663-102729308/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 175646
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=103314715-103996446",
+     "contentRange": "bytes 103314715-103996446/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 681732
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=104409883-104576016",
+     "contentRange": "bytes 104409883-104576016/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 166134
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=106791005-107444650",
+     "contentRange": "bytes 106791005-107444650/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 653646
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=11158475-12601980",
+     "contentRange": "bytes 11158475-12601980/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 1443506
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=14699133-16796284",
+     "contentRange": "bytes 14699133-16796284/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 2097152
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=12601981-14699132",
+     "contentRange": "bytes 12601981-14699132/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 2097152
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=16796285-18893436",
+     "contentRange": "bytes 16796285-18893436/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 2097152
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=18893437-20990588",
+     "contentRange": "bytes 18893437-20990588/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 2097152
+    },
+    {
+     "url": "/editions/de/assets/game/rcs.img.own",
+     "status": 206,
+     "range": "bytes=20990589-21670984",
+     "contentRange": "bytes 20990589-21670984/25826144",
+     "etag": "\"6b2936f8-18a1360\"",
+     "size": 680396
+    },
+    {
+     "url": "/editions/de/assets/menu/quickres_b.png",
+     "status": 200,
+     "etag": "\"6b2936f8-b525\"",
+     "size": 46373
+    },
+    {
+     "url": "/assets/menu/focus.png",
+     "status": 200,
+     "etag": "\"6b22d207-ce\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/win_ch00.png",
+     "status": 200,
+     "etag": "\"6b22d208-e87f\"",
+     "size": 59519
+    },
+    {
+     "url": "/assets/menu/res_ch00.png",
+     "status": 200,
+     "etag": "\"6b22d208-1c66\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch04.png",
+     "status": 200,
+     "etag": "\"6b22d208-1a1c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch03.png",
+     "status": 200,
+     "etag": "\"6b22d208-1b7b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch02.png",
+     "status": 200,
+     "etag": "\"6b22d208-179b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch01.png",
+     "status": 200,
+     "etag": "\"6b22d208-219a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/aud2.wav",
+     "status": 200,
+     "etag": "\"6b22d207-52870\"",
+     "size": 0
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-22T01:47:03.372Z",
+ "mains": [
+  "281b73b5bb8c0e134d79ba44abcbe960cf55b6361af018b6e7f456dceb70c707",
+  "281b73b5bb8c0e134d79ba44abcbe960cf55b6361af018b6e7f456dceb70c707"
+ ]
+}

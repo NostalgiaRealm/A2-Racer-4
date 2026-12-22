@@ -147,6 +147,15 @@ var init_edition = __esm({
       7115880: 7488024,
       7126760: 7498904,
       5872768: 6224092,
+      // radio-lines.js: SendMessage, the communicator, positions, racers, FSM slots, options, finish
+      4761872: 4768272,
+      4755872: 4762272,
+      7322276: 7694420,
+      5862336: 6213808,
+      6089192: 6461336,
+      7321956: 7694100,
+      7322264: 7694408,
+      7415692: 7787836,
       // tools/check-*.mjs: what the browser checks read and call, through window.__at
       4353888: 4354160,
       4490352: 4491376,
@@ -2288,6 +2297,268 @@ var init_hooks = __esm({
   }
 });
 
+// source/host/radio-lines.js
+function parseCommuni(text2) {
+  const names = /* @__PURE__ */ new Map();
+  const lines = [];
+  let section = "";
+  for (const raw of text2.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith(";")) continue;
+    const head = /^\[([^\]]+)\]/.exec(line);
+    if (head) {
+      section = head[1].trim().toUpperCase();
+      continue;
+    }
+    if (section === "CATEGORIES") {
+      const c = /^(\d+)\s*=\s*(\S+)/.exec(line);
+      if (c) names.set(Number(c[1]), c[2].toLowerCase());
+      continue;
+    }
+    const msg = /^\d+\s*=\s*([^,\s]+)\s*,\s*\[([^\]]*)\]/.exec(line);
+    if (!msg) continue;
+    const cats = msg[2].split(",").map((s) => Number(s.trim())).filter(Number.isInteger);
+    lines.push({ id: msg[1], name: `${section}_${msg[1]}`.toUpperCase(), cats, section, car: null });
+  }
+  const carOf = /* @__PURE__ */ new Map();
+  for (const l of lines) {
+    l.names = l.cats.map((c) => names.get(c)).filter(Boolean);
+    for (const name of l.names) {
+      const r = RACER_CATEGORY.exec(name);
+      if (r) carOf.set(l.section, Number(r[1]));
+    }
+  }
+  const byName = /* @__PURE__ */ new Map();
+  const byId = /* @__PURE__ */ new Map();
+  for (const l of lines) {
+    if (carOf.has(l.section)) l.car = carOf.get(l.section);
+    byId.set(l.name, l);
+    for (const name of l.names) {
+      if (!byName.has(name)) byName.set(name, []);
+      byName.get(name).push(l);
+    }
+  }
+  return { byName, byId };
+}
+var A, CLOCK, SHOWN, SHOWN_UNTIL, QUEUED, RACER_STRIDE, SLOT_STRIDE, COP_SLOTS, CHASING, DAMAGE_ENTRIES, DAMAGE_LEVELS, RACER_CATEGORY, SECOND, FREE_WITHIN_MS, WAIT, COOLDOWN, LEAD_AFTER, REACTION_DELAY, ESCAPE_AFTER, RadioLines;
+var init_radio_lines = __esm({
+  "source/host/radio-lines.js"() {
+    init_edition();
+    A = {
+      SEND: at(4761872),
+      COMMUNICATOR: at(4755872),
+      GAME_STATE: at(7321760),
+      PLAYER_OBJ: at(7322200),
+      PLAYER_CAR: at(7322204),
+      PLAYER_POS: at(7322276),
+      FINISHED: at(7322264),
+      OPPONENTS_ON: at(7321956),
+      NR_OPPONENTS: at(6105776),
+      RACERS: at(5862336),
+      SLOTS: at(6089192),
+      DAMAGE: at(6108256),
+      COMMUNICATOR_OBJ: at(7415692)
+    };
+    CLOCK = 608;
+    SHOWN = 708;
+    SHOWN_UNTIL = 712;
+    QUEUED = 864;
+    RACER_STRIDE = 88;
+    SLOT_STRIDE = 660;
+    COP_SLOTS = [6, 16];
+    CHASING = /* @__PURE__ */ new Set([24, 10, 18]);
+    DAMAGE_ENTRIES = 250;
+    DAMAGE_LEVELS = [550, 880];
+    RACER_CATEGORY = /^racer(\d+)(?:collision|passing|passed)$/;
+    SECOND = 60;
+    FREE_WITHIN_MS = 8e3;
+    WAIT = { lead: 10 * SECOND, chase: 20 * SECOND, escape: 15 * SECOND, damage: 30 * SECOND, reaction: 30 * SECOND };
+    COOLDOWN = { lead: 30 * SECOND, chase: 45 * SECOND, escape: 30 * SECOND, damage: 20 * SECOND, reaction: 30 * SECOND };
+    LEAD_AFTER = 10 * SECOND;
+    REACTION_DELAY = 6 * SECOND;
+    ESCAPE_AFTER = 5 * SECOND;
+    RadioLines = class {
+      /** enabled(): the setting, read every tick. onLine(kind, id): for checks. */
+      constructor(m, host, enabled, onLine = null) {
+        this.m = m;
+        this.host = host;
+        this.enabled = enabled;
+        this.onLine = onLine;
+        this.t = 0;
+        this.cooldown = {};
+        this.pending = [];
+        this.lastId = {};
+        this.armed = DAMAGE_LEVELS.map(() => true);
+        this.leader = void 0;
+        this.chasers = 0;
+        this.chaseFrom = 0;
+        this.racing = 0;
+        this.shown = 0;
+        this.damageEntry = -1;
+        this.lines = null;
+        this.buffer = 0;
+        this.sent = [];
+        let seed = 1;
+        this.random = host.fixedDate ? () => (seed = Math.imul(seed, 1103515245) + 12345 >>> 0) / 4294967296 : Math.random;
+      }
+      /** The categories from the game's communi.ini, read once. */
+      load() {
+        if (this.lines) return this.lines;
+        const data = this.host.vfs && this.host.vfs.read("communi.ini");
+        let text2 = "";
+        if (data) for (let k = 0; k < data.length; k++) text2 += String.fromCharCode(data[k]);
+        this.lines = parseCommuni(text2);
+        return this.lines;
+      }
+      i32(addr) {
+        return this.m.view.getInt32(addr, true);
+      }
+      /** Car indices of the racers in this race, the player's left out. */
+      opponents() {
+        const n = this.i32(A.OPPONENTS_ON) ? this.i32(A.NR_OPPONENTS) : 0;
+        const cars = [];
+        for (let k = 0; k < n && k < 6; k++) cars.push({ car: this.i32(A.RACERS + k * RACER_STRIDE), rank: this.i32(A.RACERS + k * RACER_STRIDE + 8) });
+        return cars;
+      }
+      playerDamage() {
+        const obj = this.i32(A.PLAYER_OBJ);
+        if (this.damageEntry < 0 || this.i32(A.DAMAGE + this.damageEntry * 20 + 16) !== obj) {
+          this.damageEntry = -1;
+          for (let k = 0; k < DAMAGE_ENTRIES; k++) {
+            if (this.i32(A.DAMAGE + k * 20 + 16) === obj) {
+              this.damageEntry = k;
+              break;
+            }
+          }
+          if (this.damageEntry < 0) return 0;
+        }
+        return this.i32(A.DAMAGE + this.damageEntry * 20 + 28);
+      }
+      chaseCount() {
+        const player = this.i32(A.PLAYER_OBJ);
+        let n = 0;
+        for (let s = COP_SLOTS[0]; s <= COP_SLOTS[1]; s++) {
+          const base = A.SLOTS + s * SLOT_STRIDE;
+          if (this.i32(base) !== -1 && this.i32(base + 76) === player && CHASING.has(this.i32(base + 4))) n++;
+        }
+        return n;
+      }
+      /** One pass, after the game's own. */
+      tick() {
+        this.t++;
+        const { t } = this;
+        if (this.i32(A.GAME_STATE) !== 0 || this.i32(A.FINISHED)) return;
+        this.racing++;
+        const racers = this.opponents();
+        const playerCar = this.i32(A.PLAYER_CAR);
+        const inRace = new Set(racers.map((r) => r.car).filter((c) => c !== playerCar));
+        let leader = this.i32(A.PLAYER_POS) === 0 ? -1 : null;
+        if (leader === null) {
+          for (const r of racers) if (r.rank === 0) leader = r.car;
+        }
+        if (this.racing < LEAD_AFTER) this.leader = leader;
+        else if (leader !== null && leader !== this.leader) {
+          if (this.leader !== void 0) this.queue(t, { kind: "lead", category: "game_position_01", speaker: leader });
+          this.leader = leader;
+        }
+        const chasers = this.chaseCount();
+        if (chasers && !this.chasers) {
+          this.chaseFrom = t;
+          this.queue(t, { kind: "chase", category: "warning_about_harry", filter: (l) => !/^cpo/i.test(l.id) });
+        } else if (!chasers && this.chasers) {
+          this.drop("chase");
+          if (t - this.chaseFrom >= ESCAPE_AFTER) this.queue(t, { kind: "escape", category: "warning_about_harry", filter: (l) => /^cpo/i.test(l.id) });
+        }
+        this.chasers = chasers;
+        const damage = this.playerDamage();
+        DAMAGE_LEVELS.forEach((level, k) => {
+          if (damage >= level && this.armed[k]) {
+            this.armed[k] = false;
+            this.queue(t, { kind: "damage", category: "a_lotta_damage" });
+          } else if (damage < level - 100) {
+            this.armed[k] = true;
+          }
+        });
+        const said = this.shownLine();
+        if (said) {
+          if (said.names.includes("warning_from_harry")) this.queue(t + REACTION_DELAY, { kind: "reaction", category: "reactions_on_warnings", racersOnly: true });
+          else if (said.names.includes("attack")) this.queue(t + REACTION_DELAY, { kind: "reaction", category: "reactions_on_challenge", racersOnly: true });
+        }
+        this.pending = this.pending.filter((p) => t < p.at + WAIT[p.event.kind]);
+        if (!this.enabled()) {
+          this.pending = [];
+          return;
+        }
+        if (!this.radioFree()) return;
+        for (const p of this.pending) {
+          if (p.at > t || t < (this.cooldown[p.event.kind] ?? 0)) continue;
+          this.pending = this.pending.filter((q) => q !== p);
+          if (this.try(p.event, inRace)) break;
+        }
+      }
+      /** Nothing queued, and what is on screen goes within FREE_WITHIN_MS. */
+      radioFree() {
+        const comm = this.i32(A.COMMUNICATOR_OBJ);
+        if (!comm || this.i32(comm + QUEUED) > 0) return false;
+        return !this.i32(comm + SHOWN) || this.i32(comm + SHOWN_UNTIL) - this.i32(comm + CLOCK) <= FREE_WITHIN_MS;
+      }
+      /** The line that has just come on screen, if it is one from communi.ini. */
+      shownLine() {
+        const comm = this.i32(A.COMMUNICATOR_OBJ);
+        const msg = comm ? this.i32(comm + SHOWN) : 0;
+        if (msg === this.shown) return null;
+        this.shown = msg;
+        if (!msg) return null;
+        const chars = this.i32(msg + 32);
+        const n = this.i32(msg + 36);
+        if (!chars || n <= 0 || n > 64) return null;
+        let id = "";
+        for (let k = 0; k < n; k++) id += String.fromCharCode(this.m.u8[chars + k]);
+        return this.load().byId.get(id.toUpperCase()) || null;
+      }
+      /** One waiting event of a kind: a newer one takes the place of the older. */
+      queue(at2, event) {
+        this.drop(event.kind);
+        this.pending.push({ at: at2, event });
+      }
+      drop(kind) {
+        this.pending = this.pending.filter((p) => p.event.kind !== kind);
+      }
+      /** Sends a line for the event; false when none fits, as when its speaker is not in the race. */
+      try(e, inRace) {
+        const { t } = this;
+        const all = this.load().byName.get(e.category) || [];
+        let pick = all.filter((l) => e.filter ? e.filter(l) : true);
+        if (e.kind === "lead") pick = pick.filter((l) => e.speaker === -1 ? l.car === null : l.car === e.speaker);
+        pick = pick.filter((l) => l.car === null ? !e.racersOnly : inRace.has(l.car));
+        if (!pick.length) return false;
+        if (pick.length > 1) pick = pick.filter((l) => l.id !== this.lastId[e.category]);
+        const line = pick[Math.floor(this.random() * pick.length)];
+        this.lastId[e.category] = line.id;
+        this.send(line.name);
+        if (COOLDOWN[e.kind]) this.cooldown[e.kind] = t + COOLDOWN[e.kind];
+        this.sent.push({ t, kind: e.kind, name: line.name });
+        if (this.onLine) this.onLine(e.kind, line.name);
+        return true;
+      }
+      /** SendMessage(name, -1) with the name as the game's string: { 0, chars, length }. */
+      send(name) {
+        const { m } = this;
+        if (!this.buffer) this.buffer = this.host.heap.alloc(64, true);
+        const p = this.buffer;
+        const chars = p + 16;
+        const text2 = name.slice(0, 44);
+        for (let k = 0; k < text2.length; k++) m.u8[chars + k] = text2.charCodeAt(k);
+        m.u8[chars + text2.length] = 0;
+        m.u32[p >> 2] = 0;
+        m.u32[p + 4 >> 2] = chars;
+        m.u32[p + 8 >> 2] = text2.length;
+        m.call(A.SEND, [p, 4294967295], m.call(A.COMMUNICATOR));
+      }
+    };
+  }
+});
+
 // source/host/race.js
 var BootDone, FN, DATA, PASSING_LISTS, VOICE_LISTS, INIT_TO_FIRST_TICK, PAUSED_CLOCKS, VK, Race;
 var init_race = __esm({
@@ -2297,6 +2568,7 @@ var init_race = __esm({
     init_win32();
     init_directx();
     init_hooks();
+    init_radio_lines();
     BootDone = class extends Error {
     };
     FN = {
@@ -2399,6 +2671,7 @@ var init_race = __esm({
           }
           return out;
         });
+        if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);
         if (host.installHooks) host.installHooks(m, this);
         return this;
       }
@@ -2500,6 +2773,7 @@ var init_race = __esm({
           m.call(FN.COUNT_FRAME);
           if (m.call(FN.PUMP) !== 0) return this.finish();
           m.call(FN.COP_RADIO, [], DATA.COP_RADIO_OBJ);
+          if (this.radioLines) this.radioLines.tick();
         } catch (e) {
           if (e instanceof GameExit) {
             this.ended = true;
@@ -29828,7 +30102,7 @@ var DEFAULTS, SCALE_MIN, SCALE_MAX, SCALE_STEP, MSAA_LEVELS, Settings;
 var init_settings = __esm({
   "source/settings.js"() {
     init_edition();
-    DEFAULTS = { resolution: "auto", renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: "auto", deadzone: 0.18, showCog: true };
+    DEFAULTS = { resolution: "auto", renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: "auto", deadzone: 0.18, showCog: true, radioLines: true };
     SCALE_MIN = 25;
     SCALE_MAX = 500;
     SCALE_STEP = 25;
@@ -32929,6 +33203,7 @@ var init_settings_panel = __esm({
       <label class="check"><input id="set-fps" type="checkbox"> ${L("Beeldjes per seconde tonen", "Bilder pro Sekunde zeigen")}</label>
       <label class="check"><input id="set-full" type="checkbox"> ${L("Volledig scherm", "Vollbild")}</label>
       <label class="check"><input id="set-cog" type="checkbox"> ${L("Tandwiel tonen (F9)", "Zahnrad zeigen (F9)")}</label>
+      <label class="check"><input id="set-radio" type="checkbox"> ${L("Ongebruikte radioberichten", "Unbenutzte Funkspr\xFCche")}</label>
       <div id="set-race"><button id="set-reset">${L("Auto terugzetten", "Auto zur\xFCcksetzen")}</button><button id="set-stop">${L("Race stoppen", "Rennen beenden")}</button></div>
       <button id="set-close">${L("Sluiten", "Schlie\xDFen")}</button>`;
         const $ = (id) => root.querySelector("#" + id);
@@ -32942,6 +33217,7 @@ var init_settings_panel = __esm({
         $("set-fps").addEventListener("change", (e) => this.apply("showFps", e.target.checked));
         $("set-full").addEventListener("change", (e) => this.apply("fullscreen", e.target.checked));
         $("set-cog").addEventListener("change", (e) => this.apply("showCog", e.target.checked));
+        $("set-radio").addEventListener("change", (e) => this.apply("radioLines", e.target.checked));
         const page = document.documentElement;
         if (!page.requestFullscreen && !page.webkitRequestFullscreen) $("set-full").closest("label").hidden = true;
         onRelease($("set-close"), () => this.close());
@@ -32987,6 +33263,7 @@ var init_settings_panel = __esm({
         $("set-fps").checked = s.get("showFps");
         $("set-full").checked = s.get("fullscreen");
         $("set-cog").checked = s.get("showCog");
+        $("set-radio").checked = s.get("radioLines");
         this.effective = effective;
         if (effective) $("set-effective").textContent = describeView(effective, this.maxSize()).join(" ");
       }
@@ -33265,6 +33542,8 @@ var init_race_runner = __esm({
           },
           onStdout: () => {
           },
+          // Radio lines the original recorded but never sends: source/host/radio-lines.js.
+          radioLines: () => Boolean(app.settings.get("radioLines")),
           onPauseChange: (kind) => {
             this.pauseKind = kind;
             if (!kind) this.dialogByPointer = false;
@@ -37757,7 +38036,7 @@ var init_group_options = __esm({
     COLOR_GREY = "#63614B";
     PANEL1_X = 7;
     PANEL1_Y = 93;
-    PORT_KEYS = ["resolution", "renderScale", "msaa", "volume", "showFps", "fullscreen", "touch", "deadzone", "showCog"];
+    PORT_KEYS = ["resolution", "renderScale", "msaa", "volume", "showFps", "fullscreen", "touch", "deadzone", "showCog", "radioLines"];
     isMode3d = (resolution) => ![0, 1, 2, 5].includes(resolution);
     NOTE_LOW = L("Laag kan alleen als 3D kaart uit staat.", "Niedrig geht nur, wenn 3D karte aus ist.");
     NOTE_NEEDS_3D = L("Dit kan alleen als 3D kaart aan staat: kies dat bij Opties.", "Das geht nur, wenn 3D karte an ist: w\xE4hlen Sie das unter Optionen.");
@@ -38321,13 +38600,15 @@ var init_group_options = __esm({
         this.lblEffective = label(112, 22, "", FONT_SMALL);
         this.lblLimit = label(132, 34, "", FONT_SMALL);
         this.rowVolume = track(168, L("Volume", "Lautst\xE4rke"), { min: 0, max: 100, keyStep: 5, onChange: (v) => this.port.set("volume", v) });
-        this.chkFps = place(new PlainCheck(left, top + 202, width + 100, 26, { onClick: () => this.port.set("showFps", this.chkFps.checked) }));
+        this.chkFps = place(new PlainCheck(left, top + 202, 226, 26, { onClick: () => this.port.set("showFps", this.chkFps.checked) }));
         this.chkFps.caption = L("Beeldjes per seconde tonen", "Bilder pro Sekunde zeigen");
-        this.chkFullscreen = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set("fullscreen", this.chkFullscreen.checked) }));
+        this.chkFullscreen = place(new PlainCheck(left + 230, top + 202, 190, 26, { onClick: () => this.port.set("fullscreen", this.chkFullscreen.checked) }));
         this.chkFullscreen.caption = L("Volledig scherm", "Vollbild");
         this.chkFullscreen.enabled = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-        this.chkCog = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set("showCog", this.chkCog.checked) }));
+        this.chkCog = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set("showCog", this.chkCog.checked) }));
         this.chkCog.caption = L("Tandwiel tonen in de race (F9)", "Zahnrad im Rennen zeigen (F9)");
+        this.chkRadio = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set("radioLines", this.chkRadio.checked) }));
+        this.chkRadio.caption = L("Ongebruikte radioberichten in de race", "Unbenutzte Funkspr\xFCche im Rennen");
         label(292, 30, L("Aanraakbediening", "Touch-Steuerung"));
         x = column;
         this.touchChoices = TOUCH_CHOICES.map(([value, caption]) => {
@@ -38368,6 +38649,7 @@ var init_group_options = __esm({
         this.rowScale.value.setText(scaleText(port.get("renderScale")));
         for (const radio of this.msaaChoices) radio.setChecked(radio.value === port.get("msaa"));
         this.chkCog.checked = port.get("showCog");
+        this.chkRadio.checked = port.get("radioLines");
         this.rowVolume.control.setValue(port.get("volume"), false);
         this.rowVolume.value.setText(port.get("volume") + "%");
         this.chkFps.checked = port.get("showFps");

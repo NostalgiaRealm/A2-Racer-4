@@ -6,6 +6,7 @@ import { at, edition } from '../edition.js';
 import { installWin32, VirtualClock } from './win32.js';
 import { installDirectX } from './directx.js';
 import { installCoreHooks } from './hooks.js';
+import { RadioLines } from './radio-lines.js';
 
 class BootDone extends Error {}
 
@@ -125,6 +126,8 @@ export class Race {
       }
       return out;
     });
+    // The radio lines the original never sends, while the setting is on (host.radioLines()).
+    if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);
     if (host.installHooks) host.installHooks(m, this);
     return this;
   }
@@ -238,6 +241,7 @@ export class Race {
       m.call(FN.COUNT_FRAME);
       if (m.call(FN.PUMP) !== 0) return this.finish();
       m.call(FN.COP_RADIO, [], DATA.COP_RADIO_OBJ);
+      if (this.radioLines) this.radioLines.tick();
     } catch (e) {
       if (e instanceof GameExit) {
         this.ended = true;

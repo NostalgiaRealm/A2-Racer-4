@@ -767,7 +767,11 @@ Category triggers:
 | racerNpassing / passed | position change |
 | warning_about_harry (13), a_lotta_damage (14), reactions_on_warnings (17), reactions_on_challenge (18) | no sender string in `spel.dat`, never sent |
 
-Racer index N in `~racer%d...` is car index 0..4: Edgar 0, Tommy 1, James 2, Kat 3, Barbarally 4 (`communi.ini` sample prefixes).
+Trigger 62 is placed on none of the ten etappes, so `game_position_01` is never sent either; trigger 64 is on etappes 0, 3 and 8, but `go_for_it` has no lines. The port can send all five categories with lines: setting Ongebruikte radioberichten, `docs/intentional-differences.md`, Sound.
+
+Racer index N in `~racer%d...` is the car index at +0 of the racer's entry in the racer table `0x5973c0`, pushed at `0x00412aa0`: Edgar 0, Tommy 1, James 2, Kat 3, Barbarally 4, as the sample prefixes say. `0x004128a0` sends `~racer%dpassing` for the racer whose rank (+8) is the player's position `0x6fbaa4` minus 1, so both count from 0 for first.
+
+Message names. Each message is named `<section>_<id>` in capitals (`HONNEY_CKO07_03`), and `SendMessage` without `~` looks a message up by that name, so the section names (Dutch `EDGAR`, German `ERIC`) are part of it. The Communicator keeps its clock in ms at +0x260, the message on screen at +0x2c4 and its end at +0x2c8, and a queue of at most 10 at +0x2d0 (entries of 12 bytes: message, expiry, object; length at +0x360), kept in order by `0x00489ec0` with `0x0049d720`: lower speaker priority (`[<section>] priority`) first, then the lower message priority (+4), then the shorter lifetime (+8). A new message that ties with a queued one goes before it, so a later message of the same rank is shown first.
 
 ## 21. Game mode differences, as code
 

@@ -17,7 +17,7 @@ const PANEL1_X = 7;
 const PANEL1_Y = 93;
 
 /** The port's own settings in source/settings.js, as a value to put back. */
-const PORT_KEYS = ['resolution', 'renderScale', 'msaa', 'volume', 'showFps', 'fullscreen', 'touch', 'deadzone', 'showCog'];
+const PORT_KEYS = ['resolution', 'renderScale', 'msaa', 'volume', 'showFps', 'fullscreen', 'touch', 'deadzone', 'showCog', 'radioLines'];
 
 function portValues(settings) {
   return Object.fromEntries(PORT_KEYS.map((key) => [key, settings.get(key)]));
@@ -727,13 +727,16 @@ export class TfrmDisplaySettings extends PlainDialog {
     this.lblEffective = label(112, 22, '', FONT_SMALL);
     this.lblLimit = label(132, 34, '', FONT_SMALL);
     this.rowVolume = track(168, L('Volume', 'Lautstärke'), { min: 0, max: 100, keyStep: 5, onChange: (v) => this.port.set('volume', v) });
-    this.chkFps = place(new PlainCheck(left, top + 202, width + 100, 26, { onClick: () => this.port.set('showFps', this.chkFps.checked) }));
+    // Two checks share the first row, so the tab keeps its original height.
+    this.chkFps = place(new PlainCheck(left, top + 202, 226, 26, { onClick: () => this.port.set('showFps', this.chkFps.checked) }));
     this.chkFps.caption = L('Beeldjes per seconde tonen', 'Bilder pro Sekunde zeigen');
-    this.chkFullscreen = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set('fullscreen', this.chkFullscreen.checked) }));
+    this.chkFullscreen = place(new PlainCheck(left + 230, top + 202, 190, 26, { onClick: () => this.port.set('fullscreen', this.chkFullscreen.checked) }));
     this.chkFullscreen.caption = L('Volledig scherm', 'Vollbild');
     this.chkFullscreen.enabled = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-    this.chkCog = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set('showCog', this.chkCog.checked) }));
+    this.chkCog = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set('showCog', this.chkCog.checked) }));
     this.chkCog.caption = L('Tandwiel tonen in de race (F9)', 'Zahnrad im Rennen zeigen (F9)');
+    this.chkRadio = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set('radioLines', this.chkRadio.checked) }));
+    this.chkRadio.caption = L('Ongebruikte radioberichten in de race', 'Unbenutzte Funksprüche im Rennen');
     label(292, 30, L('Aanraakbediening', 'Touch-Steuerung'));
     x = column;
     this.touchChoices = TOUCH_CHOICES.map(([value, caption]) => {
@@ -779,6 +782,7 @@ export class TfrmDisplaySettings extends PlainDialog {
     this.rowScale.value.setText(scaleText(port.get('renderScale')));
     for (const radio of this.msaaChoices) radio.setChecked(radio.value === port.get('msaa'));
     this.chkCog.checked = port.get('showCog');
+    this.chkRadio.checked = port.get('radioLines');
     this.rowVolume.control.setValue(port.get('volume'), false);
     this.rowVolume.value.setText(port.get('volume') + '%');
     this.chkFps.checked = port.get('showFps');

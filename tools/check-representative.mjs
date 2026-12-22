@@ -112,7 +112,9 @@ async function race(page, h, label, hold = 0) {
     // Counted in game ticks (the runner calls bot.tick once per tick): hold real seconds at the run's
     // speed, as an unloaded machine plays them. Every key is let go on each held tick: the bot's last
     // tick may have left the throttle down, and the car then drove on. With real seconds and the keys
-    // left as they were, a busy machine (2026-12-22, load 34) let the car qualify.
+    // left as they were, a busy machine (2026-12-22, load 34) let the car qualify. 16 s (128 game seconds
+    // at 8×) was still too few once: the opponents' rubber band let the held car finish third in
+    // 748.8 s (1.3.2's run, load 27), so the hold is 32 s.
     const ticks = Math.round(hold * speed / TICK_SECONDS_CHECK);
     await page.evaluate(() => {
       const b = window.__bot;
@@ -227,7 +229,7 @@ async function toRace(page, h, label) {
   await h.click('btnNext');
   await page.waitForTimeout(900);
   const route = await toRace(page, h, '03-tour');
-  const first = await race(page, h, '04-first', 16);
+  const first = await race(page, h, '04-first', 32);
   const before = await h.player();
   record('Tour, first etappe, the car held on the grid: the race ends with results and the lose screen', first.ini.finished === '1' && first.outcome === 'TfrmLoseNormal', { route, ...first, player: before });
   let retry = null;

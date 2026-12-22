@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.2 — 2026-12-22
+
+The radio's unused lines can be heard: a new setting, on by default. [Release notes](docs/releases/1.3.2.md).
+
+### Added
+
+- **Ongebruikte radioberichten** (German: Unbenutzte Funksprüche), a setting in the gear's panel and in Opties, Geavanceerd, tab Browser, on by default. `communi.ini` holds 36 recorded lines, with text and speech, that the original never sends: `game_position_01` has a sender that no etappe places, and `warning_about_harry`, `a_lotta_damage`, `reactions_on_warnings` and `reactions_on_challenge` have no sender at all. With the setting on, the port sends them through the game's own Communicator at moments that fit what they say: someone takes the lead (Honney when it is the player, otherwise that racer), a police chase of the player starts or ends, the player's damage passes half and the damage light, and a racer answers Harry's warnings and attacks. These moments are the port's, not the original's. Only racers in the race speak, never the player's own. Both editions. [Intentional differences](docs/intentional-differences.md#sound).
+- In Opties, Geavanceerd, tab Browser, Beeldjes per seconde tonen and Volledig scherm share a row, so the new box fits.
+
+### Checks
+
+- `tools/check-radio-lines.mjs` is new: the lines of the five categories and their speakers, every line sent by name into the game's queue, each moment picking a fitting line, a race with the setting on that shows one, and one with it off that sends none.
+- `tools/check-representative.mjs` holds the car on the grid for 32 s' worth of ticks instead of 16 before the race it must lose: in one run the opponents' rubber band let the held car finish third and qualify.
+- `tools/check-upgrade.mjs` tells the open tab's build by the `main.js` it received and a mark on its page from before the switch. `window.__at`, which it used, is in every build since 1.3.0.
+- `tools/check-android.mjs` taps up to three times to find where the page lies on the screen: on a freshly booted emulator the first tap after Chrome started never reached the page.
+
 ## 1.3.1 — 2026-12-22
 
 The language chooser asks on every visit and is set in the game's own art and font. [Release notes](docs/releases/1.3.1.md).

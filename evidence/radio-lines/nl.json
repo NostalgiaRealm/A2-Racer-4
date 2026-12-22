@@ -1,0 +1,138 @@
+{
+ "edition": "nl",
+ "etappe": 3,
+ "seconds": 150,
+ "lines": {
+  "game_position_01": [
+   "HONNEY_CGP07_10",
+   "EDGAR_CGP00_13",
+   "JAMES_CGP02_01",
+   "JAMES_CGP02_02",
+   "BARBARALLY_CGP04_00",
+   "TOMMY_CGP01_00",
+   "TOMMY_CGP01_01",
+   "TOMMY_CGP01_02",
+   "KAT_CGP03_00",
+   "KAT_CGP03_01"
+  ],
+  "warning_about_harry": [
+   "HONNEY_CWA07_00",
+   "HONNEY_CWA07_03",
+   "HONNEY_CWA07_04",
+   "HONNEY_CPO07_04",
+   "HONNEY_CPO07_05",
+   "JAMES_CWA02_02",
+   "JAMES_CWA02_03",
+   "BARBARALLY_CWA04_03",
+   "TOMMY_CWA01_00",
+   "TOMMY_CWA01_01",
+   "TOMMY_CWA01_02",
+   "TOMMY_CWA01_03",
+   "KAT_CWA03_00",
+   "KAT_CWA03_01",
+   "KAT_CWA03_02"
+  ],
+  "a_lotta_damage": [
+   "HONNEY_CKO07_00",
+   "HONNEY_CKO07_01",
+   "HONNEY_CKO07_03"
+  ],
+  "reactions_on_warnings": [
+   "EDGAR_CRW00_00",
+   "EDGAR_CRW00_01",
+   "EDGAR_CRW00_02",
+   "JAMES_CRW02_01",
+   "JAMES_CRW02_00",
+   "TOMMY_CCF01_03"
+  ],
+  "reactions_on_challenge": [
+   "KAT_CRC03_00",
+   "KAT_CRC03_01"
+  ]
+ },
+ "queuedByName": {
+  "sent": 36,
+  "missing": []
+ },
+ "moments": [
+  {
+   "event": "lead -1",
+   "category": "game_position_01",
+   "name": "HONNEY_CGP07_10"
+  },
+  {
+   "event": "lead 1",
+   "category": "game_position_01",
+   "name": "TOMMY_CGP01_01"
+  },
+  {
+   "event": "chase",
+   "category": "warning_about_harry",
+   "name": "HONNEY_CWA07_04"
+  },
+  {
+   "event": "escape",
+   "category": "warning_about_harry",
+   "name": "HONNEY_CPO07_05"
+  },
+  {
+   "event": "damage",
+   "category": "a_lotta_damage",
+   "name": "HONNEY_CKO07_03"
+  },
+  {
+   "event": "reaction",
+   "category": "reactions_on_warnings",
+   "name": "JAMES_CRW02_00"
+  },
+  {
+   "event": "reaction",
+   "category": "reactions_on_challenge",
+   "name": "KAT_CRC03_01"
+  }
+ ],
+ "on": {
+  "sent": [
+   {
+    "t": 3498,
+    "kind": "reaction",
+    "name": "KAT_CRC03_00"
+   }
+  ],
+  "shown": [
+   {
+    "s": 22.3,
+    "name": "JAMES_CBP02_03"
+   },
+   {
+    "s": 33.3,
+    "name": "HARRY_CWA05_10"
+   },
+   {
+    "s": 55.3,
+    "name": "BARBARALLY_CCO04_01"
+   },
+   {
+    "s": 66.3,
+    "name": "KAT_CRC03_00"
+   }
+  ]
+ },
+ "off": {
+  "sent": [],
+  "shown": [
+   {
+    "s": 22.3,
+    "name": "JAMES_CBP02_03"
+   },
+   {
+    "s": 33.3,
+    "name": "HARRY_CWA05_10"
+   },
+   {
+    "s": 55.3,
+    "name": "BARBARALLY_CCO04_01"
+   }
+  ]
+ }
+}

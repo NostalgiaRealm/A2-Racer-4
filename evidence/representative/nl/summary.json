@@ -39,17 +39,17 @@
     "ini": {
      "finished": "1",
      "position": "4",
-     "money": "100",
-     "time": "873533"
+     "money": "0",
+     "time": "991700"
     },
     "seconds": 95,
     "player": {
      "name": "Testrijder",
-     "euro": 100,
+     "euro": 0,
      "trackToDrive": 2,
      "tourTrack": 2,
      "reached": 0,
-     "resultEuro": 100
+     "resultEuro": 0
     }
    }
   },
@@ -58,18 +58,18 @@
    "detail": {
     "again": {
      "name": "Testrijder",
-     "euro": 100,
+     "euro": 0,
      "trackToDrive": 2,
      "tourTrack": 2,
      "reached": 0,
-     "resultEuro": 100
+     "resultEuro": 0
     },
     "outcome": "TfrmQualify",
     "rank": 3,
     "ini": {
      "finished": "1",
      "position": "3",
-     "money": "50",
+     "money": "0",
      "time": "724300"
     },
     "seconds": 92
@@ -94,19 +94,19 @@
     "after": "TfrmMainScreen",
     "kept": {
      "name": "Testrijder",
-     "euro": 50,
+     "euro": 0,
      "trackToDrive": 2,
      "tourTrack": 2,
      "reached": 1,
-     "resultEuro": 50
+     "resultEuro": 0
     },
     "reloaded": {
      "name": "Testrijder",
-     "euro": 50,
+     "euro": 0,
      "trackToDrive": 2,
      "tourTrack": 2,
      "reached": 1,
-     "resultEuro": 50
+     "resultEuro": 0
     }
    }
   },

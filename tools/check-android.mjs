@@ -64,8 +64,13 @@ async function calibrate(x = 540, y = 1300) {
     window.__tap = null;
     addEventListener('pointerdown', (e) => { window.__tap = [e.clientX, e.clientY]; }, { once: true, capture: true });
   });
-  sh(`input tap ${x} ${y}`);
-  await page.waitForFunction(() => window.__tap, null, { timeout: 10000 });
+  // The first tap after Chrome starts can go to Chrome itself (2026-12-22: a fresh emulator boot,
+  // the page shown, the tap never reached it; the next did), so up to three taps.
+  for (let k = 0; k < 3; k++) {
+    sh(`input tap ${x} ${y}`);
+    if (await page.waitForFunction(() => window.__tap, null, { timeout: 5000 }).then(() => true, () => false)) break;
+  }
+  await page.waitForFunction(() => window.__tap, null, { timeout: 5000 });
   const [cx, cy] = await page.evaluate(() => window.__tap);
   const dpr = await page.evaluate(() => devicePixelRatio);
   return { dpr, ox: x - cx * dpr, oy: y - cy * dpr };

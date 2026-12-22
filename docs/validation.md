@@ -273,6 +273,18 @@ The owner's `A2-Racer-4-Fixes` 1.5.8, part 19, in the port's form: `tools/recomp
 | One-off script in headless Chromium, `?race=1&car=4&bench=1`, key T three times | The same in the browser, with Web Audio | Sizes 5, 4, 4, 6, 3; the radio stays in state `0x16` for 1.32, 1.01 and 1.89 s, read every 25 ms, for samples that last 1.46, 1.16 and 2.04 s. No console errors or warnings |
 | Not checked | | Nobody has listened. A real chase stage. The other checks of this document were not rerun on this build |
 
+### Unused radio lines
+
+The setting Ongebruikte radioberichten (`source/host/radio-lines.js`, `docs/intentional-differences.md`, Sound). Checked on 2026-12-22, not released yet.
+
+| Check | Covers | Result |
+|---|---|---|
+| `tools/check-radio-lines.mjs`, Dutch and German | Lines and speakers of the five categories; each line sent by name; each moment's pick; a bench race on Wenen (etappe 3, car 0, bot, 150 s) with the setting on and off | All passed in both. 36 lines, 10 + 15 + 3 + 6 + 2; speakers by `racer%d` category, cars 0 to 4 in both (`EDGAR`/`ERIC` 0 and so on). All 36 land in the game's queue. Lead of the player picks `HONNEY_CGP07_10`, of car 1 Tommy's (Jan's) line, chase Honney's or a racer's warning, escape a `cpo` line, damage a `cko07` line, answers James's and Kat's. Setting on: Kat's (Noa's) `CRC03_00` sent at Harry's attack and on screen at 66.3 s. Setting off: nothing sent, the game's own 3 messages as before. `evidence/radio-lines/nl.json`, `de.json` |
+| Probe races, headless, bot, setting on, random clock | Which moments come in real driving | Dutch etappe 0 (200 s): leads by Barbarally, Tommy, James on screen. Etappe 1 (180 s): a chase line (Tommy's `CWA01_01`) and a lead on screen; Honney's escape line and an answer sent but pushed out by the game's own lines. Etappe 3 (150 to 180 s): answers by James and Kat and Honney's damage lines on screen. German etappes 1 and 3: leads, Hagen's and Noa's answers and Honney's damage line on screen. As car 2, James never speaks |
+| Headless Chromium, both editions | The setting in Opties, Geavanceerd, tab Browser, and in the gear's panel | The box is ticked by default, a click stores `radioLines: false` in the edition's settings key, the gear's panel shows it unticked, ticking it there turns the running race's lines on at once. A Dutch bot race on Amsterdam sent Tommy's lead line within 60 s. No page errors. `evidence/radio-lines/*.png` |
+| `npm run test:headless` both editions, `tools/check-race-ui.mjs` both editions, `tools/check-edition-chooser.mjs` | Shared layers after the change | Pass; 78 of 78 each; 10 of 10 |
+| Not checked | | Nobody has listened. A player leading on purpose (the bot never led), a chase escape shown on screen, Android, the desktop packages, Firefox and WebKit |
+
 ### The owner's fixes
 
 `A2-Racer-4-Fixes` 1.5.4 parts 11, 12 and 13 in `spel.wasm` since 1.1.0: `tools/recomp/owner-fixes/README.md`. Checked on 2026-11-03.
@@ -442,6 +454,35 @@ Not run, at the owner's request: the other etappes, the packages started, the we
 Deployed 2026-12-22 with `tools/deploy-website.sh`: the dry run listed only the font, the menu indexes, the edition map, `src/main.js` and `src/style.css`; the script's own check found `index.html`, `src/main.js` and both `spel.wasm` live and matching. `assets/menu/hammerfat.ttf` is served `200`, `font/ttf`, 38,784 bytes; `/autobahnraser3/` still answers `301` to `/a2racer4/?edition=de`. No game was played on the live site for this release.
 
 Published 2026-12-22 with `A2R4_SKIP_MAC=1 tools/publish-release.sh 1.3.1` (the owner chose not to wait for the macOS runner): 9 files on GitHub and GitLab, each downloaded without signing in and matching `SHA256SUMS.txt`; tag `v1.3.1` at `cb7ec1ebb1b6` on both hosts. The macOS workflow (run 50930415912) was still queued then; it adds the `.dmg` files to the GitHub release when it runs. They are not in `SHA256SUMS.txt`. The Intel job had been cancelled after GitHub found no macOS runner ("not acquired ... after multiple attempts"); rerun, it passed. Both `.dmg` files and their integrity reports went to GitLab too, with `SHA256SUMS-macos.txt` on both hosts: 14 files on each, the five new ones downloaded without signing in and matching. All four packages report the same game tree hash, `8dfddd84…`.
+
+### Release 1.3.2, 2026-12-22
+
+The setting Ongebruikte radioberichten (above, Unused radio lines). Local server on port 4377, both editions unless noted, load average 3 to 28 from other jobs.
+
+| Check | Result |
+|---|---|
+| `npm run test:headless`, `tools/check-race-ui.mjs`, `tools/check-edition-chooser.mjs`, `tools/check-radio-lines.mjs` | 300 ticks each; 78 of 78 in each edition; 10 of 10; all passed in each edition (`evidence/radio-lines/`) |
+| Node, every etappe with the setting on, the bot, 120 s each, etappe 9 with car 7 | 20 of 20 without an error; lines sent on 15 of them (leads on most, answers to Harry on etappe 4, damage on German etappe 5) |
+| Node, the same bench race (etappe 7, car 0, `fixedDate`) with the setting off and on, 150 s | Every car's state the same at each second; two lines sent with it on. The idle remarks, the only draw of random numbers in the message system, need messages of priority 100 or more (`0x0048ae80` files them, `0x0048a010` draws); neither `communi.ini` has one |
+| `tools/check-representative.mjs` | German 9 of 9. Dutch first 7 of 9: the car held on the grid for 16 s' worth of ticks (128 game seconds at 8×) still finished third, in 748.8 s, and qualified; with 32 s it finished fourth in 991.7 s: 9 of 9 |
+| Smoke of all etappes, headless Chromium (`smoke-etappes.mjs`, as in 1.3.0) | 20 of 20: each loaded in 0.9 to 1.5 s, the bot at 10 to 19 m/s, the clock running, sound `running`, 0 errors |
+| `tools/check-engines.mjs`, Firefox and WebKit | 8 of 8 |
+| `tools/check-android.mjs`, emulator, Android 16, Chrome 158 | 9 of 9 (`evidence/android/1.3.2/`). The emulator had booted without its saved state: the `--disable-fre` flag file was put back, and the first tap after Chrome started never reached the page, so the check's calibration now taps up to three times |
+| `tools/check-rate-limit.mjs`, 60 requests per 10 s | Dutch: 36 of 160 requests refused, the race started after 32.9 s and ran on, 37 archive parts right. German: 58 of 246 refused, started after 47.0 s, 47 parts right. No synchronous reads, no page errors |
+| `tools/benchmark.mjs`, slow-phone profile (800x360 CSS, DPR 2, 8× CPU throttle, GPU), Amsterdam by the bot, 60 s | Dutch 60.0 FPS mean, worst second 60, frame max 16.8 ms, tick mean 8.19 ms (p99 13.1). German 59.8, worst second 54, frame max 33.4 ms, tick mean 8.42 ms (p99 14.5). JS heap 7.5 and 7.7 MB used, Wasm 256 MB, not grown. Load average 3 (`evidence/performance/1.3.2-slowphone-*.json`) |
+
+### Website update 1.3.1 → 1.3.2 (staging), 2026-12-22
+
+The live 1.3.1 folder copied with its file times (`rsync -a`: 1,213 files, `main.js` `4439dbb2…` as live) and served by the stand-in for the live Nginx described under 1.3.0, at the real address through a browser-only host mapping. `node tools/check-upgrade.mjs`, `--old-main 4439dbb2ba2cb6ff --new-main 281b73b5bb8c0e13`, evidence and the server log in `evidence/upgrade/staging-1.3.2/`. The switch with the deploy's rsync options: a dry run listed `src/main.js` only, and afterwards no other file had a new time or size.
+
+| Path | Result |
+|---|---|
+| Returning player | On 1.3.1: a new player, Renderschaal and the FPS counter set in the race's panel, Amsterdam to its results (37 ranges, all `206`), browser closed: 4 of 4. After the switch: 1.3.2 at the same address, the chooser, the player and settings kept, the Tour's first etappe (unvisited) to its results with sound, every range an exact `206`; closed and opened, the Tour to the Garage: 9 of 9 |
+| Open tab | On 1.3.1: player "Tab", Amsterdam, back at the Dutch main screen, left open through the switch. Without a reload: the Tour's first etappe to its results with sound, 68 requests, none for `main.js`, 7 ranges all `206`, no `404`; closed and opened: 1.3.2, the player kept, the Tour to the Garage: 7 of 7. The first run gave 6 of 7: the check took `window.__at` as the sign of a new build, and 1.3.1 has it too. It now uses the `main.js` the page received and a mark on the document set before the switch; the path was run again from 1.3.1 |
+| Clean control | 1.3.2 in a new profile: Dutch and German Quick Races on Amsterdam to their results with sound: 5 of 5 |
+| Same bytes, new validators | `rcs.img` touched (SHA-256 unchanged, new `ETag`); the clean profile on Amsterdam again: 35 ranges, all exact `206`, none with `If-Range`: 2 of 2 |
+
+Server log over the rehearsal: 2,939 requests; 359 with `Range`, 354 answered with an exact `206` and 5 revalidated with `304`; no `200` to a range, no `If-Range` sent, no `404`.
 
 ### Live site
 
