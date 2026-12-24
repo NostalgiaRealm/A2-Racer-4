@@ -33,7 +33,6 @@ original-game-decompiled/original/disc/autorun.exe
 original-game-decompiled/extracted/disc*/
 INSTALL.LOG
 INSTTRCK.LOG
-original-game-decompiled/reach.pkl
 
 # Made by tools/share-editions.mjs (npm ci) from editions/de/prepared/: the German edition's own files and map.
 public/editions/de/assets/

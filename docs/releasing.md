@@ -12,7 +12,6 @@ The repository holds the port and the decompile. `.gitignore` decides what stays
 | `original/disc/`: `Adobe Acrobat/`, `DXSetup/`, `MSagent/`, `dxmedia/`, `service/`, `setup.EXE`, `autorun.exe`; `extracted/disc*/` | Third-party redistributables and installers. They were never decompiled, by the owner's decision | `inventory/module_roles.csv`, `inventory/disc_inventory.csv` |
 | `original/wine-prefix-external/` | What the installer put outside the game folder: NetManage DLLs, shortcuts and registry excerpts of one machine | `inventory/wine_prefix_external_inventory.csv` |
 | `INSTALL.LOG`, `INSTTRCK.LOG` | Installer logs that name the local user. No game file reads them | `inventory/install_inventory.csv` |
-| `reach.pkl` | A leftover analysis pickle | none |
 
 Kept from the disc: `Data/`, `Handleiding/`, the read-me and help files. `tools/prepare-assets.py` takes `Hunny.acs` from there. To repeat the decompile from the disc (`scripts/reproduce_all.sh`) you need your own copy of it.
 
