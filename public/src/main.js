@@ -36758,7 +36758,10 @@ function balloonOutline(W, H) {
   ];
 }
 function loadHelp(rt) {
-  helpFile ||= fetchOk(rt.assets.base + "menu-help.json").then((r) => r.json());
+  helpFile ||= fetchOk(assetUrl(rt.assets.base + "menu-help.json")).then((r) => r.json()).catch((e) => {
+    helpFile = null;
+    throw e;
+  });
   return helpFile;
 }
 async function showHelpContext(rt, context) {
@@ -37334,7 +37337,7 @@ var init_group_dialogs = __esm({
         const top = document.createElement("div");
         top.style.cssText = "display:flex;gap:9px;padding:8px";
         const icon = document.createElement("img");
-        icon.src = this.rt.assets.base + "error_icon.png";
+        icon.src = assetUrl(this.rt.assets.base + "error_icon.png");
         icon.alt = "";
         icon.style.cssText = "width:39px;height:41px;flex:none";
         const text2 = document.createElement("div");

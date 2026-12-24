@@ -14,7 +14,7 @@
  "touch: wheel up is gas, car accelerates": {
   "ok": true,
   "detail": {
-   "speed": 17.276962280273438,
+   "speed": 17.271419525146484,
    "gas": 100
   }
  },
@@ -40,7 +40,7 @@
  "touch: wheel down brakes, then reverses": {
   "ok": true,
   "detail": {
-   "fastestBackward": -25.531085968017578,
+   "fastestBackward": -14.803536415100098,
    "brake": 100
   }
  },
@@ -49,7 +49,7 @@
   "detail": {
    "stamp": [
     0,
-    16883
+    17216
    ]
   }
  },
@@ -91,8 +91,8 @@
   "ok": true,
   "detail": {
    "clock": [
-    19.51666666666684,
-    19.51666666666684
+    20.083333333333474,
+    20.083333333333474
    ],
    "audio": "suspended"
   }
@@ -476,7 +476,7 @@
  "keyboard: gas": {
   "ok": true,
   "detail": {
-   "speed": 18.197168350219727,
+   "speed": 17.24092674255371,
    "gas": 100
   }
  },
@@ -490,19 +490,19 @@
   "ok": true,
   "detail": {
    "trackTime": [
-    433,
-    433
+    467,
+    467
    ],
    "clock": [
-    14.116666666666946,
-    15.116666666666996
+    14.316666666666956,
+    15.333333333333673
    ]
   }
  },
  "pause: the picture stays still": {
   "ok": true,
   "detail": {
-   "frames": 97,
+   "frames": 101,
    "distinct": [
     1
    ]
@@ -522,8 +522,8 @@
   "detail": {
    "pause": 0,
    "trackTime": [
-    433,
-    900
+    467,
+    934
    ]
   }
  },
@@ -736,7 +736,7 @@
  "gamepad: right trigger is gas, small stick stays in the deadzone": {
   "ok": true,
   "detail": {
-   "speed": 17.323713302612305,
+   "speed": 17.36205291748047,
    "steer": 0
   }
  },
@@ -774,7 +774,7 @@
   "detail": {
    "stamp": [
     0,
-    11450
+    11533
    ]
   }
  },
@@ -794,7 +794,7 @@
    "pulses": [
     84
    ],
-   "dpad": 95,
+   "dpad": 90,
    "stick": 100
   }
  },

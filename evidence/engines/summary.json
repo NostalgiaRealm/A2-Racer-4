@@ -13,7 +13,7 @@
    "name": "firefox nl: Amsterdam, the car drives, sound runs",
    "ok": true,
    "info": {
-    "speed": 22,
+    "speed": 18,
     "audio": "running",
     "lang": "nl",
     "errors": []
@@ -31,7 +31,7 @@
    "name": "firefox de: Amsterdam, the car drives, sound runs",
    "ok": true,
    "info": {
-    "speed": 22,
+    "speed": 18,
     "audio": "running",
     "lang": "de",
     "errors": []
@@ -49,7 +49,7 @@
    "name": "webkit nl: Amsterdam, the car drives, sound runs",
    "ok": true,
    "info": {
-    "speed": 20,
+    "speed": 18,
     "audio": "running",
     "lang": "nl",
     "errors": []
@@ -67,7 +67,7 @@
    "name": "webkit de: Amsterdam, the car drives, sound runs",
    "ok": true,
    "info": {
-    "speed": 20,
+    "speed": 18,
     "audio": "running",
     "lang": "de",
     "errors": []

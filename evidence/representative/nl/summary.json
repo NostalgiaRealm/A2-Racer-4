@@ -20,7 +20,7 @@
      "money": "550",
      "time": "603433"
     },
-    "seconds": 77
+    "seconds": 82
    }
   },
   "Tour, first etappe, the car held on the grid: the race ends with results and the lose screen": {
@@ -39,17 +39,17 @@
     "ini": {
      "finished": "1",
      "position": "4",
-     "money": "0",
-     "time": "991700"
+     "money": "50",
+     "time": "727350"
     },
-    "seconds": 95,
+    "seconds": 94,
     "player": {
      "name": "Testrijder",
-     "euro": 0,
+     "euro": 50,
      "trackToDrive": 2,
      "tourTrack": 2,
      "reached": 0,
-     "resultEuro": 0
+     "resultEuro": 50
     }
    }
   },
@@ -58,11 +58,11 @@
    "detail": {
     "again": {
      "name": "Testrijder",
-     "euro": 0,
+     "euro": 50,
      "trackToDrive": 2,
      "tourTrack": 2,
      "reached": 0,
-     "resultEuro": 0
+     "resultEuro": 50
     },
     "outcome": "TfrmQualify",
     "rank": 3,

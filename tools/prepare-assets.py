@@ -272,6 +272,10 @@ def prepare_menu(asset_map):
             index[base + ext] = dst_name
         asset_map['menu/' + dst_name] = f'MenuRcs member {name}'
     prepare_menu_embedded(out, index, asset_map)
+    # The index is written afresh here. Hunny's sheet comes from the step 'agent': --only menu must
+    # not lose it (1.3.1 and 1.3.2 had no Hunny because it did).
+    if os.path.exists(os.path.join(out, 'hunny_agent.png')):
+        index['hunny_agent.png'] = 'hunny_agent.png'
     with open(os.path.join(out, 'index.json'), 'w') as f:
         json.dump(index, f)
     print('menu assets:', len(index), 'converted now:', converted)

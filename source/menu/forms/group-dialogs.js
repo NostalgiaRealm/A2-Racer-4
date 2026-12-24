@@ -4,7 +4,7 @@ import { CoolDialog, buttonDef, delphiColor, loadDfm } from '../base-forms.js';
 import { Component, Form, Label, wrapLines } from '../framework.js';
 import { useTouch } from '../../settings.js';
 import { fetchOk } from '../../fetch-retry.js';
-import { edition } from '../../edition.js';
+import { assetUrl, edition } from '../../edition.js';
 
 const FONT_ARIAL = 'Arial, Helvetica, sans-serif';
 
@@ -686,7 +686,11 @@ class HelpWindow extends Form {
 let helpFile = null;
 
 function loadHelp(rt) {
-  helpFile ||= fetchOk(rt.assets.base + 'menu-help.json').then((r) => r.json());
+  helpFile ||= fetchOk(assetUrl(rt.assets.base + 'menu-help.json')).then((r) => r.json()).catch((e) => {
+    // Not kept: the next click on a link asks again.
+    helpFile = null;
+    throw e;
+  });
   return helpFile;
 }
 
@@ -732,7 +736,7 @@ export class TfrmException2 extends Form {
     const top = document.createElement('div');
     top.style.cssText = 'display:flex;gap:9px;padding:8px';
     const icon = document.createElement('img');
-    icon.src = this.rt.assets.base + 'error_icon.png';
+    icon.src = assetUrl(this.rt.assets.base + 'error_icon.png');
     icon.alt = '';
     icon.style.cssText = 'width:39px;height:41px;flex:none';
     const text = document.createElement('div');

@@ -1,0 +1,4214 @@
+{
+ "step": "return",
+ "profile": "/home/rick/.cache/claude-tmp/claude-1000/-home-rick-Documents-Rebuilds-A2-Racer-4/dc7224f9-a649-4a2d-ad94-1e6598710c25/scratchpad/upgrade/r133/p-return",
+ "map": "127.0.0.1:8444",
+ "started": "2026-12-24T08:33:16.641Z",
+ "checks": [
+  {
+   "name": "returning profile: the new build at the same address",
+   "ok": true,
+   "info": {
+    "build": "new",
+    "mains": [
+     "6f359c2e9918093bff7137e60ca5e4174a5253fa4becf32d45fb04d3a395374e"
+    ]
+   }
+  },
+  {
+   "name": "returning profile: the language chooser, then the Dutch menu",
+   "ok": true,
+   "info": {
+    "chooser": true,
+    "asked": "TfrmMainScreen",
+    "lang": "nl"
+   }
+  },
+  {
+   "name": "returning profile: the player from the old build, no new-player form",
+   "ok": true,
+   "info": {
+    "start": {
+     "chooser": true,
+     "asked": "TfrmMainScreen",
+     "lang": "nl"
+    },
+    "player": {
+     "name": "Upgrade",
+     "euro": 0,
+     "trackToDrive": 0,
+     "tourTrack": 2,
+     "reached": 0
+    }
+   }
+  },
+  {
+   "name": "returning profile: settings kept; render scale 1.5×, MSAA as saved",
+   "ok": true,
+   "info": {
+    "stored": {
+     "resolution": "auto",
+     "renderScale": 150,
+     "msaa": 4,
+     "volume": 100,
+     "showFps": true,
+     "fullscreen": true,
+     "touch": "auto",
+     "deadzone": 0.18,
+     "showCog": true,
+     "radioLines": true
+    },
+    "live": {
+     "renderScale": 150,
+     "showFps": true,
+     "msaa": 4
+    }
+   }
+  },
+  {
+   "name": "returning profile: an unvisited etappe (the Tour's first) to its results, with sound",
+   "ok": true,
+   "info": {
+    "seen": [
+     "TfrmDifficulty",
+     "TfrmCurrentChar",
+     "TfrmTrack",
+     "TfrmGarage",
+     "TfrmStartInfoKeyBoard",
+     "race"
+    ],
+    "track": 2,
+    "finished": true,
+    "rank": 4,
+    "outcome": "TfrmLoseNormal",
+    "audio": "running",
+    "seconds": 116
+   }
+  },
+  {
+   "name": "returning profile: exact 206 for each range, nothing missing",
+   "ok": true,
+   "info": {
+    "ranges": 39,
+    "rangeNot206": [],
+    "notFound": []
+   }
+  },
+  {
+   "name": "relaunch: new build, the chooser, the player \"Upgrade\" kept",
+   "ok": true,
+   "info": {
+    "build": "new",
+    "start": {
+     "chooser": true,
+     "asked": "TfrmMainScreen",
+     "lang": "nl"
+    },
+    "player": {
+     "name": "Upgrade",
+     "euro": 500,
+     "trackToDrive": 2,
+     "tourTrack": 2,
+     "reached": 0
+    },
+    "before": {
+     "name": "Upgrade",
+     "euro": 500,
+     "trackToDrive": 2,
+     "tourTrack": 2,
+     "reached": 0
+    }
+   }
+  },
+  {
+   "name": "relaunch: the Tour reaches the Garage",
+   "ok": true,
+   "info": {
+    "seen": [
+     "TfrmDifficulty",
+     "TfrmCurrentChar",
+     "TfrmTrack",
+     "TfrmGarage"
+    ]
+   }
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "info": []
+  }
+ ],
+ "notes": [],
+ "phases": {
+  "open": {
+   "requests": 129,
+   "status": {
+    "200": 129
+   },
+   "ranges": 0,
+   "rangeNot206": [],
+   "bytes": 834569,
+   "editionFiles": 1,
+   "notFound": [],
+   "list": [
+    {
+     "url": "/",
+     "status": 200,
+     "etag": "\"6b2936f8-964\"",
+     "size": 2404
+    },
+    {
+     "url": "/src/style.css",
+     "status": 200,
+     "etag": "\"6b29be54-3f9b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/steering-wheel.svg",
+     "status": 200,
+     "etag": "\"6b22d208-7121\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/brake-pedal.svg",
+     "status": 200,
+     "etag": "\"6b22d208-2f68\"",
+     "size": 0
+    },
+    {
+     "url": "/src/main.js",
+     "status": 200,
+     "etag": "\"6b2cd8cc-c6d51\"",
+     "size": 814417
+    },
+    {
+     "url": "/assets/menu/quick.png",
+     "status": 200,
+     "etag": "\"6b22d208-45ba6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/qr_ch06.png",
+     "status": 200,
+     "etag": "\"6b22d208-1a05b\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/qr_ch06.png",
+     "status": 200,
+     "etag": "\"6b2936f8-168f9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hammerfat.ttf",
+     "status": 200,
+     "etag": "\"6b29be54-9780\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/files.json",
+     "status": 200,
+     "etag": "\"6b22d207-158b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/Uninst32.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/Unwise.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/agent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-eb6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/anmtypes.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/behavior.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1a8a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/bonus.dso",
+     "status": 200,
+     "etag": "\"6b22d207-6259\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_cfg.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2508\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_snd.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2b71\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/carupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/communi.ini",
+     "status": 200,
+     "etag": "\"6b22d207-5544\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/cops.ini",
+     "status": 200,
+     "etag": "\"6b22d207-9f3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/damage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-3188\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/debug.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e00_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e01_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-db7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e02_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e03_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e2c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e04_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e05_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bbc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e06_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-f72\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e07_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d6b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e08_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d1a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e09_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-898\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/game.ini",
+     "status": 200,
+     "etag": "\"6b22d207-432e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/garage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-cbf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/gen_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-52b5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/intel.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1526\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l1_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l2_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/language.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/menu.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/menucaps.ini",
+     "status": 200,
+     "etag": "\"6b22d207-225d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/opponent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2254\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay0.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e8f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay1.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay2.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e95\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay3.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay4.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay5.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay6.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4f29\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay7.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4fb7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/raser.ini",
+     "status": 200,
+     "etag": "\"6b22d207-24f9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rc.ind",
+     "status": 200,
+     "etag": "\"6b22d207-2ea\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/sound.ini",
+     "status": 200,
+     "etag": "\"6b22d207-210b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/static.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2fee\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/trackupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1b2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/traffic.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b34\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rcs.ind",
+     "status": 200,
+     "etag": "\"6b22d207-1054a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1d82\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A00.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-2cd\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A01.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A02.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-168\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A03.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-171\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A04.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-432\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A05.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A06.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A07.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A08.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A09.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A10.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A11.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-30c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_bot.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1314\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_drv.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-fba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_ram.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-364\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_wie.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/vdyns.dat",
+     "status": 200,
+     "etag": "\"6b22d207-f0a0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/version.txt",
+     "status": 200,
+     "etag": "\"6b22d207-70\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/race-files.json",
+     "status": 200,
+     "etag": "\"6b22d207-604a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/index.json",
+     "status": 200,
+     "etag": "\"6b2cd8cc-4554\"",
+     "size": 17748
+    },
+    {
+     "url": "/assets/menu/forms.json",
+     "status": 200,
+     "etag": "\"6b22d208-21089\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-1489\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-18a1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-14f7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-134f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-1590\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-48b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/media/menumsc.wav",
+     "status": 200,
+     "etag": "\"6b22d208-56381a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/mainscre_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-a36f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-7b9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-980\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-80f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-7da\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-7de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-12f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-979\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-92b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-bb6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-973\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-8df\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-196\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-a2f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-a7d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-d2e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-aaf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_fo.png",
+     "status": 200,
+     "etag": "\"6b22d208-ac1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-190\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a80\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-ac8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-d99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-a99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-709\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-b7d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-9f0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-c70\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-9ec\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_di.png",
+     "status": 200,
+     "etag": "\"6b22d208-a09\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_fo.png",
+     "status": 200,
+     "etag": "\"6b22d208-b28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour.png",
+     "status": 200,
+     "etag": "\"6b22d208-4d19d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/start.wav",
+     "status": 200,
+     "etag": "\"6b22d208-ffc\"",
+     "size": 0
+    }
+   ]
+  },
+  "unvisited": {
+   "requests": 312,
+   "status": {
+    "200": 220,
+    "206": 39,
+    "304": 53
+   },
+   "ranges": 39,
+   "rangeNot206": [],
+   "bytes": 48122589,
+   "editionFiles": 1,
+   "notFound": [],
+   "list": [
+    {
+     "url": "/src/style.css",
+     "status": 304,
+     "etag": "\"6b29be54-3f9b\"",
+     "size": 0
+    },
+    {
+     "url": "/?bot=1&speed=8",
+     "status": 200,
+     "etag": "\"6b2936f8-964\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/steering-wheel.svg",
+     "status": 304,
+     "etag": "\"6b22d208-7121\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/brake-pedal.svg",
+     "status": 304,
+     "etag": "\"6b22d208-2f68\"",
+     "size": 0
+    },
+    {
+     "url": "/src/main.js",
+     "status": 304,
+     "etag": "\"6b2cd8cc-c6d51\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hammerfat.ttf",
+     "status": 200,
+     "etag": "\"6b29be54-9780\"",
+     "size": -235
+    },
+    {
+     "url": "/assets/menu/quick.png",
+     "status": 304,
+     "etag": "\"6b22d208-45ba6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/qr_ch06.png",
+     "status": 304,
+     "etag": "\"6b22d208-1a05b\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/qr_ch06.png",
+     "status": 304,
+     "etag": "\"6b2936f8-168f9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/files.json",
+     "status": 200,
+     "etag": "\"6b22d207-158b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/Uninst32.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/Unwise.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/agent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-eb6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/anmtypes.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/behavior.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1a8a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/bonus.dso",
+     "status": 200,
+     "etag": "\"6b22d207-6259\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_cfg.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2508\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_snd.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2b71\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/carupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/communi.ini",
+     "status": 200,
+     "etag": "\"6b22d207-5544\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/cops.ini",
+     "status": 200,
+     "etag": "\"6b22d207-9f3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/damage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-3188\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/debug.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e00_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e01_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-db7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e02_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e03_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e2c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e04_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e05_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bbc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e06_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-f72\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e07_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d6b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e08_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d1a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e09_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-898\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/game.ini",
+     "status": 200,
+     "etag": "\"6b22d207-432e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/garage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-cbf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/gen_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-52b5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/intel.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1526\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l1_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l2_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/language.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/menu.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/menucaps.ini",
+     "status": 200,
+     "etag": "\"6b22d207-225d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/opponent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2254\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay0.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e8f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay1.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay2.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e95\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay3.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay4.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay5.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay6.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4f29\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay7.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4fb7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/raser.ini",
+     "status": 200,
+     "etag": "\"6b22d207-24f9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rc.ind",
+     "status": 200,
+     "etag": "\"6b22d207-2ea\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/sound.ini",
+     "status": 200,
+     "etag": "\"6b22d207-210b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/static.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2fee\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rcs.ind",
+     "status": 200,
+     "etag": "\"6b22d207-1054a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/trackupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1b2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/traffic.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b34\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1d82\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A00.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-2cd\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A01.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A02.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-168\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A03.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-171\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A04.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-432\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A05.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A06.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A07.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A08.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A09.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A10.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A11.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-30c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_bot.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1314\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_drv.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-fba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_ram.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-364\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_wie.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/vdyns.dat",
+     "status": 200,
+     "etag": "\"6b22d207-f0a0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/version.txt",
+     "status": 200,
+     "etag": "\"6b22d207-70\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/race-files.json",
+     "status": 200,
+     "etag": "\"6b22d207-604a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/index.json",
+     "status": 200,
+     "etag": "\"6b2cd8cc-4554\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/forms.json",
+     "status": 200,
+     "etag": "\"6b22d208-21089\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-1489\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-18a1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-14f7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-134f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-1590\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-48b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/media/menumsc.wav",
+     "status": 200,
+     "etag": "\"6b22d208-56381a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/mainscre_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-a36f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-7b9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-980\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-80f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-7da\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-7de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-12f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-979\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-bb6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-973\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-8df\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-92b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-196\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_up.png",
+     "status": 304,
+     "etag": "\"6b22d208-a7d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_do.png",
+     "status": 304,
+     "etag": "\"6b22d208-d2e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_hi.png",
+     "status": 304,
+     "etag": "\"6b22d208-aaf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-a2f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_fo.png",
+     "status": 304,
+     "etag": "\"6b22d208-ac1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d208-190\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_up.png",
+     "status": 304,
+     "etag": "\"6b22d207-a80\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_do.png",
+     "status": 304,
+     "etag": "\"6b22d207-d99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_hi.png",
+     "status": 304,
+     "etag": "\"6b22d207-a99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_di.png",
+     "status": 304,
+     "etag": "\"6b22d207-9e0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_fo.png",
+     "status": 304,
+     "etag": "\"6b22d207-ac8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d207-1a2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_up.png",
+     "status": 304,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_do.png",
+     "status": 304,
+     "etag": "\"6b22d208-709\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_hi.png",
+     "status": 304,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d208-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_up.png",
+     "status": 304,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_do.png",
+     "status": 304,
+     "etag": "\"6b22d208-b7d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_hi.png",
+     "status": 304,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d208-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_up.png",
+     "status": 304,
+     "etag": "\"6b22d208-9f0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_do.png",
+     "status": 304,
+     "etag": "\"6b22d208-c70\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_hi.png",
+     "status": 304,
+     "etag": "\"6b22d208-9ec\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_di.png",
+     "status": 304,
+     "etag": "\"6b22d208-a09\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_fo.png",
+     "status": 304,
+     "etag": "\"6b22d208-b28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_re_b.png",
+     "status": 304,
+     "etag": "\"6b22d208-ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour.png",
+     "status": 304,
+     "etag": "\"6b22d208-4d19d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/start.wav",
+     "status": 200,
+     "etag": "\"6b22d208-ffc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9a3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-b45\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-930\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9fb\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/difficul_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-a077\"",
+     "size": 41079
+    },
+    {
+     "url": "/assets/menu/easy_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ef\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ef\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a55\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a69\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9b6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a0e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9b6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-1622\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-19d2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-169c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-150a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-1516\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-4f2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/headtour.png",
+     "status": 200,
+     "etag": "\"6b22d207-4c1\"",
+     "size": 1217
+    },
+    {
+     "url": "/assets/menu/diffic01.png",
+     "status": 200,
+     "etag": "\"6b22d207-1d444\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/currentc_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ca57\"",
+     "size": 51799
+    },
+    {
+     "url": "/assets/menu/newch_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-ea9\"",
+     "size": 3753
+    },
+    {
+     "url": "/assets/menu/newch_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-f49\"",
+     "size": 3913
+    },
+    {
+     "url": "/assets/menu/newch_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-11e2\"",
+     "size": 4578
+    },
+    {
+     "url": "/assets/menu/newch_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-f6b\"",
+     "size": 3947
+    },
+    {
+     "url": "/assets/menu/newch_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-f59\"",
+     "size": 3929
+    },
+    {
+     "url": "/assets/menu/newch_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-228\"",
+     "size": 552
+    },
+    {
+     "url": "/assets/menu/butbigci.png",
+     "status": 200,
+     "etag": "\"6b22d207-22d\"",
+     "size": 557
+    },
+    {
+     "url": "/assets/menu/chara_03.png",
+     "status": 200,
+     "etag": "\"6b22d207-99f\"",
+     "size": 2463
+    },
+    {
+     "url": "/assets/menu/ch_03.png",
+     "status": 200,
+     "etag": "\"6b22d207-26c54\"",
+     "size": 158804
+    },
+    {
+     "url": "/assets/menu/aud3.wav",
+     "status": 200,
+     "etag": "\"6b22d207-69074\"",
+     "size": 430196
+    },
+    {
+     "url": "/assets/menu/track_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-b45e\"",
+     "size": 46174
+    },
+    {
+     "url": "/assets/menu/next2_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a00\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-a0a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-c34\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-a97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-988\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-19b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a79\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-cf0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a4\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/indfocus.png",
+     "status": 200,
+     "etag": "\"6b22d207-123\"",
+     "size": 291
+    },
+    {
+     "url": "/assets/menu/hunny.png",
+     "status": 200,
+     "etag": "\"6b22d207-13fb0\"",
+     "size": 81840
+    },
+    {
+     "url": "/assets/menu/shadow.png",
+     "status": 200,
+     "etag": "\"6b22d208-14965\"",
+     "size": 84325
+    },
+    {
+     "url": "/assets/menu/trname02.png",
+     "status": 200,
+     "etag": "\"6b22d208-895\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/ttc02_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-2518c\"",
+     "size": 151948
+    },
+    {
+     "url": "/assets/menu/garage_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ceed\"",
+     "size": 52973
+    },
+    {
+     "url": "/assets/menu/buy_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-b56\"",
+     "size": 2902
+    },
+    {
+     "url": "/assets/menu/buy_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-c86\"",
+     "size": 3206
+    },
+    {
+     "url": "/assets/menu/buy_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-b5b\"",
+     "size": 2907
+    },
+    {
+     "url": "/assets/menu/buy_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-b47\"",
+     "size": 2887
+    },
+    {
+     "url": "/assets/menu/buy_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-999\"",
+     "size": 2457
+    },
+    {
+     "url": "/assets/menu/buy_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ac\"",
+     "size": 172
+    },
+    {
+     "url": "/assets/menu/next3_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-d21\"",
+     "size": 3361
+    },
+    {
+     "url": "/assets/menu/next3_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-dc5\"",
+     "size": 3525
+    },
+    {
+     "url": "/assets/menu/next3_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-c98\"",
+     "size": 3224
+    },
+    {
+     "url": "/assets/menu/next3_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-c05\"",
+     "size": 3077
+    },
+    {
+     "url": "/assets/menu/next3_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-f73\"",
+     "size": 3955
+    },
+    {
+     "url": "/assets/menu/next3_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a1\"",
+     "size": 417
+    },
+    {
+     "url": "/assets/menu/back3_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-b64\"",
+     "size": 2916
+    },
+    {
+     "url": "/assets/menu/back3_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-d5c\"",
+     "size": 3420
+    },
+    {
+     "url": "/assets/menu/back3_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-d6e\"",
+     "size": 3438
+    },
+    {
+     "url": "/assets/menu/back3_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-c9f\"",
+     "size": 3231
+    },
+    {
+     "url": "/assets/menu/back3_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-f3f\"",
+     "size": 3903
+    },
+    {
+     "url": "/assets/menu/back3_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1ba\"",
+     "size": 442
+    },
+    {
+     "url": "/assets/menu/tune_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-63a\"",
+     "size": 1594
+    },
+    {
+     "url": "/assets/menu/tune_01.png",
+     "status": 200,
+     "etag": "\"6b22d208-570\"",
+     "size": 1392
+    },
+    {
+     "url": "/assets/menu/tune_02.png",
+     "status": 200,
+     "etag": "\"6b22d208-613\"",
+     "size": 1555
+    },
+    {
+     "url": "/assets/menu/tune_03.png",
+     "status": 200,
+     "etag": "\"6b22d208-a8a\"",
+     "size": 2698
+    },
+    {
+     "url": "/assets/menu/tune_04.png",
+     "status": 200,
+     "etag": "\"6b22d208-59c\"",
+     "size": 1436
+    },
+    {
+     "url": "/assets/menu/tuneup00.png",
+     "status": 200,
+     "etag": "\"6b22d208-c941\"",
+     "size": 51521
+    },
+    {
+     "url": "/assets/menu/tuneup03.png",
+     "status": 200,
+     "etag": "\"6b22d208-eec9\"",
+     "size": 61129
+    },
+    {
+     "url": "/assets/menu/tuneup01.png",
+     "status": 200,
+     "etag": "\"6b22d208-162cf\"",
+     "size": 90831
+    },
+    {
+     "url": "/assets/menu/tuneup02.png",
+     "status": 200,
+     "etag": "\"6b22d208-16d4c\"",
+     "size": 93516
+    },
+    {
+     "url": "/assets/menu/tuneup04.png",
+     "status": 200,
+     "etag": "\"6b22d208-1644f\"",
+     "size": 91215
+    },
+    {
+     "url": "/assets/menu/blind_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-248\"",
+     "size": 584
+    },
+    {
+     "url": "/assets/menu/redin_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-27e\"",
+     "size": 638
+    },
+    {
+     "url": "/assets/menu/klrondje.png",
+     "status": 200,
+     "etag": "\"6b22d207-355\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/popstrt0.png",
+     "status": 200,
+     "etag": "\"6b22d208-4c08\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-734\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-77d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-73e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-743\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/okay_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-19e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-66e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-607\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-769\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-652\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-5cd\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cross_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1af\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/check_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/check_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-484\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/check_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/check_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-f8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cance_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a21\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cance_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-bb7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cance_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9f6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cance_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9a5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cance_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/cance_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-22b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-00.png",
+     "status": 200,
+     "etag": "\"6b22d208-4f9b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-01.png",
+     "status": 200,
+     "etag": "\"6b22d208-558a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-02.png",
+     "status": 200,
+     "etag": "\"6b22d208-59b3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-03.png",
+     "status": 200,
+     "etag": "\"6b22d208-5d2a\"",
+     "size": 0
+    },
+    {
+     "url": "/game/spel.meta.json",
+     "status": 200,
+     "etag": "\"6b22d207-2dbec\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-04.png",
+     "status": 200,
+     "etag": "\"6b22d208-614e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-05.png",
+     "status": 200,
+     "etag": "\"6b22d208-641f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-06.png",
+     "status": 200,
+     "etag": "\"6b22d208-6796\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-07.png",
+     "status": 200,
+     "etag": "\"6b22d208-6acf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-08.png",
+     "status": 200,
+     "etag": "\"6b22d208-6a3d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/e02.png",
+     "status": 200,
+     "etag": "\"6b22d208-47dc8\"",
+     "size": 294344
+    },
+    {
+     "url": "/assets/loading/bar-09.png",
+     "status": 200,
+     "etag": "\"6b22d208-67d0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/loading/bar-10.png",
+     "status": 200,
+     "etag": "\"6b22d208-65b8\"",
+     "size": 0
+    },
+    {
+     "url": "/game/spel.wasm",
+     "status": 200,
+     "etag": "\"6b22d207-630137\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/etappe2.cmp",
+     "status": 200,
+     "etag": "\"6b22d207-5074\"",
+     "size": 20596
+    },
+    {
+     "url": "/assets/game/etappe2.dmp",
+     "status": 200,
+     "etag": "\"6b22d207-bd70\"",
+     "size": 48496
+    },
+    {
+     "url": "/assets/game/etappe2.ini",
+     "status": 200,
+     "etag": "\"6b22d207-677a\"",
+     "size": 26490
+    },
+    {
+     "url": "/assets/game/etappe2.pth",
+     "status": 200,
+     "etag": "\"6b22d207-b0\"",
+     "size": 176
+    },
+    {
+     "url": "/assets/game/etappe2.omp",
+     "status": 200,
+     "etag": "\"6b22d207-a6d4\"",
+     "size": 42708
+    },
+    {
+     "url": "/assets/game/etappe2.pmp",
+     "status": 200,
+     "etag": "\"6b22d207-5478\"",
+     "size": 21624
+    },
+    {
+     "url": "/assets/game/rc.img",
+     "status": 206,
+     "range": "bytes=0-141644",
+     "contentRange": "bytes 0-141644/1259939",
+     "etag": "\"6b22d207-1339a3\"",
+     "size": 141645
+    },
+    {
+     "url": "/assets/game/rc.img",
+     "status": 206,
+     "range": "bytes=275898-733627",
+     "contentRange": "bytes 275898-733627/1259939",
+     "etag": "\"6b22d207-1339a3\"",
+     "size": 457730
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=342842-492998",
+     "contentRange": "bytes 342842-492998/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 150157
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11208686-11410530",
+     "contentRange": "bytes 11208686-11410530/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 201845
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=11477513-12164541",
+     "contentRange": "bytes 11477513-12164541/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 687029
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=4757178-5678821",
+     "contentRange": "bytes 4757178-5678821/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 921644
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=26500620-26666909",
+     "contentRange": "bytes 26500620-26666909/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 166290
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=27221065-27614368",
+     "contentRange": "bytes 27221065-27614368/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 393304
+    },
+    {
+     "url": "/assets/game/etappe2.rmp",
+     "status": 200,
+     "etag": "\"6b22d207-fcd84\"",
+     "size": 1035652
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=62030721-62286493",
+     "contentRange": "bytes 62030721-62286493/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 255773
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=12368271-16205725",
+     "contentRange": "bytes 12368271-16205725/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 3837455
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=27811021-30367250",
+     "contentRange": "bytes 27811021-30367250/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2556230
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=63829972-64088099",
+     "contentRange": "bytes 63829972-64088099/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 258128
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=64679046-64875697",
+     "contentRange": "bytes 64679046-64875697/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 196652
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66133444-66145749",
+     "contentRange": "bytes 66133444-66145749/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 12306
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=66226868-66941197",
+     "contentRange": "bytes 66226868-66941197/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 714330
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82422803-82481974",
+     "contentRange": "bytes 82422803-82481974/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 59172
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82609505-82751776",
+     "contentRange": "bytes 82609505-82751776/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 142272
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82854273-83447538",
+     "contentRange": "bytes 82854273-83447538/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 593266
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=86780855-86828146",
+     "contentRange": "bytes 86780855-86828146/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 47292
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90008575-90075986",
+     "contentRange": "bytes 90008575-90075986/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 67412
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=74978278-77733833",
+     "contentRange": "bytes 74978278-77733833/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2755556
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=83552529-84287048",
+     "contentRange": "bytes 83552529-84287048/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 734520
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=80013564-81885342",
+     "contentRange": "bytes 80013564-81885342/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 1871779
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90311071-90330038",
+     "contentRange": "bytes 90311071-90330038/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 18968
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=91218261-91326150",
+     "contentRange": "bytes 91218261-91326150/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 107890
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=79979878-82077029",
+     "contentRange": "bytes 79979878-82077029/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=82077030-84174181",
+     "contentRange": "bytes 82077030-84174181/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=84174182-86271333",
+     "contentRange": "bytes 84174182-86271333/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=86271334-88368485",
+     "contentRange": "bytes 86271334-88368485/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=88368486-90465637",
+     "contentRange": "bytes 88368486-90465637/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=90465638-92562789",
+     "contentRange": "bytes 90465638-92562789/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=92562790-94659941",
+     "contentRange": "bytes 92562790-94659941/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=94659942-96757093",
+     "contentRange": "bytes 94659942-96757093/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=96757094-98854245",
+     "contentRange": "bytes 96757094-98854245/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=98854246-100951397",
+     "contentRange": "bytes 98854246-100951397/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=100951398-103048549",
+     "contentRange": "bytes 100951398-103048549/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=103048550-105145701",
+     "contentRange": "bytes 103048550-105145701/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=105145702-107242853",
+     "contentRange": "bytes 105145702-107242853/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 2097152
+    },
+    {
+     "url": "/assets/game/rcs.img",
+     "status": 206,
+     "range": "bytes=107242854-107444650",
+     "contentRange": "bytes 107242854-107444650/114235152",
+     "etag": "\"6b22d207-6cf1710\"",
+     "size": 201797
+    },
+    {
+     "url": "/assets/menu/results_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-b73e\"",
+     "size": 46910
+    },
+    {
+     "url": "/assets/menu/focus.png",
+     "status": 200,
+     "etag": "\"6b22d207-ce\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/win_ch02.png",
+     "status": 200,
+     "etag": "\"6b22d208-964a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch02.png",
+     "status": 200,
+     "etag": "\"6b22d208-179b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch01.png",
+     "status": 200,
+     "etag": "\"6b22d208-219a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch00.png",
+     "status": 200,
+     "etag": "\"6b22d208-1c66\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch04.png",
+     "status": 200,
+     "etag": "\"6b22d208-1a1c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/res_ch03.png",
+     "status": 200,
+     "etag": "\"6b22d208-1b7b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/aud2.wav",
+     "status": 200,
+     "etag": "\"6b22d207-52870\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/losenorm_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-97e6\"",
+     "size": 38886
+    },
+    {
+     "url": "/assets/menu/los_ch03.png",
+     "status": 200,
+     "etag": "\"6b22d207-e6dd\"",
+     "size": 59101
+    },
+    {
+     "url": "/assets/menu/cdl03_01.wav",
+     "status": 200,
+     "etag": "\"6b22d207-19088\"",
+     "size": 102536
+    }
+   ]
+  },
+  "relaunch": {
+   "requests": 217,
+   "status": {
+    "200": 217
+   },
+   "ranges": 0,
+   "rangeNot206": [],
+   "bytes": 0,
+   "editionFiles": 1,
+   "notFound": [],
+   "list": [
+    {
+     "url": "/",
+     "status": 200,
+     "etag": "\"6b2936f8-964\"",
+     "size": 0
+    },
+    {
+     "url": "/src/style.css",
+     "status": 200,
+     "etag": "\"6b29be54-3f9b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/steering-wheel.svg",
+     "status": 200,
+     "etag": "\"6b22d208-7121\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/touch/brake-pedal.svg",
+     "status": 200,
+     "etag": "\"6b22d208-2f68\"",
+     "size": 0
+    },
+    {
+     "url": "/src/main.js",
+     "status": 200,
+     "etag": "\"6b2cd8cc-c6d51\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick.png",
+     "status": 200,
+     "etag": "\"6b22d208-45ba6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/qr_ch06.png",
+     "status": 200,
+     "etag": "\"6b22d208-1a05b\"",
+     "size": 0
+    },
+    {
+     "url": "/editions/de/assets/menu/qr_ch06.png",
+     "status": 200,
+     "etag": "\"6b2936f8-168f9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hammerfat.ttf",
+     "status": 200,
+     "etag": "\"6b29be54-9780\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/files.json",
+     "status": 200,
+     "etag": "\"6b22d207-158b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/Uninst32.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/Unwise.ini",
+     "status": 200,
+     "etag": "\"6b22d207-155a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/agent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-eb6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/anmtypes.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/behavior.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1a8a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/bonus.dso",
+     "status": 200,
+     "etag": "\"6b22d207-6259\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_cfg.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2508\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/car_snd.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2b71\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/carupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/communi.ini",
+     "status": 200,
+     "etag": "\"6b22d207-5544\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/cops.ini",
+     "status": 200,
+     "etag": "\"6b22d207-9f3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/damage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-3188\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/debug.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e00_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e01_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-db7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e02_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e03_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e2c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e04_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-e28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e05_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-bbc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e06_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-f72\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e07_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d6b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e08_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-d1a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/e09_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-898\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/game.ini",
+     "status": 200,
+     "etag": "\"6b22d207-432e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/garage.ini",
+     "status": 200,
+     "etag": "\"6b22d207-cbf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/gen_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-52b5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/intel.ini",
+     "status": 200,
+     "etag": "\"6b22d207-1526\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l0_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l1_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/l2_anim.ini",
+     "status": 200,
+     "etag": "\"6b22d207-a7e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/language.ini",
+     "status": 200,
+     "etag": "\"6b22d207-fe0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/menu.ini",
+     "status": 200,
+     "etag": "\"6b22d207-ae2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/menucaps.ini",
+     "status": 200,
+     "etag": "\"6b22d207-225d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/opponent.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2254\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay0.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e8f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay1.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay2.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e95\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay3.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay4.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay5.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4e97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay6.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4f29\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/overlay7.ini",
+     "status": 200,
+     "etag": "\"6b22d207-4fb7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/raser.ini",
+     "status": 200,
+     "etag": "\"6b22d207-24f9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rc.ind",
+     "status": 200,
+     "etag": "\"6b22d207-2ea\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/sound.ini",
+     "status": 200,
+     "etag": "\"6b22d207-210b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/rcs.ind",
+     "status": 200,
+     "etag": "\"6b22d207-1054a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/static.ini",
+     "status": 200,
+     "etag": "\"6b22d207-2fee\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/trackupd.txt",
+     "status": 200,
+     "etag": "\"6b22d207-1b2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/traffic.ini",
+     "status": 200,
+     "etag": "\"6b22d207-b34\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1d82\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A00.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-2cd\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A01.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A02.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-168\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A03.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-171\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A04.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-432\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A05.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A06.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A07.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A08.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A09.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-354\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A10.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-38d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_A11.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-30c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_bot.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-1314\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_drv.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-fba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_ram.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-364\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/tru_wie.d3d",
+     "status": 200,
+     "etag": "\"6b22d207-524\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/vdyns.dat",
+     "status": 200,
+     "etag": "\"6b22d207-f0a0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/version.txt",
+     "status": 200,
+     "etag": "\"6b22d207-70\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/game/race-files.json",
+     "status": 200,
+     "etag": "\"6b22d207-604a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/index.json",
+     "status": 200,
+     "etag": "\"6b2cd8cc-4554\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/forms.json",
+     "status": 200,
+     "etag": "\"6b22d208-21089\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-1489\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-18a1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-14f7\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-134f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-1590\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nexts_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-48b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/media/menumsc.wav",
+     "status": 200,
+     "etag": "\"6b22d208-56381a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/mainscre_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-a36f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-7b9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-980\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-80f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-7da\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-7de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/helpm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-12f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-979\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-bb6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-973\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-8df\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-92b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/end_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-196\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-a7d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-d2e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-aaf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-a2f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_fo.png",
+     "status": 200,
+     "etag": "\"6b22d208-ac1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/optio_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-190\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a80\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-d99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-a99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-ac8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/inter_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-696\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-709\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-b7d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-ad5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/quick_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-9f0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_do.png",
+     "status": 200,
+     "etag": "\"6b22d208-c70\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_hi.png",
+     "status": 200,
+     "etag": "\"6b22d208-9ec\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_di.png",
+     "status": 200,
+     "etag": "\"6b22d208-a09\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_fo.png",
+     "status": 200,
+     "etag": "\"6b22d208-b28\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/playe_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tour.png",
+     "status": 200,
+     "etag": "\"6b22d208-4d19d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/start.wav",
+     "status": 200,
+     "etag": "\"6b22d208-ffc\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9a3\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-b45\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-930\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9fb\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/backm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-17a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/difficul_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-a077\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ef\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a55\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ef\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/easy_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a69\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9de\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/norma_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-9b6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-a0e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9b6\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hard_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-99\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-1622\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-19d2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-169c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-150a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-1516\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/nextm_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-4f2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/headtour.png",
+     "status": 200,
+     "etag": "\"6b22d207-4c1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/diffic01.png",
+     "status": 200,
+     "etag": "\"6b22d207-1d444\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/currentc_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ca57\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/newch_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-f59\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/newch_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-f49\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/newch_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-11e2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/newch_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-f6b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/newch_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-ea9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/newch_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-228\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/butbigci.png",
+     "status": 200,
+     "etag": "\"6b22d207-22d\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/ch_03.png",
+     "status": 200,
+     "etag": "\"6b22d207-26c54\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/chara_03.png",
+     "status": 200,
+     "etag": "\"6b22d207-99f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/aud3.wav",
+     "status": 200,
+     "etag": "\"6b22d207-69074\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/track_b.png",
+     "status": 200,
+     "etag": "\"6b22d208-b45e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a00\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-c34\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-a97\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-988\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-a0a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-19b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-a79\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-cf0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-9e8\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-9ba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-9c2\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back2_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a4\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/indfocus.png",
+     "status": 200,
+     "etag": "\"6b22d207-123\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/hunny.png",
+     "status": 200,
+     "etag": "\"6b22d207-13fb0\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/shadow.png",
+     "status": 200,
+     "etag": "\"6b22d208-14965\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/trname02.png",
+     "status": 200,
+     "etag": "\"6b22d208-895\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/ttc02_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-2518c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/garage_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ceed\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/buy_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-b56\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/buy_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-c86\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/buy_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-b5b\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/buy_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-b47\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/buy_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-999\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/buy_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-ac\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next3_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-d21\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next3_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-f73\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next3_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-dc5\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next3_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-c98\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next3_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-c05\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/next3_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1a1\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back3_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-d5c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back3_do.png",
+     "status": 200,
+     "etag": "\"6b22d207-f3f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back3_hi.png",
+     "status": 200,
+     "etag": "\"6b22d207-d6e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back3_di.png",
+     "status": 200,
+     "etag": "\"6b22d207-c9f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back3_fo.png",
+     "status": 200,
+     "etag": "\"6b22d207-b64\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/back3_re_b.png",
+     "status": 200,
+     "etag": "\"6b22d207-1ba\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tune_00.png",
+     "status": 200,
+     "etag": "\"6b22d208-63a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tune_01.png",
+     "status": 200,
+     "etag": "\"6b22d208-570\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tune_02.png",
+     "status": 200,
+     "etag": "\"6b22d208-613\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tune_03.png",
+     "status": 200,
+     "etag": "\"6b22d208-a8a\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tune_04.png",
+     "status": 200,
+     "etag": "\"6b22d208-59c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tuneup00.png",
+     "status": 200,
+     "etag": "\"6b22d208-c941\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tuneup03.png",
+     "status": 200,
+     "etag": "\"6b22d208-eec9\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tuneup01.png",
+     "status": 200,
+     "etag": "\"6b22d208-162cf\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tuneup02.png",
+     "status": 200,
+     "etag": "\"6b22d208-16d4c\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/tuneup04.png",
+     "status": 200,
+     "etag": "\"6b22d208-1644f\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/redin_up.png",
+     "status": 200,
+     "etag": "\"6b22d208-27e\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/klrondje.png",
+     "status": 200,
+     "etag": "\"6b22d207-355\"",
+     "size": 0
+    },
+    {
+     "url": "/assets/menu/blind_up.png",
+     "status": 200,
+     "etag": "\"6b22d207-248\"",
+     "size": 0
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-24T08:35:44.152Z",
+ "mains": [
+  "6f359c2e9918093bff7137e60ca5e4174a5253fa4becf32d45fb04d3a395374e"
+ ]
+}

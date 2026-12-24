@@ -69,6 +69,13 @@ async function calibrate(x = 540, y = 1300) {
   for (let k = 0; k < 3; k++) {
     sh(`input tap ${x} ${y}`);
     if (await page.waitForFunction(() => window.__tap, null, { timeout: 5000 }).then(() => true, () => false)) break;
+    // Chrome's own prompt over the page ("Chrome notifications make things easier"): No thanks.
+    const ui = sh('uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; cat /data/local/tmp/ui.xml; rm -f /data/local/tmp/ui.xml');
+    const no = /text="No thanks"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
+    if (no) {
+      sh(`input tap ${(+no[1] + +no[3]) >> 1} ${(+no[2] + +no[4]) >> 1}`);
+      await sleep(1500);
+    }
   }
   await page.waitForFunction(() => window.__tap, null, { timeout: 5000 });
   const [cx, cy] = await page.evaluate(() => window.__tap);

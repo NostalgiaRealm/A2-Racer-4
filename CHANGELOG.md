@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.3 — 2026-12-24
+
+The help agent works again. [Release notes](docs/releases/1.3.3.md).
+
+### Fixed
+
+- **Hunny is back.** The Help button showed only the balloon since 1.3.1: rebuilding the menu's images for the chooser's font wrote a new index without her picture. `tools/prepare-assets.py --only menu` now keeps it.
+- **The links in Hunny's balloon open their help text again.** Since 1.3.0 they ended in the error dialog, because the port asked for `menu/menu-help.json` instead of `assets/menu/menu-help.json`. The error dialog's icon had the same fault. A help text that fails to load is now asked for again at the next click.
+
+### Checks
+
+- `tools/check-help.mjs` is new: in each edition the Help button, Hunny drawn, a balloon link to its topic, the Index, closing both, and the error dialog's icon.
+- `tools/check-android.mjs` dismisses Chrome's own notifications prompt, which covered the page on a freshly booted emulator.
+
 ## 1.3.2 — 2026-12-22
 
 The radio's unused lines can be heard: a new setting, on by default. [Release notes](docs/releases/1.3.2.md).

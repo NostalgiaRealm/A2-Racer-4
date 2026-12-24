@@ -498,6 +498,28 @@ The same steps on <https://games.nostalgiarealm.com/a2racer4/>, without a host m
 
 The live server's log was not read; the validator change on the same bytes was tested on staging only. Afterwards `/autobahnraser3/` still answered `301` to `/a2racer4/?edition=de`, and `/kao/` and `/redcatsuperkarts/` `200`.
 
+### Help button, 2026-12-24
+
+Reported by the owner: the help agent no longer worked in the browser version. On live 1.3.2, in both editions, the Help button showed the balloon without Hunny, and a balloon link ended in the error dialog. Two regressions: the links since 1.3.0 (`menu/menu-help.json` asked for without `assets/`, `404`; the error dialog's icon too), Hunny since 1.3.1 (`hunny_agent.png` gone from both menu indexes). Found by comparing the tags' source and index files; 1.3.0 and 1.3.1 were not run. `tools/check-help.mjs`, new: 12 of 12 on the fixed build, 0 of 8 on live 1.3.2 (`evidence/help/`). `tools/check-edition-chooser.mjs` 10 of 10. `prepare-assets.py --only menu`, run for both editions, now changes nothing but Hunny's entry.
+
+### Release 1.3.3, 2026-12-24
+
+The help agent (above, Help button). Local server on port 4377, both editions unless noted, several checks at once, load average up to 31.
+
+| Check | Result |
+|---|---|
+| `tools/check-help.mjs`, `npm run test:headless`, `tools/check-race-ui.mjs`, `tools/check-edition-chooser.mjs` | 12 of 12; 300 ticks each; 78 of 78 in each edition; 10 of 10 |
+| `tools/check-representative.mjs` | 9 of 9 in each edition |
+| Smoke of all etappes, headless Chromium | 20 of 20 |
+| `tools/check-engines.mjs` | 6 of 8 and 7 of 8 beside other checks, 8 of 8 alone. Each failure was WebKit only, with the car driving and sound running: an error for `menumsc.wav` (once also a menu image) "due to access control checks". The check leaves the menu for the race while those load, so this is taken to be the cancelled request (inferred). No loading code changed since 1.3.2 |
+| `tools/check-android.mjs`, emulator, Android 16, Chrome 158 | 9 of 9 (`evidence/android/1.3.3/`), on the third run: Chrome's own notifications prompt covered the page in the first two. The check now taps No thanks |
+| `tools/check-rate-limit.mjs`, 60 requests per 10 s | Dutch 35 refused, German 60 refused; the race started and ran on in each, no page errors |
+| `tools/benchmark.mjs`, slow-phone profile, Amsterdam by the bot, 60 s | 60 FPS mean, worst second 60, frame max 16.8 ms in each; tick mean 7.65 and 7.74 ms; JS heap 7.5 and 7.7 MB (`evidence/performance/1.3.3-slowphone-*.json`) |
+
+### Website update 1.3.2 → 1.3.3 (staging), 2026-12-24
+
+The live 1.3.2 folder with its file times, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.3.3/`). The switch with the deploy's rsync options changed `src/main.js`, both `menu/index.json` files and `editions/de/sharing.json`. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; clean profile 5 of 5; new validators on the same bytes 2 of 2. Then Help in the returning profile, which had the old menu index cached: Hunny there, her first link opened its text, no `404`. A tab left open keeps the 1.3.2 faults until it is reloaded. Server log: 2,508 requests, every range an exact `206` (310) or a `304` (5), no `If-Range`, no `404`.
+
 ### Live site
 
 Run on 2026-11-01 from this machine against <https://games.nostalgiarealm.com/a2racer4/>, on the build of tag `v1.0.0`. The server's files have the same tree hash as `dist/`. This covers the server and the build, from a desktop browser on the server's own network. It does not say how fast the game loads for a player elsewhere.

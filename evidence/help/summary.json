@@ -1,0 +1,106 @@
+{
+ "base": "http://127.0.0.1:4377/",
+ "date": "2026-12-24T08:26:36.251Z",
+ "results": [
+  {
+   "edition": "nl",
+   "name": "the Help button shows the balloon with its links, and Hunny",
+   "ok": true,
+   "info": {
+    "sheet": [
+     1425,
+     450
+    ],
+    "pixels": 2169,
+    "links": 8
+   }
+  },
+  {
+   "edition": "de",
+   "name": "the Help button shows the balloon with its links, and Hunny",
+   "ok": true,
+   "info": {
+    "sheet": [
+     1425,
+     450
+    ],
+    "pixels": 2169,
+    "links": 8
+   }
+  },
+  {
+   "edition": "nl",
+   "name": "a link of the balloon opens its topic",
+   "ok": true,
+   "info": {
+    "title": "Welkom",
+    "chars": 353
+   }
+  },
+  {
+   "edition": "de",
+   "name": "a link of the balloon opens its topic",
+   "ok": true,
+   "info": {
+    "title": "Willkommen",
+    "chars": 414
+   }
+  },
+  {
+   "edition": "nl",
+   "name": "Index lists the keywords",
+   "ok": true,
+   "info": {
+    "index": 71
+   }
+  },
+  {
+   "edition": "de",
+   "name": "Index lists the keywords",
+   "ok": true,
+   "info": {
+    "index": 58
+   }
+  },
+  {
+   "edition": "de",
+   "name": "the help text and Hunny close, back on the main screen",
+   "ok": true
+  },
+  {
+   "edition": "nl",
+   "name": "the help text and Hunny close, back on the main screen",
+   "ok": true
+  },
+  {
+   "edition": "de",
+   "name": "the error dialog has its icon",
+   "ok": true,
+   "info": {
+    "src": "http://127.0.0.1:4377/assets/menu/error_icon.png",
+    "width": 39
+   }
+  },
+  {
+   "edition": "de",
+   "name": "no page errors, nothing missing",
+   "ok": true,
+   "info": []
+  },
+  {
+   "edition": "nl",
+   "name": "the error dialog has its icon",
+   "ok": true,
+   "info": {
+    "src": "http://127.0.0.1:4377/assets/menu/error_icon.png",
+    "width": 39
+   }
+  },
+  {
+   "edition": "nl",
+   "name": "no page errors, nothing missing",
+   "ok": true,
+   "info": []
+  }
+ ]
+}

@@ -14,7 +14,7 @@
  "touch: wheel up is gas, car accelerates": {
   "ok": true,
   "detail": {
-   "speed": 17.315200805664062,
+   "speed": 17.319490432739258,
    "gas": 100
   }
  },
@@ -40,7 +40,7 @@
  "touch: wheel down brakes, then reverses": {
   "ok": true,
   "detail": {
-   "fastestBackward": -14.532825469970703,
+   "fastestBackward": -15.140974998474121,
    "brake": 100
   }
  },
@@ -49,7 +49,7 @@
   "detail": {
    "stamp": [
     0,
-    16933
+    17200
    ]
   }
  },
@@ -91,8 +91,8 @@
   "ok": true,
   "detail": {
    "clock": [
-    19.566666666666837,
-    19.566666666666837
+    20.01666666666681,
+    20.01666666666681
    ],
    "audio": "suspended"
   }
@@ -108,7 +108,7 @@
   "ok": true,
   "detail": {
    "hidden": 0,
-   "after": 0.48333333333330586
+   "after": 0.4999999999999716
   }
  },
  "settings: gear works with a second finger, and the panel releases the wheel": {
@@ -490,19 +490,19 @@
   "ok": true,
   "detail": {
    "trackTime": [
-    433,
-    433
+    466,
+    466
    ],
    "clock": [
-    14.116666666666946,
-    15.116666666666996
+    14.150000000000281,
+    15.166666666666998
    ]
   }
  },
  "pause: the picture stays still": {
   "ok": true,
   "detail": {
-   "frames": 97,
+   "frames": 98,
    "distinct": [
     1
    ]
@@ -522,8 +522,8 @@
   "detail": {
    "pause": 0,
    "trackTime": [
-    433,
-    916
+    466,
+    932
    ]
   }
  },
@@ -736,7 +736,7 @@
  "gamepad: right trigger is gas, small stick stays in the deadzone": {
   "ok": true,
   "detail": {
-   "speed": 17.323713302612305,
+   "speed": 17.36205291748047,
    "steer": 0
   }
  },
@@ -774,7 +774,7 @@
   "detail": {
    "stamp": [
     0,
-    11466
+    11500
    ]
   }
  },
@@ -794,7 +794,7 @@
    "pulses": [
     84
    ],
-   "dpad": 85,
+   "dpad": 90,
    "stick": 100
   }
  },
