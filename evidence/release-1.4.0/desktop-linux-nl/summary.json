@@ -1,0 +1,30 @@
+{
+  "exe": "release/linux-unpacked/a2racer4",
+  "errors": [],
+  "http": [],
+  "checks": {
+    "menuForm": "TfrmIntro",
+    "race": {
+      "stats": {
+        "verts": 5772,
+        "indices": 22497,
+        "batches": 17,
+        "matrices": 285,
+        "ticksCaptured": 1655,
+        "calls": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "bot": {
+        "chunk": 148,
+        "speed": 15.697001457214355
+      }
+    }
+  },
+  "packaged": true,
+  "version": "1.4.0",
+  "name": "A2 Racer 4",
+  "electron": "44.9.2",
+  "chrome": "152.0.7977.167",
+  "edition": "nl",
+  "pass": true
+}

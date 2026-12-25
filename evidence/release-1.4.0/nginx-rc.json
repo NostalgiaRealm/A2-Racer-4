@@ -1,0 +1,227 @@
+{
+  "utc": "2026-12-25T21:39:55.710379+00:00",
+  "requests": [
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc.img",
+      "accept_encoding": "identity",
+      "range": null,
+      "status": 200,
+      "headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Content-Length": [
+          "1259939"
+        ],
+        "Content-Type": [
+          "application/octet-stream"
+        ],
+        "Accept-Ranges": [
+          "bytes"
+        ],
+        "ETag": [
+          "\"6b22d207-1339a3\""
+        ],
+        "Last-Modified": [
+          "Wed, 16 Dec 2026 18:01:43 GMT"
+        ]
+      },
+      "body_bytes": 1259939,
+      "body_sha256": "f1e81bd2b67bead7a514a4306c051425ee31e0a2828c4da2124569a12b612684",
+      "decoded_bytes": 1259939,
+      "decoded_sha256": "f1e81bd2b67bead7a514a4306c051425ee31e0a2828c4da2124569a12b612684"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc.img",
+      "accept_encoding": "identity",
+      "range": "bytes=19-514",
+      "status": 206,
+      "headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Content-Range": [
+          "bytes 19-514/1259939"
+        ],
+        "Content-Length": [
+          "496"
+        ],
+        "Content-Type": [
+          "application/octet-stream"
+        ],
+        "ETag": [
+          "\"6b22d207-1339a3\""
+        ],
+        "Last-Modified": [
+          "Wed, 16 Dec 2026 18:01:43 GMT"
+        ]
+      },
+      "body_bytes": 496,
+      "body_sha256": "b4055ac33cb567431edc90685dda5387983e77dc8e6b33a5471098e59a9d6a4d",
+      "decoded_bytes": 496,
+      "decoded_sha256": "b4055ac33cb567431edc90685dda5387983e77dc8e6b33a5471098e59a9d6a4d"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc-none.img",
+      "accept_encoding": "identity",
+      "range": null,
+      "status": 404,
+      "headers": {
+        "Cache-Control": [
+          "no-store"
+        ],
+        "Content-Type": [
+          "text/html"
+        ],
+        "Cross-Origin-Opener-Policy": [
+          "same-origin"
+        ],
+        "Cross-Origin-Embedder-Policy": [
+          "require-corp"
+        ],
+        "Cross-Origin-Resource-Policy": [
+          "same-origin"
+        ]
+      },
+      "body_bytes": 153,
+      "body_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee",
+      "decoded_bytes": 153,
+      "decoded_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc.img",
+      "accept_encoding": "identity",
+      "range": "bytes=1259939-",
+      "status": 416,
+      "headers": {
+        "Cache-Control": [
+          "no-store"
+        ],
+        "Content-Range": [
+          "bytes */1259939"
+        ],
+        "Content-Type": [
+          "text/html"
+        ]
+      },
+      "body_bytes": 197,
+      "body_sha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+      "decoded_bytes": 197,
+      "decoded_sha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc.img",
+      "accept_encoding": "gzip",
+      "range": null,
+      "status": 200,
+      "headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Content-Length": [
+          "1259939"
+        ],
+        "Content-Type": [
+          "application/octet-stream"
+        ],
+        "Accept-Ranges": [
+          "bytes"
+        ],
+        "ETag": [
+          "\"6b22d207-1339a3\""
+        ],
+        "Last-Modified": [
+          "Wed, 16 Dec 2026 18:01:43 GMT"
+        ]
+      },
+      "body_bytes": 1259939,
+      "body_sha256": "f1e81bd2b67bead7a514a4306c051425ee31e0a2828c4da2124569a12b612684",
+      "decoded_bytes": 1259939,
+      "decoded_sha256": "f1e81bd2b67bead7a514a4306c051425ee31e0a2828c4da2124569a12b612684"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc.img",
+      "accept_encoding": "gzip",
+      "range": "bytes=19-514",
+      "status": 206,
+      "headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Content-Range": [
+          "bytes 19-514/1259939"
+        ],
+        "Content-Length": [
+          "496"
+        ],
+        "Content-Type": [
+          "application/octet-stream"
+        ],
+        "ETag": [
+          "\"6b22d207-1339a3\""
+        ],
+        "Last-Modified": [
+          "Wed, 16 Dec 2026 18:01:43 GMT"
+        ]
+      },
+      "body_bytes": 496,
+      "body_sha256": "b4055ac33cb567431edc90685dda5387983e77dc8e6b33a5471098e59a9d6a4d",
+      "decoded_bytes": 496,
+      "decoded_sha256": "b4055ac33cb567431edc90685dda5387983e77dc8e6b33a5471098e59a9d6a4d"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc-none.img",
+      "accept_encoding": "gzip",
+      "range": null,
+      "status": 404,
+      "headers": {
+        "Cache-Control": [
+          "no-store"
+        ],
+        "Content-Encoding": [
+          "gzip"
+        ],
+        "Content-Type": [
+          "text/html"
+        ],
+        "Cross-Origin-Opener-Policy": [
+          "same-origin"
+        ],
+        "Cross-Origin-Embedder-Policy": [
+          "require-corp"
+        ],
+        "Cross-Origin-Resource-Policy": [
+          "same-origin"
+        ]
+      },
+      "body_bytes": 114,
+      "body_sha256": "8c04508079894e5eeea1cbf031d53f31154380d1ff7827ce2075221e7a01089d",
+      "decoded_bytes": 153,
+      "decoded_sha256": "8bf1b0813f4fb6b039752427dc2c097d0723304d4e1f92a77270a362fca4e8ee"
+    },
+    {
+      "url": "https://games.nostalgiarealm.com/a2racer4/assets/game/rc.img",
+      "accept_encoding": "gzip",
+      "range": "bytes=1259939-",
+      "status": 416,
+      "headers": {
+        "Cache-Control": [
+          "no-store"
+        ],
+        "Content-Range": [
+          "bytes */1259939"
+        ],
+        "Content-Type": [
+          "text/html"
+        ]
+      },
+      "body_bytes": 197,
+      "body_sha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e",
+      "decoded_bytes": 197,
+      "decoded_sha256": "8d77ea18b833c0572bd25af9c68521379edd9c9afc2b0c7c52bbd4dbbee6cc7e"
+    }
+  ],
+  "ok": true,
+  "file_bytes": 1259939,
+  "file_sha256": "f1e81bd2b67bead7a514a4306c051425ee31e0a2828c4da2124569a12b612684"
+}

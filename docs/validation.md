@@ -573,9 +573,17 @@ The setting Arrestaties ([above](#arrestaties)), off in all of these checks but 
 | `tools/check-rate-limit.mjs`, 60 requests per 10 s | Dutch 37 refused, German 62 refused; the race starts in each |
 | `tools/benchmark.mjs --gpu`, slow-phone profile, Amsterdam by the bot, 40 s | 60 and 60 FPS mean, worst second 60 and 60, frame max 16.8 and 16.8 ms; tick mean 9.69 and 9.55 ms; JS heap 7.5 and 7.7 MB (`evidence/performance/1.4.0-slowphone-*.json`) |
 
+Packages: Linux and Windows built here from the release commit. `tools/check-desktop.mjs` on the Linux package under a private Xvfb: each edition's chooser, menu and a race on Amsterdam, 0 errors. The Windows package under Wine, a fresh prefix: 5 of 5, 0 errors (`evidence/release-1.4.0/`). Published 2026-12-25 with `tools/publish-release.sh 1.4.0`, tag `v1.4.0` at `80f439c4ce27` on both hosts. The macOS packages come from workflow run 51851485874 and were added with `SHA256SUMS-macos.txt`; they were not started on a Mac. All 14 files on GitHub and GitLab were downloaded without signing in and match. The Linux, Windows and macOS packages hold the same game files (one tree hash).
+
+A fresh clone of tag `v1.4.0` from GitHub (`--depth 1`), `npm ci`, `npm run build`: 1,213 files, every one with the bytes of the deployed `dist/`. No desktop package was built from the clone.
+
 ### Website update 1.3.4 → 1.4.0 (staging), 2026-12-25
 
 The live 1.3.4 folder, copied with its file times, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.4.0/`). The switch with the deploy's rsync options changed `src/main.js` only. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; clean profile 5 of 5; new validators on the same bytes 2 of 2. Server log: 2,382 requests, 312 exact `206`, no `If-Range`, no `404`.
+
+### Website update 1.3.4 → 1.4.0, live switch, 2026-12-25
+
+The same steps on <https://games.nostalgiarealm.com/a2racer4/> (`evidence/upgrade/live-1.4.0/`). The profiles were made on live 1.3.4 (`main.js` `7de9c606…`); the deploy (22:39 CET) replaced `src/main.js`, now `56645844…`, the staging build's. Open tab 7 of 7, returning player 9 of 9, clean profile 5 of 5. Whole files, exact ranges, and `404` and `416` with `no-store` pass on `rc.img` and `main.js` (`evidence/release-1.4.0/nginx-*.json`). Afterwards `/autobahnraser3/` answered `301`, `/kao/`, `/redcatsuperkarts/` and `/a2racer3/` `200`. The live server's log was not read.
 
 ### Release 1.3.4, 2026-12-25
 
