@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0 — 2026-12-25
+
+The police can arrest you, if you want. [Release notes](docs/releases/1.4.0.md).
+
+### Added
+
+- **Arrestaties** (German: Festnahmen), a setting in the gear's panel and in Opties, Geavanceerd, tab Browser, off by default. Stop beside a police car that is chasing you and it arrests you: two warnings of 4 seconds, and the third arrest ends the race with GEARRESTEERD. The original has the texts, speech and game over but never starts them. [Intentional differences](docs/intentional-differences.md#arrestaties-german-festnahmen).
+
+### Checks
+
+- `tools/check-arrests.mjs`, `tools/check-arrests-ui.mjs` and `tools/check-arrests-tour.mjs` are new, for both editions.
+
 ## 1.3.4 — 2026-12-25
 
 De Schaduw's truck no longer crashes the race. [Release notes](docs/releases/1.3.4.md).

@@ -22,7 +22,7 @@
      "outOfTime": "1",
      "wrecked": "0"
     },
-    "seconds": 79
+    "seconds": 109
    }
   },
   "Tour, first etappe, the car held on the grid: the race ends with results and the lose screen": {
@@ -41,19 +41,19 @@
     "ini": {
      "finished": "1",
      "position": "4",
-     "money": "2800",
-     "time": "1124033",
+     "money": "2300",
+     "time": "1137300",
      "outOfTime": "1",
      "wrecked": "0"
     },
     "seconds": 114,
     "player": {
      "name": "Testrijder",
-     "euro": 2800,
+     "euro": 2300,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 2800
+     "resultEuro": 2300
     }
    }
   },
@@ -62,23 +62,23 @@
    "detail": {
     "again": {
      "name": "Testrijder",
-     "euro": 2800,
+     "euro": 2300,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 2800
+     "resultEuro": 2300
     },
     "outcome": "TfrmLoseNormal",
     "rank": 4,
     "ini": {
      "finished": "1",
      "position": "4",
-     "money": "4100",
+     "money": "3600",
      "time": "907950",
      "outOfTime": "1",
      "wrecked": "0"
     },
-    "seconds": 116
+    "seconds": 118
    }
   },
   "the Tour moves on after qualifying only": {
@@ -100,19 +100,19 @@
     "after": "TfrmMainScreen",
     "kept": {
      "name": "Testrijder",
-     "euro": 4100,
+     "euro": 3600,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 4100
+     "resultEuro": 3600
     },
     "reloaded": {
      "name": "Testrijder",
-     "euro": 4100,
+     "euro": 3600,
      "trackToDrive": 7,
      "tourTrack": 7,
      "reached": 0,
-     "resultEuro": 4100
+     "resultEuro": 3600
     }
    }
   },

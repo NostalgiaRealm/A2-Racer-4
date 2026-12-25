@@ -94,7 +94,7 @@ Section 5 of audio.md unless stated.
 | `SWITCH_GEAR` swgear.wav, P0 | `car_snd.ini`, `0x0042eea0`, `0x0042f0d0` | n/a | boot only: boot-all | Loaded and stopped, never played. |
 | 23 `MOTOR` types, P0: `HIGH1`, `HIGH2`, `GCL8`, `HOOG5`, `LOOP3`, `LOOP8H`, `LOOP8M`, `LOOP9M`, `LOOP11`, `LOOPMIX`, `LOW1`, `MED1`, `STEADY1`, `CAR_START`, `VLIEGD`, `START1..8` | no literal in spel.dat, `bonus.dso`, `raser.ini`, `car_cfg.ini`, `[Car0]`..`[Car6]`, `[Car42]` | n/a | not verified | Never loaded. |
 | 7 music aliases: `M_FUNK2`, `M_FUNK3`, `M_R&B1`, `M_R&B2`, `M_ROCK1`, `M_ROCK2`, `M_MAMBO` | not in `raser.ini [MUSIC]` | n/a | not verified | All point at `Disco1.wav`. |
-| `ARREST_1A/1B`, `ARREST_2A`, `ARREST_3A/3B`, P0 | `0x0043a5e0`, event 3, `0x0041c150` state 9 | yes (recompiled) | boot only: boot-all | By times caught 1, 2, 3. Skipped when `SFXVOLUME` is 0. Ducks. |
+| `ARREST_1A/1B`, `ARREST_2A`, `ARREST_3A/3B`, P0 | `0x0043a5e0`, event 3, `0x0041c150` state 9 | yes (recompiled) | `tools/check-arrests.mjs`; started in the browser, not listened to | Only with the port's setting Arrestaties. By times caught 1, 2, 3. Skipped when `SFXVOLUME` is 0. Ducks. |
 | `MEGA_0..3` CMP05_00..03.wav, P0 | `0x0041b220`, event 5, `0x0041c150` state 0xe | yes (recompiled) | boot only: boot-all | Megaphone, positional at the cop if one is on the player. Ducks. |
 | `RACER_COLLISION`, `POSITION_SWITCH`, `COMMUNICATOR_SOUND` tick.wav, P0 | `0x0041b690`, `0x0041b9d0`, `0x0048ae80` | yes (recompiled) | boot only: boot-all | Parameter templates for run-time types. Never played under these names. |
 
@@ -169,7 +169,7 @@ Section 11 of audio.md.
 | Feature | Original evidence | Implemented | Verified | Notes |
 |---|---|---|---|---|
 | Event 1, cop assigned to the player. Event 2, cop gives up | `0x0040d833`. `0x00408dfb`, `0x0043a59e` | yes (recompiled) | not verified | Event 1: lists empty in shipped data. Event 2: `0x0043a5b0` returns -1. Both silent. |
-| Event 3, arrest | `0x004091af`, `0x0043a5cb` | yes (recompiled) | not verified | Arrest speech, ducked. |
+| Event 3, arrest | `0x004091af`, `0x0043a5cb` | yes (recompiled) | `tools/check-arrests.mjs` | Only with Arrestaties. Arrest speech, ducked. Cuts off a running radio line, see `docs/intentional-differences.md`, Sound |
 | Event 4, roadblock. Events 6, 7, 8 | `0x004088a7` in `0x00408520`, no static reference. No call site | n/a | not verified | Lists empty as well. Dead. |
 | Event 5, megaphone | `0x004083c5`, `0x004209e2` | yes (recompiled) | not verified | `MEGA_0..3`, ducked. |
 | Event 9, key T | `0x0044f09f`, while `0x6fb8c0` is set | yes (recompiled, with the owner's part 19) | checked on Amsterdam: check-voices, check-race-ui | Next `CPA` of the player's racer. Original: racer 0 has 5, 1 has 2, 2 has 1, 3 has 6, others none, and only racer 0 on a chase. Port: 5, 4, 4, 6, 3, also on a chase. Keyboard, **Roepen** (behind **Meer** in landscape), pad D-pad up. "touch: Meer shows Roepen...", "gamepad: D-pad up calls...": the key only, not the speech. |

@@ -7,6 +7,7 @@ import { installWin32, VirtualClock } from './win32.js';
 import { installDirectX } from './directx.js';
 import { installCoreHooks } from './hooks.js';
 import { RadioLines } from './radio-lines.js';
+import { Arrests } from './arrests.js';
 
 class BootDone extends Error {}
 
@@ -128,6 +129,8 @@ export class Race {
     });
     // The radio lines the original never sends, while the setting is on (host.radioLines()).
     if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);
+    // The police arresting a player who stops, while the setting is on (host.arrests()).
+    if (host.arrests) this.arrests = new Arrests(m, host.arrests, this.tickSeconds);
     if (host.installHooks) host.installHooks(m, this);
     return this;
   }
@@ -242,6 +245,7 @@ export class Race {
       if (m.call(FN.PUMP) !== 0) return this.finish();
       m.call(FN.COP_RADIO, [], DATA.COP_RADIO_OBJ);
       if (this.radioLines) this.radioLines.tick();
+      if (this.arrests) this.arrests.tick();
     } catch (e) {
       if (e instanceof GameExit) {
         this.ended = true;

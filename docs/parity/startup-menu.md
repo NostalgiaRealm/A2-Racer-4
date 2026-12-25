@@ -231,7 +231,7 @@ Numbers as in `menu-forms.md` S.12. Files: `group-main.js`, `group-race.js`, `gr
 | Tour finished, chase: WinChase | M:0x4a59cc | yes (menu port) | form check | Faked `game.ini` |
 | Tour finished, chase, RR_WINRACE: WinFinal | M:0x4a59cc, 0x49eef0 | yes (menu port) | form check | Faked `game.ini` |
 | Tour not finished, chase, out of time or total loss: LoseChase | M:0x4a59cc, 0x48a6ac | yes (menu port) | form check | Faked `game.ini` |
-| Tour not finished otherwise: Track | M:0x4a59cc | yes (menu port) | form check | Faked `game.ini`. An arrest takes this row |
+| Tour not finished otherwise: Track | M:0x4a59cc | yes (menu port) | form check | Faked `game.ini`. An arrest takes this row: played with `tools/check-arrests-tour.mjs` |
 | WinNormal, Qualify, WinChase to TrackIntro | M:0x4a02f0, 0x49fe54, 0x4a0db4 | yes (menu port) | form check |  |
 | TrackIntro, 3500 ms or click, to Track | M:0x49f958, 0x49fb28 | yes (menu port) | form check |  |
 | LoseNormal, LoseChase to Track | M:0x49f4f8, 0x4a1094 | yes (menu port) | form check |  |

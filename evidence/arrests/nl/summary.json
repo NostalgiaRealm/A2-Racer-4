@@ -1,0 +1,91 @@
+{
+ "edition": "nl",
+ "speed": 3,
+ "results": {
+  "off by default": {
+   "ok": true,
+   "detail": {}
+  },
+  "Options, tab Browser: a click turns it on and stores it": {
+   "ok": true
+  },
+  "Annuleren puts it back": {
+   "ok": true,
+   "detail": {
+    "stored": false
+   }
+  },
+  "Quick race: Vienna chosen": {
+   "ok": true,
+   "detail": {
+    "track": 3
+   }
+  },
+  "the gear in the race turns it on": {
+   "ok": true,
+   "detail": {
+    "before": false
+   }
+  },
+  "three arrests end the race": {
+   "ok": true,
+   "detail": {
+    "state": 6,
+    "count": 2,
+    "overlay": 7,
+    "played": [
+     4.24,
+     3.24,
+     5.68
+    ],
+    "clock": 121,
+    "states": [
+     1,
+     0,
+     8,
+     0,
+     8,
+     0,
+     6
+    ]
+   }
+  },
+  "the arrest speech plays at each arrest": {
+   "ok": true,
+   "detail": {
+    "seconds": [
+     4.24,
+     3.24,
+     5.68
+    ]
+   }
+  },
+  "Enter goes back to the menu": {
+   "ok": true,
+   "detail": {
+    "back": "TfrmQuickRace"
+   }
+  },
+  "the next race starts, with no arrests yet": {
+   "ok": true
+  },
+  "relaunch: the player and the setting are kept": {
+   "ok": true,
+   "detail": {
+    "f": "TfrmMainScreen",
+    "kept": {
+     "name": "Testrijder",
+     "euro": 0
+    },
+    "again": {
+     "name": "Testrijder",
+     "euro": 0
+    }
+   }
+  },
+  "no page or console errors": {
+   "ok": true,
+   "detail": []
+  }
+ }
+}

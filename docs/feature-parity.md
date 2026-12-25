@@ -102,7 +102,7 @@ Counts in the last columns come from the same tables, per section. Implemented: 
 | Characters | Nine `static.ini` entries; five in the Tour, eight in Quick Race, the eighth De Schaduw since the car update: table below | 1 recompiled, 11 menu port, 2 n/a | 1 Amsterdam, 6 boot, 2 form, 2 fix, 3 none | [start-up: Characters](parity/startup-menu.md#characters) |
 | Opponents | 4 AI racers, FSM, five route slots, overtaking by route choice, rubber band, target position. No AI on chase tracks | 14 recompiled, 1 host, 2 n/a | 1 original, 4 Amsterdam, 12 none | [race: Opponents, overtaking, routes](parity/race-rules.md#opponents-overtaking-routes) |
 | Traffic | 50 slots, one rigid body each, per-track lists, 17 vehicle types, red lights on E0, re-placement out of view | 31 recompiled, 1 partial, 1 no, 1 n/a | 1 Amsterdam, 27 boot, 6 none | [race: Traffic](parity/race-rules.md#traffic) |
-| Police | 40 cops of `.omp` type 9, 10 on each chase track, 3 on E9. Detection, tactics, siren, megaphone. No arrest: dead code | 17 recompiled, 4 n/a | 9 boot, 12 none | [race: Police](parity/race-rules.md#police) |
+| Police | 40 cops of `.omp` type 9, 10 on each chase track, 3 on E9. Detection, tactics, siren, megaphone. No arrest: dead code, which the port's setting Arrestaties (off by default) brings to life | 17 recompiled, 4 n/a | 9 boot, 12 none | [race: Police](parity/race-rules.md#police) |
 | Roadblocks | Scripted path cars, types 13..21, on E0, E1, E2, E3, E4, E8. The FSM roadblock is dead | 8 recompiled, 2 n/a | 6 boot, 4 none | [race: Roadblocks: blockade cars](parity/race-rules.md#roadblocks-blockade-cars) |
 | Supercop | One `humvee_ANIM` each on E1, E3, E4, own FSM | 11 recompiled, 1 n/a | 3 boot, 9 none | [race: Supercop](parity/race-rules.md#supercop) |
 | Pickups | Ten `pw_*` types through `bonus.dso`: coins, repairs, turbo, invulnerable, freeze, fast forward | 14 recompiled, 1 n/a | 12 boot, 3 none | [race: Pickups](parity/race-rules.md#pickups) |
@@ -152,7 +152,7 @@ Characters, from `static.ini`. `IndexInGame` picks the car, the static index pic
 | hunny | 7 | `DOWNLOADCAR` | no | no | n/a | In no list |
 | downld, shown as De Schaduw | 7 | `DOWNLOADCAR`, the truck | no | yes, since the car update | yes (recompiled), menu entry yes (menu port) | fix check: launch through the menu, 6 s of gas, 0 console errors; boot only: boot-all |
 
-Investigated and not found: multiplayer, weather, reversed or mirrored tracks, per-track music, per-surface traction, a repair shop, a reverse gear, manual gears (`0x403020` has no callers). Present in the data but dead: arrest, fuel station, FSM roadblock, trailers.
+Investigated and not found: multiplayer, weather, reversed or mirrored tracks, per-track music, per-surface traction, a repair shop, a reverse gear, manual gears (`0x403020` has no callers). Present in the data but dead: arrest (optional in the port), fuel station, FSM roadblock, trailers.
 
 ## Known incomplete
 

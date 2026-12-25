@@ -1,0 +1,67 @@
+{
+ "edition": "nl",
+ "etappe": 3,
+ "on": {
+  "on": true,
+  "arrests": [
+   {
+    "at": 16.3,
+    "caught": 1,
+    "overlay": 1,
+    "radioBefore": 5,
+    "seconds": 4
+   },
+   {
+    "at": 59.3,
+    "caught": 2,
+    "overlay": 1,
+    "radioBefore": 5,
+    "seconds": 4
+   }
+  ],
+  "beside": 0,
+  "chases": 4,
+  "left": 5571,
+  "frozen": 111,
+  "messages": [],
+  "speech": [
+   101,
+   103,
+   105
+  ],
+  "longestHold": 241,
+  "over": {
+   "at": 117.2,
+   "mode": 2,
+   "overlay": 7,
+   "caught": 3
+  },
+  "seconds": 119,
+  "ended": true,
+  "besideSeconds": 0,
+  "saved": {
+   "FINISHED": "0",
+   "Out_Of_Time": "0",
+   "Total_Loss": "0"
+  }
+ },
+ "off": {
+  "on": false,
+  "arrests": [],
+  "beside": 3995,
+  "chases": 19,
+  "left": 0,
+  "frozen": 0,
+  "messages": [],
+  "speech": [],
+  "longestHold": 0,
+  "seconds": 260,
+  "ended": false,
+  "besideSeconds": 66.6,
+  "saved": {
+   "FINISHED": "0",
+   "Out_Of_Time": "0",
+   "Total_Loss": "0"
+  }
+ }
+}

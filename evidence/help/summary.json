@@ -1,6 +1,6 @@
 {
  "base": "http://127.0.0.1:4377/",
- "date": "2026-12-25T13:43:09.566Z",
+ "date": "2026-12-25T21:22:21.217Z",
  "results": [
   {
    "edition": "nl",
@@ -63,17 +63,17 @@
    }
   },
   {
-   "edition": "de",
-   "name": "the help text and Hunny close, back on the main screen",
-   "ok": true
-  },
-  {
    "edition": "nl",
    "name": "the help text and Hunny close, back on the main screen",
    "ok": true
   },
   {
    "edition": "de",
+   "name": "the help text and Hunny close, back on the main screen",
+   "ok": true
+  },
+  {
+   "edition": "nl",
    "name": "the error dialog has its icon",
    "ok": true,
    "info": {
@@ -82,13 +82,13 @@
    }
   },
   {
-   "edition": "de",
+   "edition": "nl",
    "name": "no page errors, nothing missing",
    "ok": true,
    "info": []
   },
   {
-   "edition": "nl",
+   "edition": "de",
    "name": "the error dialog has its icon",
    "ok": true,
    "info": {
@@ -97,7 +97,7 @@
    }
   },
   {
-   "edition": "nl",
+   "edition": "de",
    "name": "no page errors, nothing missing",
    "ok": true,
    "info": []

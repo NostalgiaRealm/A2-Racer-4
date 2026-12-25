@@ -14,7 +14,7 @@
  "touch: wheel up is gas, car accelerates": {
   "ok": true,
   "detail": {
-   "speed": 17.319490432739258,
+   "speed": 17.31438636779785,
    "gas": 100
   }
  },
@@ -40,7 +40,7 @@
  "touch: wheel down brakes, then reverses": {
   "ok": true,
   "detail": {
-   "fastestBackward": -16.57968521118164,
+   "fastestBackward": -15.529130935668945,
    "brake": 100
   }
  },
@@ -49,7 +49,7 @@
   "detail": {
    "stamp": [
     0,
-    17166
+    17366
    ]
   }
  },
@@ -91,8 +91,8 @@
   "ok": true,
   "detail": {
    "clock": [
-    20.01666666666681,
-    20.01666666666681
+    20.25000000000013,
+    20.25000000000013
    ],
    "audio": "suspended"
   }
@@ -476,7 +476,7 @@
  "keyboard: gas": {
   "ok": true,
   "detail": {
-   "speed": 18.241058349609375,
+   "speed": 17.24092674255371,
    "gas": 100
   }
  },
@@ -490,19 +490,19 @@
   "ok": true,
   "detail": {
    "trackTime": [
-    433,
-    433
+    450,
+    450
    ],
    "clock": [
-    14.133333333333614,
-    15.133333333333663
+    14.300000000000288,
+    15.316666666667006
    ]
   }
  },
  "pause: the picture stays still": {
   "ok": true,
   "detail": {
-   "frames": 102,
+   "frames": 104,
    "distinct": [
     1
    ]
@@ -522,8 +522,8 @@
   "detail": {
    "pause": 0,
    "trackTime": [
-    433,
-    900
+    450,
+    917
    ]
   }
  },
@@ -774,7 +774,7 @@
   "detail": {
    "stamp": [
     0,
-    11516
+    11533
    ]
   }
  },

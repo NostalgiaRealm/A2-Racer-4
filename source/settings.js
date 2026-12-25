@@ -2,7 +2,7 @@
 // controls. Original settings live in the player's save, as they did. See
 // docs/intentional-differences.md.
 import { edition } from './edition.js';
-const DEFAULTS = { resolution: 'auto', renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: 'auto', deadzone: 0.18, showCog: true, radioLines: true };
+const DEFAULTS = { resolution: 'auto', renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: 'auto', deadzone: 0.18, showCog: true, radioLines: true, arrests: false };
 
 /** Render scale: 0.25× to 5× in steps of 0.25×, 20 stops, kept as percent. */
 export const SCALE_MIN = 25;

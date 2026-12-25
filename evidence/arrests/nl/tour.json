@@ -1,0 +1,68 @@
+{
+ "edition": "nl",
+ "results": {
+  "the Tour race starts, the setting on": {
+   "ok": true,
+   "detail": {
+    "seen": [
+     "TfrmMainScreen",
+     "TfrmDifficulty",
+     "TfrmCharacter",
+     "TfrmTrack",
+     "TfrmGarage",
+     "TfrmStartInfoKeyBoard"
+    ],
+    "before": {
+     "name": "Tourrijder",
+     "euro": 0,
+     "trackToDrive": 1,
+     "tourTrack": 1,
+     "reached": 2
+    }
+   }
+  },
+  "three arrests, the third the game over": {
+   "ok": true,
+   "detail": [
+    {
+     "slot": 6,
+     "count": 1,
+     "state": 8
+    },
+    {
+     "slot": 6,
+     "count": 2,
+     "state": 8
+    },
+    {
+     "slot": 6,
+     "count": 3,
+     "state": 6
+    }
+   ]
+  },
+  "back at the Tour with the same etappe, nothing lost": {
+   "ok": true,
+   "detail": {
+    "back": "TfrmTrack",
+    "after": {
+     "name": "Tourrijder",
+     "euro": 0,
+     "trackToDrive": 1,
+     "tourTrack": 1,
+     "reached": 2
+    }
+   }
+  },
+  "the etappe starts again": {
+   "ok": true,
+   "detail": {
+    "count": 0
+   }
+  },
+  "no page or console errors": {
+   "ok": true,
+   "detail": []
+  }
+ }
+}

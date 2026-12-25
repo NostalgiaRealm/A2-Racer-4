@@ -209,6 +209,8 @@ export class RaceRunner {
       onStdout: () => {},
       // Radio lines the original recorded but never sends: source/host/radio-lines.js.
       radioLines: () => Boolean(app.settings.get('radioLines')),
+      // The arrest the original holds but never starts: source/host/arrests.js.
+      arrests: () => Boolean(app.settings.get('arrests')),
       onPauseChange: (kind) => {
         this.pauseKind = kind;
         if (!kind) this.dialogByPointer = false;

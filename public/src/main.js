@@ -140,6 +140,13 @@ var init_edition = __esm({
       7581904: 7954048,
       7415532: 7787676,
       7415548: 7787692,
+      // arrests.js: StopSpeed, the siren, and the radio's reset and sound stop
+      6101792: 6473936,
+      4340112: 4340368,
+      4309200: 4309424,
+      4844368: 4855344,
+      4842864: 4853840,
+      7322460: 7694604,
       7295120: 7667264,
       7316120: 7688264,
       7094792: 7466936,
@@ -2568,6 +2575,123 @@ var init_radio_lines = __esm({
   }
 });
 
+// source/host/arrests.js
+var A2, SLOT_STRIDE2, FIRST_COP, LAST_COP, CAR_STRIDE, OBJECT_STRIDE, FOLLOW_TACTIC, INIT_ARREST, ARREST, ACT_LIKE_TRAFFIC, CLOSE, ARREST_SECONDS, RADIO_SAMPLE, RADIO_STATE, RADIO_KIND, RADIO_PLAYING, ARREST_SPEECH, RACING, Arrests;
+var init_arrests = __esm({
+  "source/host/arrests.js"() {
+    init_edition();
+    A2 = {
+      GAME_STATE: at(7321760),
+      PLAYER_OBJ: at(7322200),
+      CARS: at(7429712),
+      OBJECTS: at(7581904),
+      SLOTS: at(6089192),
+      STOP_SPEED: at(6101792),
+      SET_SIREN: at(4340112),
+      RADIO: at(6107416),
+      RADIO_EVENT: at(4308592),
+      RADIO_RESET: at(4309200),
+      SOUNDS: at(7322460),
+      GET_SOUND: at(4844368),
+      STOP_SOUND: at(4842864)
+    };
+    SLOT_STRIDE2 = 660;
+    FIRST_COP = 6;
+    LAST_COP = 16;
+    CAR_STRIDE = 240;
+    OBJECT_STRIDE = 169;
+    FOLLOW_TACTIC = 24;
+    INIT_ARREST = 5;
+    ARREST = 6;
+    ACT_LIKE_TRAFFIC = 25;
+    CLOSE = 5e3;
+    ARREST_SECONDS = 4;
+    RADIO_SAMPLE = 460;
+    RADIO_STATE = 472;
+    RADIO_KIND = 476;
+    RADIO_PLAYING = 10;
+    ARREST_SPEECH = 3;
+    RACING = 0;
+    Arrests = class {
+      /** enabled(): the setting, read every tick. */
+      constructor(m, enabled, tickSeconds) {
+        this.m = m;
+        this.enabled = enabled;
+        this.tickSeconds = tickSeconds;
+        this.arresting = false;
+      }
+      i32(addr) {
+        return this.m.view.getInt32(addr, true);
+      }
+      f32(addr) {
+        return this.m.view.getFloat32(addr, true);
+      }
+      /** 0x0040d470 */
+      setState(slot, state) {
+        const { view } = this.m;
+        view.setInt32(slot + 8, view.getInt32(slot + 4, true), true);
+        view.setInt32(slot + 4, state, true);
+        view.setInt32(slot + 12, 0, true);
+        view.setUint8(slot + 16, 1);
+      }
+      /** 0x004043dc for the player as target: StopSpeed is intel.ini's, 7. */
+      closeAndStopped(slot, player) {
+        const cars = this.i32(A2.CARS);
+        const car = cars + player * CAR_STRIDE;
+        if (!(Math.abs(this.f32(car + 188)) + Math.abs(this.f32(car + 196)) < this.f32(A2.STOP_SPEED))) return false;
+        const objects = this.i32(A2.OBJECTS);
+        const mine = objects + this.i32(car + 36) * OBJECT_STRIDE;
+        const cop = objects + this.i32(cars + this.i32(slot) * CAR_STRIDE + 36) * OBJECT_STRIDE;
+        const dx = this.f32(cop + 80) - this.f32(mine + 80);
+        const dz = this.f32(cop + 88) - this.f32(mine + 88);
+        return dx * dx + dz * dz < CLOSE;
+      }
+      /**
+       * The radio takes no event while it is busy (0x0041be70), and next to a stopped player it mostly
+       * is: the cops' megaphone, event 5. The arrest speech would be lost, so it cuts the other line off.
+       */
+      speak(player) {
+        if (this.i32(A2.RADIO + RADIO_KIND) === ARREST_SPEECH) return;
+        const { m } = this;
+        if (this.i32(A2.RADIO + RADIO_STATE) === RADIO_PLAYING) {
+          m.call(A2.STOP_SOUND, [], m.call(A2.GET_SOUND, [this.i32(A2.RADIO + RADIO_SAMPLE)], A2.SOUNDS));
+        }
+        m.call(A2.RADIO_RESET, [], A2.RADIO);
+        m.call(A2.RADIO_EVENT, [ARREST_SPEECH, player, -1], A2.RADIO);
+      }
+      /** One pass, after the game's own. */
+      tick() {
+        const player = this.i32(A2.PLAYER_OBJ);
+        if (this.arresting) {
+          this.arresting = false;
+          if (this.i32(A2.GAME_STATE) !== RACING) this.speak(player);
+        }
+        let free = this.enabled() && this.i32(A2.GAME_STATE) === RACING;
+        for (let k = FIRST_COP; k <= LAST_COP; k++) {
+          const slot = A2.SLOTS + k * SLOT_STRIDE2;
+          if (this.i32(slot) === -1) continue;
+          const state = this.i32(slot + 4);
+          if (state === ARREST) {
+            const { view } = this.m;
+            const t = this.f32(slot + 104);
+            if (t < ARREST_SECONDS) {
+              view.setFloat32(slot + 104, t + this.tickSeconds, true);
+              continue;
+            }
+            view.setFloat32(slot + 104, 0, true);
+            this.m.call(A2.SET_SIREN, [this.i32(slot), 0]);
+            this.setState(slot, ACT_LIKE_TRAFFIC);
+          } else if (free && state === FOLLOW_TACTIC && this.i32(slot + 76) === player && this.closeAndStopped(slot, player)) {
+            this.setState(slot, INIT_ARREST);
+            this.arresting = true;
+            free = false;
+          }
+        }
+      }
+    };
+  }
+});
+
 // source/host/race.js
 var BootDone, FN, DATA, PASSING_LISTS, VOICE_LISTS, INIT_TO_FIRST_TICK, PAUSED_CLOCKS, VK, Race;
 var init_race = __esm({
@@ -2578,6 +2702,7 @@ var init_race = __esm({
     init_directx();
     init_hooks();
     init_radio_lines();
+    init_arrests();
     BootDone = class extends Error {
     };
     FN = {
@@ -2681,6 +2806,7 @@ var init_race = __esm({
           return out;
         });
         if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);
+        if (host.arrests) this.arrests = new Arrests(m, host.arrests, this.tickSeconds);
         if (host.installHooks) host.installHooks(m, this);
         return this;
       }
@@ -2783,6 +2909,7 @@ var init_race = __esm({
           if (m.call(FN.PUMP) !== 0) return this.finish();
           m.call(FN.COP_RADIO, [], DATA.COP_RADIO_OBJ);
           if (this.radioLines) this.radioLines.tick();
+          if (this.arrests) this.arrests.tick();
         } catch (e) {
           if (e instanceof GameExit) {
             this.ended = true;
@@ -30111,7 +30238,7 @@ var DEFAULTS, SCALE_MIN, SCALE_MAX, SCALE_STEP, MSAA_LEVELS, Settings;
 var init_settings = __esm({
   "source/settings.js"() {
     init_edition();
-    DEFAULTS = { resolution: "auto", renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: "auto", deadzone: 0.18, showCog: true, radioLines: true };
+    DEFAULTS = { resolution: "auto", renderScale: 100, msaa: 0, volume: 100, showFps: false, fullscreen: true, touch: "auto", deadzone: 0.18, showCog: true, radioLines: true, arrests: false };
     SCALE_MIN = 25;
     SCALE_MAX = 500;
     SCALE_STEP = 25;
@@ -33213,6 +33340,7 @@ var init_settings_panel = __esm({
       <label class="check"><input id="set-full" type="checkbox"> ${L("Volledig scherm", "Vollbild")}</label>
       <label class="check"><input id="set-cog" type="checkbox"> ${L("Tandwiel tonen (F9)", "Zahnrad zeigen (F9)")}</label>
       <label class="check"><input id="set-radio" type="checkbox"> ${L("Ongebruikte radioberichten", "Unbenutzte Funkspr\xFCche")}</label>
+      <label class="check"><input id="set-arrests" type="checkbox"> ${L("Arrestaties (na 3 keer race voorbij)", "Festnahmen (die 3. beendet das Rennen)")}</label>
       <div id="set-race"><button id="set-reset">${L("Auto terugzetten", "Auto zur\xFCcksetzen")}</button><button id="set-stop">${L("Race stoppen", "Rennen beenden")}</button></div>
       <button id="set-close">${L("Sluiten", "Schlie\xDFen")}</button>`;
         const $ = (id) => root.querySelector("#" + id);
@@ -33227,6 +33355,7 @@ var init_settings_panel = __esm({
         $("set-full").addEventListener("change", (e) => this.apply("fullscreen", e.target.checked));
         $("set-cog").addEventListener("change", (e) => this.apply("showCog", e.target.checked));
         $("set-radio").addEventListener("change", (e) => this.apply("radioLines", e.target.checked));
+        $("set-arrests").addEventListener("change", (e) => this.apply("arrests", e.target.checked));
         const page = document.documentElement;
         if (!page.requestFullscreen && !page.webkitRequestFullscreen) $("set-full").closest("label").hidden = true;
         onRelease($("set-close"), () => this.close());
@@ -33273,6 +33402,7 @@ var init_settings_panel = __esm({
         $("set-full").checked = s.get("fullscreen");
         $("set-cog").checked = s.get("showCog");
         $("set-radio").checked = s.get("radioLines");
+        $("set-arrests").checked = s.get("arrests");
         this.effective = effective;
         if (effective) $("set-effective").textContent = describeView(effective, this.maxSize()).join(" ");
       }
@@ -33553,6 +33683,8 @@ var init_race_runner = __esm({
           },
           // Radio lines the original recorded but never sends: source/host/radio-lines.js.
           radioLines: () => Boolean(app.settings.get("radioLines")),
+          // The arrest the original holds but never starts: source/host/arrests.js.
+          arrests: () => Boolean(app.settings.get("arrests")),
           onPauseChange: (kind) => {
             this.pauseKind = kind;
             if (!kind) this.dialogByPointer = false;
@@ -38048,7 +38180,7 @@ var init_group_options = __esm({
     COLOR_GREY = "#63614B";
     PANEL1_X = 7;
     PANEL1_Y = 93;
-    PORT_KEYS = ["resolution", "renderScale", "msaa", "volume", "showFps", "fullscreen", "touch", "deadzone", "showCog", "radioLines"];
+    PORT_KEYS = ["resolution", "renderScale", "msaa", "volume", "showFps", "fullscreen", "touch", "deadzone", "showCog", "radioLines", "arrests"];
     isMode3d = (resolution) => ![0, 1, 2, 5].includes(resolution);
     NOTE_LOW = L("Laag kan alleen als 3D kaart uit staat.", "Niedrig geht nur, wenn 3D karte aus ist.");
     NOTE_NEEDS_3D = L("Dit kan alleen als 3D kaart aan staat: kies dat bij Opties.", "Das geht nur, wenn 3D karte an ist: w\xE4hlen Sie das unter Optionen.");
@@ -38498,6 +38630,7 @@ var init_group_options = __esm({
         [{ t: L("Volume", "Lautst\xE4rke"), b: 1 }, { t: L(" regelt al het geluid van het spel, bovenop de schuifbalken in het Opties-menu.", " regelt den gesamten Ton des Spiels, zus\xE4tzlich zu den Schiebereglern im Men\xFC Optionen.") }],
         [{ t: L("Beeldjes per seconde tonen", "Bilder pro Sekunde zeigen"), b: 1 }, { t: L(" laat tijdens de race zien hoe vloeiend het spel loopt.", " zeigt w\xE4hrend des Rennens, wie fl\xFCssig das Spiel l\xE4uft.") }],
         [{ t: L("Tandwiel tonen", "Zahnrad zeigen"), b: 1 }, { t: L(" toont de knop voor deze instellingen in de race. F9 verbergt of toont hem ook. In een pauze of bij de vraag om te stoppen staat hij er altijd, en met een gamepad opent Y daar de instellingen.", " zeigt im Rennen die Taste f\xFCr diese Einstellungen. F9 blendet sie auch aus oder ein. In einer Pause oder bei der Frage zum Beenden ist sie immer da, und mit einem Gamepad \xF6ffnet Y dort die Einstellungen.") }],
+        [{ t: L("Arrestaties", "Festnahmen"), b: 1 }, { t: L(" laat de politie je arresteren als je tijdens een achtervolging vlak bij een politieauto stilstaat. Na de derde arrestatie is de race voorbij. In het originele spel zit dit wel, maar het gebeurt er nooit. Daarom staat het standaard uit.", " l\xE4sst die Polizei Sie festnehmen, wenn Sie bei einer Verfolgung dicht bei einem Polizeiauto stehen bleiben. Nach der dritten Festnahme ist das Rennen vorbei. Im Originalspiel ist das enthalten, passiert dort aber nie. Deshalb ist es standardm\xE4\xDFig aus.") }],
         [{ t: L("Volledig scherm", "Vollbild"), b: 1 }, { t: L(" vult het hele scherm, zoals het origineel. Sommige browsers kunnen dit niet.", " f\xFCllt den ganzen Bildschirm, wie das Original. Manche Browser k\xF6nnen das nicht.") }],
         [{ t: L("Aanraakbediening", "Touch-Steuerung"), b: 1 }, { t: L(" toont het stuur en de knoppen in de race. Automatisch doet dat alleen op een aanraakscherm.", " zeigt Lenkrad und Tasten im Rennen. Automatisch tut das nur auf einem Touchscreen.") }],
         [{ t: L("Deadzone gamepad", "Totzone Gamepad"), b: 1 }, { t: L(" is hoe ver je de stick moet bewegen voordat de auto stuurt.", " ist, wie weit Sie den Stick bewegen m\xFCssen, bevor das Auto lenkt.") }],
@@ -38617,8 +38750,10 @@ var init_group_options = __esm({
         this.chkFullscreen = place(new PlainCheck(left + 230, top + 202, 190, 26, { onClick: () => this.port.set("fullscreen", this.chkFullscreen.checked) }));
         this.chkFullscreen.caption = L("Volledig scherm", "Vollbild");
         this.chkFullscreen.enabled = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-        this.chkCog = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set("showCog", this.chkCog.checked) }));
-        this.chkCog.caption = L("Tandwiel tonen in de race (F9)", "Zahnrad im Rennen zeigen (F9)");
+        this.chkCog = place(new PlainCheck(left, top + 230, 226, 26, { onClick: () => this.port.set("showCog", this.chkCog.checked) }));
+        this.chkCog.caption = L("Tandwiel in de race (F9)", "Zahnrad im Rennen (F9)");
+        this.chkArrests = place(new PlainCheck(left + 230, top + 230, 190, 26, { onClick: () => this.port.set("arrests", this.chkArrests.checked) }));
+        this.chkArrests.caption = L("Arrestaties in de race", "Festnahmen im Rennen");
         this.chkRadio = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set("radioLines", this.chkRadio.checked) }));
         this.chkRadio.caption = L("Ongebruikte radioberichten in de race", "Unbenutzte Funkspr\xFCche im Rennen");
         label(292, 30, L("Aanraakbediening", "Touch-Steuerung"));
@@ -38662,6 +38797,7 @@ var init_group_options = __esm({
         for (const radio of this.msaaChoices) radio.setChecked(radio.value === port.get("msaa"));
         this.chkCog.checked = port.get("showCog");
         this.chkRadio.checked = port.get("radioLines");
+        this.chkArrests.checked = port.get("arrests");
         this.rowVolume.control.setValue(port.get("volume"), false);
         this.rowVolume.value.setText(port.get("volume") + "%");
         this.chkFps.checked = port.get("showFps");

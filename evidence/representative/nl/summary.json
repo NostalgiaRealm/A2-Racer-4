@@ -22,7 +22,7 @@
      "outOfTime": "1",
      "wrecked": "0"
     },
-    "seconds": 80
+    "seconds": 111
    }
   },
   "Tour, first etappe, the car held on the grid: the race ends with results and the lose screen": {
@@ -42,11 +42,11 @@
      "finished": "1",
      "position": "4",
      "money": "0",
-     "time": "735733",
+     "time": "697750",
      "outOfTime": "1",
      "wrecked": "0"
     },
-    "seconds": 96,
+    "seconds": 90,
     "player": {
      "name": "Testrijder",
      "euro": 0,
@@ -78,7 +78,7 @@
      "outOfTime": "1",
      "wrecked": "0"
     },
-    "seconds": 92
+    "seconds": 95
    }
   },
   "the Tour moves on after qualifying only": {

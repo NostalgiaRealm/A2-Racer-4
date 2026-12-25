@@ -285,6 +285,19 @@ The setting Ongebruikte radioberichten (`source/host/radio-lines.js`, `docs/inte
 | `npm run test:headless` both editions, `tools/check-race-ui.mjs` both editions, `tools/check-edition-chooser.mjs` | Shared layers after the change | Pass; 78 of 78 each; 10 of 10 |
 | Not checked | | Nobody has listened. A player leading on purpose (the bot never led), a chase escape shown on screen, Android, the desktop packages, Firefox and WebKit |
 
+### Arrestaties
+
+The setting Arrestaties (`source/host/arrests.js`, `docs/intentional-differences.md`, Port settings). Checked on 2026-12-25, released in 1.4.0.
+
+| Check | Covers | Result |
+|---|---|---|
+| `tools/check-arrests.mjs`, Dutch and German, Vienna (etappe 3), key input, no rivals, chase clock 300 s, megaphone kept busy by the check | Arrests with the setting on; none with it off | All passed in both. Arrests at 16.3 and 59.3 s, 4 s each, then the race goes on; the third at 117.2 s is game over mode 2, overlay 7. `FINISHED`, `Out_Of_Time` and `Total_Loss` 0. Speech samples 101, 103, 105 with the radio busy. Police cars drive on after 4.0 s. Off: 66.6 s beside chasing police, no arrest. `evidence/arrests/nl.json`, `de.json` |
+| `tools/check-arrests-ui.mjs`, headless Chromium, both editions | Both settings places, Annuleren, a Quick race on Vienna to the arrest game over, Enter, the next race, relaunch. Vienna's lock and clock changed in memory | 11 of 11 each. `evidence/arrests/nl/`, `de/` |
+| `tools/check-arrests-tour.mjs`, headless Chromium, both editions | The first chase of the Tour: three arrests begun on one of its police cars, the game over, Enter, the menu. Tour place and arrests set in memory | 5 of 5 each. The Tour's track screen with the same etappe, money and place unchanged, and it starts again. The original menu does the same with these `game.ini` values (`0x0048a6ac`). `evidence/arrests/*/tour.json` |
+| `npm run test:headless`, `tools/check-radio-lines.mjs`, `tools/check-race-ui.mjs`, both editions | Shared layers after the change | 300 ticks each; all passed; 78 of 78 each |
+| Earlier runs with other clocks | Other etappes | On 1 and 4 two arrests came, then the clock or total loss ended the race first |
+| Not checked | | Nobody has listened. An arrest in Firefox, WebKit, Android and the desktop packages: there only the general checks of 1.4.0 ran, with the setting off. An arrest by chance in the Tour |
+
 ### The owner's fixes
 
 `A2-Racer-4-Fixes` 1.5.4 parts 11, 12 and 13 in `spel.wasm` since 1.1.0: `tools/recomp/owner-fixes/README.md`. Checked on 2026-11-03.
@@ -544,6 +557,25 @@ Reported by a player: a Quick race with De Schaduw's truck (car 7) on the Countr
 **Inferred.** That the report is this crash: same car, same symptom, and it explains the etappe, whose three police cars start a chase at any speed. On Windows a damage value used as a pointer is an access violation; the port's memory can be read there, so the port stops less often than the original would.
 
 **Not reached.** The crash in a whole race driven by the bot, about 110 with real damage: it seldom keeps the truck in front.
+
+### Release 1.4.0, 2026-12-25
+
+The setting Arrestaties ([above](#arrestaties)), off in all of these checks but its own. Local server on port 4377, both editions unless noted, several checks at once, sound on a private audio server without speakers.
+
+| Check | Result |
+|---|---|
+| `tools/check-arrests.mjs`, `tools/check-arrests-ui.mjs`, `tools/check-arrests-tour.mjs` | All passed; 11 of 11; 5 of 5, in each edition |
+| `npm run test:headless`, `tools/check-race-ui.mjs`, `tools/check-edition-chooser.mjs`, `tools/check-help.mjs`, `tools/check-radio-lines.mjs`, `tools/check-truck-log.mjs` | 300 ticks each; 78 of 78 in each edition; 10 of 10; 12 of 12; all passed; all passed |
+| `tools/check-representative.mjs` | 9 of 9 in each edition |
+| Smoke of all etappes, headless Chromium | 20 of 20 |
+| `tools/check-engines.mjs` | 8 of 8 |
+| `tools/check-android.mjs`, emulator, Android 16 | 9 of 9 (`evidence/android/1.4.0/`) |
+| `tools/check-rate-limit.mjs`, 60 requests per 10 s | Dutch 37 refused, German 62 refused; the race starts in each |
+| `tools/benchmark.mjs --gpu`, slow-phone profile, Amsterdam by the bot, 40 s | 60 and 60 FPS mean, worst second 60 and 60, frame max 16.8 and 16.8 ms; tick mean 9.69 and 9.55 ms; JS heap 7.5 and 7.7 MB (`evidence/performance/1.4.0-slowphone-*.json`) |
+
+### Website update 1.3.4 → 1.4.0 (staging), 2026-12-25
+
+The live 1.3.4 folder, copied with its file times, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.4.0/`). The switch with the deploy's rsync options changed `src/main.js` only. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; clean profile 5 of 5; new validators on the same bytes 2 of 2. Server log: 2,382 requests, 312 exact `206`, no `If-Range`, no `404`.
 
 ### Release 1.3.4, 2026-12-25
 

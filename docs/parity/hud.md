@@ -38,7 +38,7 @@ What the verification words mean here. A check covers only what it says.
 | Overlay state 3, quit question | `0x0044cf90` | yes (recompiled) | checked on Amsterdam: check-race-ui | Keys and clocks. Picture: see Requestors |
 | Overlay state 5, finish table | `0x0043ac80` | yes (recompiled) | checked on Amsterdam: check-flow, check-race-ui | `FINISHED=1` can only follow this state in `check-flow`. Picture not compared |
 | Overlay state 6, total loss | `0x0043bc20`, `0x0044c950` | yes (recompiled) | checked on Amsterdam: check-race-ui | Entered through `0x0044cda0(6)`, not by damage. Its lines not looked at |
-| Overlay state 7, arrested | `0x0043bc20`, `0x0043a980` | yes (recompiled) | not verified | |
+| Overlay state 7, arrested | `0x0043bc20`, `0x0043a980` | yes (recompiled) | `tools/check-arrests-ui.mjs`, both editions | Only with the port's setting Arrestaties |
 | Overlay state 12, time up | `0x0043bc20`, `0x0044c8c0` | yes (recompiled) | not verified | Chase tracks only |
 | Overlay states 8, 9, 10, 11, countdown | `0x0043c3d0` | yes (recompiled) | compared with the original: reference-wine; checked on Amsterdam: check-flow | A race starts only through them. Durations 0.92, 0.92, 0.92, 1.02 s, against the original's 0.92, 0.90, 0.92, 1.02 s under Wine. Picture: one frame by eye, `evidence/reference-wine/side-ov8.png` |
 | `overlay_detail=3` | `0x00449b30`, `game.ini` | yes (recompiled) | checked on Amsterdam: check-race-ui | Reads 3, then 0 and 1 through key D |
@@ -213,7 +213,7 @@ What the verification words mean here. A check covers only what it says.
 | On-screen `Ja`, `Nee`, `Verder` | port addition | yes (host) | checked on Amsterdam: check-race-ui | `Nee` pressed here, `Ja` in check-phone-flow. The pause's `Verder` not pressed. `RaceRunner.updateDialogKeys`; in `docs/intentional-differences.md` |
 | `STRING_RACE_OVER` `RACE OVER` | `overlay0.ini` | yes (recompiled) | not verified | |
 | `STRING_TOTAL_LOSS` `TOTAL LOSS` | `overlay0.ini` | yes (recompiled) | not verified | |
-| `STRING_ARRESTED` `GEARRESTEERD` | `overlay0.ini` | yes (recompiled) | not verified | |
+| `STRING_ARRESTED` `GEARRESTEERD` | `overlay0.ini` | yes (recompiled) | `evidence/arrests/*/4-game-over.png` | Only with Arrestaties |
 | `STRING_TIME_UP` `JE TIJD IS OM` | `overlay0.ini` | yes (recompiled) | not verified | |
 | Game over: after 1000 ms, Esc, Enter or Space | `0x0043bd60` | yes (recompiled) | checked on Amsterdam: check-race-ui | Enter on state 6, entered through `0x0044cda0`. Esc and Space not tried here. The delay not measured |
 | Result screens on touch and pad: controls hidden, `Verder`, pad A | port addition, `0x0043ac80`, `0x0043bd60` | yes (host) | checked on Amsterdam: check-race-ui | State 5 at 800x360. `RaceRunner.updateResults`, `GamepadInput.pollRace`. A held press does not count. States 6, 7, 12 share the code and did not run on touch |

@@ -17,7 +17,7 @@ const PANEL1_X = 7;
 const PANEL1_Y = 93;
 
 /** The port's own settings in source/settings.js, as a value to put back. */
-const PORT_KEYS = ['resolution', 'renderScale', 'msaa', 'volume', 'showFps', 'fullscreen', 'touch', 'deadzone', 'showCog', 'radioLines'];
+const PORT_KEYS = ['resolution', 'renderScale', 'msaa', 'volume', 'showFps', 'fullscreen', 'touch', 'deadzone', 'showCog', 'radioLines', 'arrests'];
 
 function portValues(settings) {
   return Object.fromEntries(PORT_KEYS.map((key) => [key, settings.get(key)]));
@@ -603,6 +603,7 @@ const BROWSER_TOPIC = {
     [{ t: L('Volume', 'Lautstärke'), b: 1 }, { t: L(' regelt al het geluid van het spel, bovenop de schuifbalken in het Opties-menu.', ' regelt den gesamten Ton des Spiels, zusätzlich zu den Schiebereglern im Menü Optionen.') }],
     [{ t: L('Beeldjes per seconde tonen', 'Bilder pro Sekunde zeigen'), b: 1 }, { t: L(' laat tijdens de race zien hoe vloeiend het spel loopt.', ' zeigt während des Rennens, wie flüssig das Spiel läuft.') }],
     [{ t: L('Tandwiel tonen', 'Zahnrad zeigen'), b: 1 }, { t: L(' toont de knop voor deze instellingen in de race. F9 verbergt of toont hem ook. In een pauze of bij de vraag om te stoppen staat hij er altijd, en met een gamepad opent Y daar de instellingen.', ' zeigt im Rennen die Taste für diese Einstellungen. F9 blendet sie auch aus oder ein. In einer Pause oder bei der Frage zum Beenden ist sie immer da, und mit einem Gamepad öffnet Y dort die Einstellungen.') }],
+    [{ t: L('Arrestaties', 'Festnahmen'), b: 1 }, { t: L(' laat de politie je arresteren als je tijdens een achtervolging vlak bij een politieauto stilstaat. Na de derde arrestatie is de race voorbij. In het originele spel zit dit wel, maar het gebeurt er nooit. Daarom staat het standaard uit.', ' lässt die Polizei Sie festnehmen, wenn Sie bei einer Verfolgung dicht bei einem Polizeiauto stehen bleiben. Nach der dritten Festnahme ist das Rennen vorbei. Im Originalspiel ist das enthalten, passiert dort aber nie. Deshalb ist es standardmäßig aus.') }],
     [{ t: L('Volledig scherm', 'Vollbild'), b: 1 }, { t: L(' vult het hele scherm, zoals het origineel. Sommige browsers kunnen dit niet.', ' füllt den ganzen Bildschirm, wie das Original. Manche Browser können das nicht.') }],
     [{ t: L('Aanraakbediening', 'Touch-Steuerung'), b: 1 }, { t: L(' toont het stuur en de knoppen in de race. Automatisch doet dat alleen op een aanraakscherm.', ' zeigt Lenkrad und Tasten im Rennen. Automatisch tut das nur auf einem Touchscreen.') }],
     [{ t: L('Deadzone gamepad', 'Totzone Gamepad'), b: 1 }, { t: L(' is hoe ver je de stick moet bewegen voordat de auto stuurt.', ' ist, wie weit Sie den Stick bewegen müssen, bevor das Auto lenkt.') }],
@@ -733,8 +734,10 @@ export class TfrmDisplaySettings extends PlainDialog {
     this.chkFullscreen = place(new PlainCheck(left + 230, top + 202, 190, 26, { onClick: () => this.port.set('fullscreen', this.chkFullscreen.checked) }));
     this.chkFullscreen.caption = L('Volledig scherm', 'Vollbild');
     this.chkFullscreen.enabled = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
-    this.chkCog = place(new PlainCheck(left, top + 230, width + 100, 26, { onClick: () => this.port.set('showCog', this.chkCog.checked) }));
-    this.chkCog.caption = L('Tandwiel tonen in de race (F9)', 'Zahnrad im Rennen zeigen (F9)');
+    this.chkCog = place(new PlainCheck(left, top + 230, 226, 26, { onClick: () => this.port.set('showCog', this.chkCog.checked) }));
+    this.chkCog.caption = L('Tandwiel in de race (F9)', 'Zahnrad im Rennen (F9)');
+    this.chkArrests = place(new PlainCheck(left + 230, top + 230, 190, 26, { onClick: () => this.port.set('arrests', this.chkArrests.checked) }));
+    this.chkArrests.caption = L('Arrestaties in de race', 'Festnahmen im Rennen');
     this.chkRadio = place(new PlainCheck(left, top + 258, width + 100, 26, { onClick: () => this.port.set('radioLines', this.chkRadio.checked) }));
     this.chkRadio.caption = L('Ongebruikte radioberichten in de race', 'Unbenutzte Funksprüche im Rennen');
     label(292, 30, L('Aanraakbediening', 'Touch-Steuerung'));
@@ -783,6 +786,7 @@ export class TfrmDisplaySettings extends PlainDialog {
     for (const radio of this.msaaChoices) radio.setChecked(radio.value === port.get('msaa'));
     this.chkCog.checked = port.get('showCog');
     this.chkRadio.checked = port.get('radioLines');
+    this.chkArrests.checked = port.get('arrests');
     this.rowVolume.control.setValue(port.get('volume'), false);
     this.rowVolume.value.setText(port.get('volume') + '%');
     this.chkFps.checked = port.get('showFps');
