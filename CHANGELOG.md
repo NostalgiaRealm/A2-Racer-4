@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.4 — 2026-12-25
+
+De Schaduw's truck no longer crashes the race. [Release notes](docs/releases/1.3.4.md).
+
+### Fixed
+
+- **A race with De Schaduw's truck could stop with an error**, reported on the Country etappe. A fault of the original, in both editions: the race logs position and damage per twentieth of the race for seven racers, and the truck of the official car update is number eight. With the truck in front, its damage was written into the police radio's sample lists, and the next police chase could end the race with `Value out of range`. The truck is no longer logged; only a debug report of the developers read that log. [Intentional differences](docs/intentional-differences.md#sound).
+
+### Checks
+
+- `tools/check-truck-log.mjs` is new: the log written with rising damage for the truck and three other cars, the memory behind it unchanged, and the race running on after police calls. The build before the fix fails it with the game's own error.
+- `tools/check-representative.mjs --truck`: a new player, Quick race, the truck on the Country etappe with that chase, the race to its end, relaunch.
+
 ## 1.3.3 — 2026-12-24
 
 The help agent works again. [Release notes](docs/releases/1.3.3.md).

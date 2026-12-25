@@ -1,0 +1,58 @@
+{
+ "edition": "de",
+ "speed": 8,
+ "results": {
+  "chooser: the card opens its edition": {
+   "ok": true,
+   "detail": {
+    "lang": "de"
+   }
+  },
+  "the truck on the Country etappe: a chase in the lead, the race goes on to a real ending and back to the choice": {
+   "ok": true,
+   "detail": {
+    "choice": {
+     "track": 9,
+     "car": 7
+    },
+    "outcome": "TfrmQuickRace",
+    "rank": null,
+    "ini": {
+     "finished": "0",
+     "position": "4",
+     "money": "0",
+     "time": "99430",
+     "outOfTime": "1",
+     "wrecked": "1"
+    },
+    "seconds": 33
+   }
+  },
+  "relaunch: the saved player comes back": {
+   "ok": true,
+   "detail": {
+    "after": "TfrmMainScreen",
+    "kept": {
+     "name": "Testrijder",
+     "euro": 0,
+     "trackToDrive": 9,
+     "tourTrack": 7,
+     "reached": 0,
+     "resultEuro": 0
+    },
+    "reloaded": {
+     "name": "Testrijder",
+     "euro": 0,
+     "trackToDrive": 9,
+     "tourTrack": 7,
+     "reached": 0,
+     "resultEuro": 0
+    }
+   }
+  },
+  "no page errors, console errors or failed requests": {
+   "ok": true,
+   "detail": []
+  }
+ }
+}

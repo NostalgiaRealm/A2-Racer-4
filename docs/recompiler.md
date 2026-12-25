@@ -47,7 +47,7 @@ Inputs: `original-game-decompiled/original/install/spel.dat` and Ghidra's functi
 
 The owner's fixes, parts 11 to 13 of his `A2-Racer-4-Fixes` 1.5.4: his added code at `0x575500` and the hooks of those parts, from `tools/recomp/owner-fixes/`, which also says what they needed from the recompiler: `pushad`, `popad`, `pause`, x87 arguments for five of his functions, a tail jump into the inlined `__ftol`, return addresses stored for the calls of the reset function, and four hooks spliced into their caller because they hand back results in registers a call does not return.
 
-Byte patches, all from the owner's `A2-Racer-4-Fixes`: the no-CD change from part 7 (`0x004CD478`), the T key's list from part 19 of his 1.5.8 (`0x0041BE40`, with the `voiceLists` hook on `FUN_0041BDE0` for a stage without opponents: `tools/recomp/owner-fixes/README.md`), and part 9's `traffic_mass` in the form of a changed operand: the `1.0` in the two `FDIVR` at `0x00416002` and `0x0042898F` becomes a cell at `0x003F1000` that `source/host/race.js` sets to `min(1, tick * 25)`. Why: `docs/original-behavior.md`, traffic pushes.
+Byte patches from the owner's `A2-Racer-4-Fixes`: the no-CD change from part 7 (`0x004CD478`), the T key's list from part 19 of his 1.5.8 (`0x0041BE40`, with the `voiceLists` hook on `FUN_0041BDE0` for a stage without opponents: `tools/recomp/owner-fixes/README.md`), and part 9's `traffic_mass` in the form of a changed operand: the `1.0` in the two `FDIVR` at `0x00416002` and `0x0042898F` becomes a cell at `0x003F1000` that `source/host/race.js` sets to `min(1, tick * 25)`. Why: `docs/original-behavior.md`, traffic pushes. One patch is the port's own: the bound on the section log (`0x00412BF0`), for the truck that is racer 7 in tables of 7.
 
 ## Debugging
 

@@ -248,8 +248,19 @@ EXTRA_ROOTS = GUARDED + [0x00448CD0, 0x004580E0, 0x0044CF60, 0x0044CB80, 0x00451
 # she had none and the T key did nothing; Tommy had 2 of 4, James 1 of 4. The jump back is now
 # unconditional and the loop ends at its own limit of 16. The same bytes as the patch. Its second
 # half, the player's list on a stage without opponents, is the voiceLists hook, in the port's own form.
+#
+# The section log (end of FUN_004128a0), the port's own fix. It keeps the position and the damage of 7
+# racers in 20 sections each, but the truck of the official car update is racer 7: its damage landed in
+# the police radio's sample lists behind the tables, and the next police call could end the race with
+# "Value out of range". The same code with the index kept in esi leaves room for a bound: 7 * 20 and up
+# is not logged. Only a debug report reads the log. Check: tools/check-truck-log.mjs.
 TRAFFIC_SHARE = 0x003F1000
 PATCHES = [
+    (0x00412BF0,
+     bytes.fromhex('8bf0a15cba6f008d14808d0496833c85b02c5d00ff75388b0da4ba6f008b1558ba6f00890c85b02c'
+                  '5d0052b960345d00e83b4301008bc8e8d42601008b0d5cba6f008d0c898d148e890495e02e5d00'),
+     bytes.fromhex('8bf0a15cba6f008d14808d349681fe8c000000733a833cb5b02c5d00ff75308b0da4ba6f008b1558'
+                  'ba6f00890cb5b02c5d0052b960345d00e8334301008bc8e8cc2601008904b5e02e5d0090909090')),
     (0x004CD478, bytes.fromhex('6870'), bytes.fromhex('EBB6')),
     (0x0041BE40, bytes.fromhex('75EA'), bytes.fromhex('EBEA')),
     (0x00416004, bytes.fromhex('18635700'), TRAFFIC_SHARE.to_bytes(4, 'little')),

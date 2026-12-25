@@ -310,6 +310,7 @@ E0..E9 are `etappe0..9`. E9 came with the track update, and a row that lists eta
 | Stages HANDBRAKE, SIGN, PUSHING, ROAD_BLOCK, STATUS | `0x408a00`, `0x408320`, `0x408b50`; no shipped tactic | n/a | not verified | |
 | Per-type cop tactic lists | `0x4079a0`, `0x58fd68` constant -1 | n/a | not verified | |
 | FSM FOLLOW_TACTIC, BREAK_FREE, HANDBRAKE_TURN, GIVE_UP, ACT_LIKE_TRAFFIC, KILL_COP, TOTAL_LOSS | `0x413250`; GS 11 | yes (recompiled) | not verified | |
+| Radio at a chase start with the truck in front | `0x004128a0` writes the damage of racer 7 past a table of 7, into the radio's lists | fixed in the port | `tools/check-truck-log.mjs`, both editions; `check-representative.mjs --truck` | Original: `Value out of range`, the race ends. Reported 2026-12-25. Status: fixed in 1.3.4 |
 | Siren, `bluelite` | `0x423990`, `POLITIE_SIRENE`, `gen_anim.ini` | yes (recompiled) | not verified | No check asserted a pursuit, so no siren either |
 | Radio event 5 megaphone, `CMP05_00..03` | `0x41be70`; GS 19 | yes (recompiled) | not verified | |
 | Radio events 1, 2, 3, 4, 6, 7, 8 | No samples or callers; GS 19 | n/a | not verified | |

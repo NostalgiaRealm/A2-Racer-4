@@ -1,0 +1,46 @@
+{
+ "edition": "nl",
+ "etappe": 9,
+ "results": [
+  {
+   "car": 7,
+   "messages": [],
+   "error": null,
+   "tableIntact": true,
+   "ticks": 720,
+   "rowFilled": null,
+   "othersEmpty": true,
+   "ok": true
+  },
+  {
+   "car": 0,
+   "messages": [],
+   "error": null,
+   "tableIntact": true,
+   "ticks": 720,
+   "rowFilled": true,
+   "othersEmpty": true,
+   "ok": true
+  },
+  {
+   "car": 4,
+   "messages": [],
+   "error": null,
+   "tableIntact": true,
+   "ticks": 720,
+   "rowFilled": true,
+   "othersEmpty": true,
+   "ok": true
+  },
+  {
+   "car": 6,
+   "messages": [],
+   "error": null,
+   "tableIntact": true,
+   "ticks": 720,
+   "rowFilled": true,
+   "othersEmpty": true,
+   "ok": true
+  }
+ ]
+}

@@ -18,6 +18,11 @@ const opt = (name, def) => {
 };
 const out = opt('out', `evidence/representative/${EDITION}`);
 const speed = Number(opt('speed', 8));
+// --truck: the way of the 2026-12-25 crash report instead of the Tour: a new player, Quick race, De Schaduw's truck
+// (car 7) on the Country etappe (9), a police chase after nine logged sections with rising damage
+// (tools/check-truck-log.mjs), the race driven to its end (finished with
+// results, out of time or wrecked), relaunch, the player kept.
+const truck = process.argv.includes('--truck');
 const base = opt('url', 'http://127.0.0.1:4180/');
 mkdirSync(out, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'a2r4-representative-'));
@@ -129,6 +134,26 @@ async function race(page, h, label, hold = 0) {
     await page.evaluate(() => { const b = window.__bot; b.tick = b.held; });
   }
   await page.waitForTimeout(2500);
+  if (truck) {
+    await page.waitForFunction(() => window.__race.clock.seconds > 20, null, { timeout: 120000 });
+    await page.evaluate(() => {
+      const { m } = window.__race;
+      const at = window.__at;
+      const i32 = (a) => m.i32[a >> 2];
+      const player = i32(at(0x006fba58)), done = at(0x006fbab4);
+      const length = i32(at(0x00715f04)) * i32(at(0x006fb8fc));
+      const damage = m.call(at(0x00426f60), [player], at(0x005d3460)) + 0xc;
+      const was = [i32(done), i32(damage)];
+      m.u8.fill(0xff, at(0x005d2cb0), at(0x005d3110)); // nobody was here yet: the truck in front
+      for (let s = 0; s < 9; s++) {
+        m.i32[done >> 2] = Math.ceil(((s + 0.5) * length) / 20);
+        m.i32[damage >> 2] = 60 + 13 * s;
+        m.call(at(0x004128a0));
+      }
+      [m.i32[done >> 2], m.i32[damage >> 2]] = was;
+      m.call(at(0x0041be70), [1, player, -1], at(0x005d3118));
+    });
+  }
   await h.shot(`${label}-race`);
   const t0 = Date.now();
   let shown = Date.now();
@@ -151,8 +176,10 @@ async function race(page, h, label, hold = 0) {
   }
   const ini = await page.evaluate(() => {
     const g = (k) => window.__app.vfs.parsedIni('game.ini').get('PLAYER', k);
-    return { finished: g('FINISHED'), position: g('POSITION'), money: g('MONEY'), time: g('TRACKTIME') };
+    return { finished: g('FINISHED'), position: g('POSITION'), money: g('MONEY'), time: g('TRACKTIME'), outOfTime: g('Out_Of_Time'), wrecked: g('Total_Loss') };
   });
+  // Out of time or wrecked: a Quick race goes straight back to the choice.
+  if (truck && ini.finished !== '1') return { outcome: await h.waitForm('TfrmQuickRace', 60000), rank: null, ini, seconds: Math.round((Date.now() - t0) / 1000) };
   let f = await h.waitForm(['TfrmResults', 'TfrmHighScoreDlg', 'TfrmLoseChase', 'TfrmLoseNormal', 'TfrmQualify', 'TfrmWinNormal', 'TfrmTrack'], 60000);
   if (f === 'TfrmHighScoreDlg') {
     await page.keyboard.press('Enter');
@@ -206,6 +233,39 @@ async function toRace(page, h, label) {
   await h.waitForm('TfrmMainScreen');
   await page.waitForTimeout(800);
   await h.shot('02-main');
+  if (truck) {
+    await h.click('optQuickRace');
+    await h.click('btnNext');
+    await h.waitForm('TfrmDifficulty');
+    await h.click('btnNext');
+    await h.waitForm('TfrmQuickRace');
+    const chosen = () => page.evaluate(() => {
+      const p = window.__app.data.player;
+      return { track: p.qrTrack.indexInGame, car: p.qrChar.indexInGame };
+    });
+    for (let k = 0; k < 12 && (await chosen()).track !== 9; k++) await h.click('btnNextTrack');
+    for (let k = 0; k < 12 && (await chosen()).car !== 7; k++) await h.click('btnNextChar');
+    const choice = await chosen();
+    await h.shot('02-truck-country');
+    await h.click('btnNext');
+    await page.waitForTimeout(600);
+    if (/^TfrmStartInfo/i.test(await h.form())) await h.click('btnOk1').catch(() => h.click('btnOk'));
+    const r = await race(page, h, '02-truck');
+    record('the truck on the Country etappe: a chase in the lead, the race goes on to a real ending and back to the choice', choice.track === 9 && choice.car === 7 && (r.ini.finished === '1' ? r.rank !== null : r.ini.outOfTime === '1' || r.ini.wrecked === '1') && r.outcome === 'TfrmQuickRace', { choice, ...r });
+    const kept = await h.player();
+    await context.close();
+    const again = await open();
+    const h2 = helpers(again.page);
+    await again.page.goto(`${base}?edition=${EDITION}`);
+    await h2.waitForm('TfrmIntro');
+    await again.page.keyboard.press('Enter');
+    const after = await h2.waitForm(['TfrmMainScreen', 'TfrmPlayer', 'TfrmNewPlayer']);
+    await again.page.waitForTimeout(1000);
+    const reloaded = await h2.player();
+    record('relaunch: the saved player comes back', after !== 'TfrmNewPlayer' && JSON.stringify(reloaded) === JSON.stringify(kept), { after, kept, reloaded });
+    await again.context.close();
+    finish();
+  }
   // Quick race on Amsterdam: step through the track list until etappe 0.
   await h.click('optQuickRace');
   await h.click('btnNext');
@@ -288,9 +348,12 @@ async function toRace(page, h, label) {
   }
   await second.context.close();
 }
-record('no page errors, console errors or failed requests', errors.filter((e) => !/Failed to load resource/.test(e) || /\b[45]\d\d\b/.test(e)).length === 0, errors.slice(0, 10));
-rmSync(profile, { recursive: true, force: true });
-writeFileSync(join(out, 'summary.json'), JSON.stringify({ edition: EDITION, speed, results }, null, 1));
-const failed = Object.values(results).filter((r) => !r.ok).length;
-console.log(`${Object.keys(results).length - failed} of ${Object.keys(results).length} checks passed`);
-process.exit(failed ? 1 : 0);
+function finish() {
+  record('no page errors, console errors or failed requests', errors.filter((e) => !/Failed to load resource/.test(e) || /\b[45]\d\d\b/.test(e)).length === 0, errors.slice(0, 10));
+  rmSync(profile, { recursive: true, force: true });
+  writeFileSync(join(out, 'summary.json'), JSON.stringify({ edition: EDITION, speed, results }, null, 1));
+  const failed = Object.values(results).filter((r) => !r.ok).length;
+  console.log(`${Object.keys(results).length - failed} of ${Object.keys(results).length} checks passed`);
+  process.exit(failed ? 1 : 0);
+}
+finish();

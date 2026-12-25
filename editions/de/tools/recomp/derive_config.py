@@ -98,7 +98,20 @@ tkey['host'] = {k: dict(zip(('addr', 'match'), ('0x%08X' % r[0], r[1]))) | {'a2'
                     ('newList', 0x0041C660, 1), ('addSample', 0x0041B9D0, 1), ('keys', 0x0044EA60, 1),
                     ('radio', 0x005D3118, 0), ('playerCar', 0x006FBA5C, 0), ('nrOpponents', 0x005D2AB0, 0),
                     ('raceRunning', 0x006FB8C0, 0), ('soundTypes', 0x006FBB70, 0)]]}
-cfg['patches'] = [nocd, tkey]
+# The section log (A2 0x00412BF0, end of FUN_004128a0): a bound of 7 * 20 for racer 7, the truck. The same code as
+# the Dutch patch in tools/recomp/replacements.py, with this build's operands taken from its own bytes.
+log = code(0x00412BF0, "the port's own fix: the section log has 7 racers and the truck of the car update is racer 7; 7 * 20 and up is not logged")
+b = int(log['addr'], 16)
+old = rd(b, 79)
+MASKED = 'a1........8d14808d0496833c85........ff75388b0d........8b15........890c85........52b9........e8........8bc8e8........8b0d........8d0c898d148e890495........'
+if old[:2] != bytes.fromhex('8bf0') or any(m != '..' and int(m, 16) != v for m, v in zip([MASKED[i:i + 2] for i in range(0, len(MASKED), 2)], old[2:])):
+    raise SystemExit('section log differs: %s' % old.hex())
+moved = lambda at: (int.from_bytes(old[at + 1:at + 5], 'little') - 8).to_bytes(4, 'little')  # the calls sit 8 bytes later
+new = (old[:10] + bytes.fromhex('8d3496' '81fe8c000000' '733a' '833cb5') + old[16:20] + bytes.fromhex('ff7530') + old[23:35]
+       + bytes.fromhex('890cb5') + old[38:42] + old[42:48] + b'\xe8' + moved(48) + b'\x8b\xc8\xe8' + moved(55)
+       + bytes.fromhex('8904b5') + old[75:79] + b'\x90' * 4)
+log.update(original=old.hex(), replacement=new.hex())
+cfg['patches'] = [nocd, tkey, log]
 out = os.path.join(HERE, 'config', 'autobahn-1.01-de.json')
 json.dump(cfg, open(out, 'w'), indent=1)
 print('wrote', out, len(cfg['functions']), 'functions', len(cfg['guarded']), 'guarded', len(cfg['extra_roots']), 'roots, no-CD', nocd['addr'], nocd['replacement'])

@@ -528,6 +528,41 @@ The live 1.3.2 folder with its file times, served by the stand-in for the live N
 
 The same steps on <https://games.nostalgiarealm.com/a2racer4/> (`evidence/upgrade/live-1.3.3/`). The profiles were made on live 1.3.2 (`main.js` `281b73b5…`); the deploy (09:50 CET) uploaded the four files the staging switch had listed; the live `main.js` is `6f359c2e…`, the staging build's. Open tab 7 of 7, returning player 9 of 9, clean profile 5 of 5. Then Help in the returning profile: Hunny and her text, no `404`. `tools/check-help.mjs` on the live site: 12 of 12. Afterwards `/autobahnraser3/` still answered `301`, `/kao/` and `/redcatsuperkarts/` `200`. The live server's log was not read.
 
+### The truck's crash, 2026-12-25
+
+Reported by a player: a Quick race with De Schaduw's truck (car 7) on the Country etappe (9) stopped "out of the blue". The owner remembers the same on Windows 10 with the original, same car and track. The text of the error is not known.
+
+**Confirmed.** `FUN_004128a0` writes the player's position and damage per twentieth of the race into `0x005d2cb0` and `0x005d2ee0`, 7 rows of 20, with the car number as the row and no bound (`0x00412bf0`). Row 7 of the second table is `0x005d3110` to `0x005d315f`: the flag that pauses the opponents' thinking and lists 0 to 4 of the cop radio at `0x005d3118`. The write happens when the truck reaches a section before racer 0. In 44 bot races with the truck the radio's memory was overwritten 61 times. A chase of the player (`0x0040d6f0`) then sends radio event 1, which picks from those lists.
+
+| Check | Before the fix | After |
+|---|---|---|
+| `tools/check-truck-log.mjs`, each edition: nine sections logged with damage 60, 73, 86..., then a chase | `Value out of range`, `csslist.cpp` line 147, the race ends (`evidence/truck-log/` holds the runs after the fix) | The memory behind the log unchanged, 720 ticks on after four police calls. Cars 0, 4 and 6 as before |
+| Sweep: 5 stages of the log, 3 start damages, 5 rises, chase or roadblock | 12 of 150 end the race | 0 of 150 |
+| `tools/check-representative.mjs --truck`, each edition, headless Chromium | not run | 4 of 4: the chase, the race on to its end (the bot ran out of time and wrecked the truck), relaunch with the player kept |
+| Four whole bot races with the truck to the finish, invulnerable, no countdown, Node | finished | finished, the same times |
+
+**Inferred.** That the report is this crash: same car, same symptom, and it explains the etappe, whose three police cars start a chase at any speed. On Windows a damage value used as a pointer is an access violation; the port's memory can be read there, so the port stops less often than the original would.
+
+**Not reached.** The crash in a whole race driven by the bot, about 110 with real damage: it seldom keeps the truck in front.
+
+### Release 1.3.4, 2026-12-25
+
+The truck's crash (above). Local server on port 4377, both editions unless noted, several checks at once.
+
+| Check | Result |
+|---|---|
+| `npm run test:headless`, `tools/check-race-ui.mjs`, `tools/check-edition-chooser.mjs`, `tools/check-help.mjs`, `tools/check-radio-lines.mjs`, `tools/check-voices.mjs --car 7 --etappe 9` | 300 ticks each; 78 of 78 in each edition; 10 of 10; 12 of 12; all passed; lists 5, 4, 4, 6, 3 |
+| `tools/check-representative.mjs` | 9 of 9 in each edition |
+| Smoke of all etappes, headless Chromium | 20 of 20 |
+| `tools/check-engines.mjs` | 8 of 8 |
+| `tools/check-android.mjs`, emulator, Android 16 | 9 of 9 (`evidence/android/1.3.4/`) |
+| `tools/check-rate-limit.mjs`, 60 requests per 10 s | Dutch 31 refused, German 58 refused; no page errors. The first Dutch run failed on its own port, taken by the German one beside it |
+| `tools/benchmark.mjs --gpu`, slow-phone profile, Amsterdam by the bot, 40 s | 60 FPS mean, worst second 60, frame max 16.8 ms in each; tick mean 9.48 and 9.40 ms; JS heap 7.5 and 7.7 MB (`evidence/performance/1.3.4-slowphone-*.json`) |
+
+### Website update 1.3.3 → 1.3.4 (staging), 2026-12-25
+
+The 1.3.3 build, whose `main.js` is the live one, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.3.4/`). The switch with the deploy's rsync options changed `src/main.js`, both `spel.wasm` files and `editions/de/game/spel.meta.json`. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; clean profile 5 of 5; new validators on the same bytes 2 of 2. Server log: 2,379 requests, 309 exact `206`, no `If-Range`, no `404`.
+
 ### Live site
 
 Run on 2026-11-01 from this machine against <https://games.nostalgiarealm.com/a2racer4/>, on the build of tag `v1.0.0`. The server's files have the same tree hash as `dist/`. This covers the server and the build, from a desktop browser on the server's own network. It does not say how fast the game loads for a player elsewhere.

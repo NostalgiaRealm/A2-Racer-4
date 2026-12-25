@@ -470,6 +470,14 @@
      "a2": "0x006FBB70"
     }
    }
+  },
+  {
+   "addr": "0x00412CC0",
+   "a2": "0x00412BF0",
+   "match": "instruction 257 of 004128a0->00412970 (exact)",
+   "note": "the port's own fix: the section log has 7 racers and the truck of the car update is racer 7; 7 * 20 and up is not logged",
+   "original": "8bf0a10c6875008d14808d0496833c8560da6200ff75388b0d546875008b1508687500890c8560da620052b910e26200e87b4301008bc8e8142701008b0d0c6875008d0c898d148e89049590dc6200",
+   "replacement": "8bf0a10c6875008d14808d349681fe8c000000733a833cb560da6200ff75308b0d546875008b1508687500890cb560da620052b910e26200e8734301008bc8e80c2701008904b590dc620090909090"
   }
  ]
 }

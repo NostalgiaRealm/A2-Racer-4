@@ -40,7 +40,7 @@
  "touch: wheel down brakes, then reverses": {
   "ok": true,
   "detail": {
-   "fastestBackward": -15.140974998474121,
+   "fastestBackward": -27.185909271240234,
    "brake": 100
   }
  },
@@ -49,7 +49,7 @@
   "detail": {
    "stamp": [
     0,
-    17200
+    17133
    ]
   }
  },
@@ -91,8 +91,8 @@
   "ok": true,
   "detail": {
    "clock": [
-    20.01666666666681,
-    20.01666666666681
+    20.000000000000146,
+    20.000000000000146
    ],
    "audio": "suspended"
   }
@@ -108,7 +108,7 @@
   "ok": true,
   "detail": {
    "hidden": 0,
-   "after": 0.4999999999999716
+   "after": 0.48333333333330586
   }
  },
  "settings: gear works with a second finger, and the panel releases the wheel": {
@@ -490,19 +490,19 @@
   "ok": true,
   "detail": {
    "trackTime": [
-    466,
-    466
+    433,
+    433
    ],
    "clock": [
-    14.150000000000281,
-    15.166666666666998
+    14.116666666666946,
+    15.116666666666996
    ]
   }
  },
  "pause: the picture stays still": {
   "ok": true,
   "detail": {
-   "frames": 98,
+   "frames": 100,
    "distinct": [
     1
    ]
@@ -522,8 +522,8 @@
   "detail": {
    "pause": 0,
    "trackTime": [
-    466,
-    932
+    433,
+    899
    ]
   }
  },
@@ -736,7 +736,7 @@
  "gamepad: right trigger is gas, small stick stays in the deadzone": {
   "ok": true,
   "detail": {
-   "speed": 17.36205291748047,
+   "speed": 17.323713302612305,
    "steer": 0
   }
  },
@@ -774,7 +774,7 @@
   "detail": {
    "stamp": [
     0,
-    11500
+    11516
    ]
   }
  },

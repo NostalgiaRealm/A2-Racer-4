@@ -254,6 +254,8 @@ EXTRA_ROOTS = GUARDED + [int(r['addr'], 16) for r in CONFIG['extra_roots']]
 # rcs.img numbers them as the Dutch one does: Barbarally's are 03 to 05, so she had none and the T key did nothing;
 # Tommy had 2 of 4, James 1 of 4. The jump back is now unconditional and the loop ends at its own limit of 16. Its
 # second half, the player's list on a stage without opponents, is the voiceLists hook, in the port's own form.
+#
+# The section log's bound for the truck (0x00412CC0 here), the port's own fix: tools/recomp/replacements.py.
 TRAFFIC_SHARE = 0x003F1000
 PATCHES = [(int(p['addr'], 16), bytes.fromhex(p['original']), bytes.fromhex(p['replacement'])) for p in CONFIG['patches']]
 
