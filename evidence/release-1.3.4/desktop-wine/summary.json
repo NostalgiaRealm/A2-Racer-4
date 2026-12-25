@@ -1,0 +1,37 @@
+{
+ "package": "/home/rick/Documents/Rebuilds/A2 Racer 4/release/win-unpacked",
+ "environment": "Wine 11.23 Staging on the Fedora host, fresh prefix, private Xvfb. Not Windows.",
+ "results": {
+  "chooser in the Windows package": {
+   "ok": true,
+   "d": {
+    "url": "a2racer4://game/"
+   }
+  },
+  "Dutch edition to its menu": {
+   "ok": true,
+   "d": {
+    "form": "TfrmIntro"
+   }
+  },
+  "German edition to its menu": {
+   "ok": true,
+   "d": {
+    "form": "TfrmIntro"
+   }
+  },
+  "German race on Amsterdam under Wine: bot drives, sound": {
+   "ok": true,
+   "d": {
+    "chunk": 127,
+    "speed": 25,
+    "audio": "running",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6700 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+   }
+  },
+  "no page or console errors": {
+   "ok": true,
+   "d": []
+  }
+ }
+}

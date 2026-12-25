@@ -559,9 +559,17 @@ The truck's crash (above). Local server on port 4377, both editions unless noted
 | `tools/check-rate-limit.mjs`, 60 requests per 10 s | Dutch 31 refused, German 58 refused; no page errors. The first Dutch run failed on its own port, taken by the German one beside it |
 | `tools/benchmark.mjs --gpu`, slow-phone profile, Amsterdam by the bot, 40 s | 60 FPS mean, worst second 60, frame max 16.8 ms in each; tick mean 9.48 and 9.40 ms; JS heap 7.5 and 7.7 MB (`evidence/performance/1.3.4-slowphone-*.json`) |
 
+Packages: Linux and Windows built here from the release commit. `tools/check-desktop.mjs` on the Linux package under a private Xvfb: each edition's chooser, menu and a race on Amsterdam, 0 errors. The Windows package under Wine, a fresh prefix: 5 of 5, 0 errors (`evidence/release-1.3.4/`). Published 2026-12-25 with `tools/publish-release.sh 1.3.4`, without waiting for the macOS packages: 9 files on GitHub and GitLab, downloaded without signing in and matching, tag `v1.3.4` at `84939fd881f3` on both hosts. The macOS packages come from workflow run 51796705431 and are added afterwards with `SHA256SUMS-macos.txt`.
+
+A fresh clone of tag `v1.3.4` from GitHub (`--depth 1`), `npm ci`, `npm run build`: 1,213 files, every one with the hash of the deployed `dist/`. No desktop package was built from the clone.
+
 ### Website update 1.3.3 → 1.3.4 (staging), 2026-12-25
 
 The 1.3.3 build, whose `main.js` is the live one, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.3.4/`). The switch with the deploy's rsync options changed `src/main.js`, both `spel.wasm` files and `editions/de/game/spel.meta.json`. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; clean profile 5 of 5; new validators on the same bytes 2 of 2. Server log: 2,379 requests, 309 exact `206`, no `If-Range`, no `404`.
+
+### Website update 1.3.3 → 1.3.4, live switch, 2026-12-25
+
+The same steps on <https://games.nostalgiarealm.com/a2racer4/> (`evidence/upgrade/live-1.3.4/`). The profiles were made on live 1.3.3 (`main.js` `6f359c2e…`); the deploy (15:04 CET) uploaded the four files the staging switch had listed; the live `main.js` is `7de9c606…`, the staging build's. Open tab 7 of 7, returning player 9 of 9, clean profile 5 of 5. Afterwards `/autobahnraser3/` still answered `301`, `/kao/` and `/redcatsuperkarts/` `200`. The live server's log was not read.
 
 ### Live site
 
