@@ -382,7 +382,7 @@ function loadImage(img, src, failed = () => {
   const waitForIt = async () => {
     img.onerror = failed;
     try {
-      img.src = URL.createObjectURL(await (await fetchOk(src)).blob());
+      img.src = URL.createObjectURL(await fetchWith(src, void 0, (r) => r.blob()));
     } catch {
       failed();
     }
@@ -394,7 +394,7 @@ function loadImage(img, src, failed = () => {
   img.onerror = waitForIt;
   img.src = src;
 }
-var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep, SHORT, fetchOk, fetchBytes, fetchJson, fetchWasm, askAgain;
+var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep, SHORT, announced, fetchBytes, fetchJson, fetchWasm, askAgain;
 var init_fetch_retry = __esm({
   "source/fetch-retry.js"() {
     BUSY = /* @__PURE__ */ new Set([429, 503]);
@@ -414,10 +414,11 @@ var init_fetch_retry = __esm({
       setTimeout(resolve, ms);
     });
     SHORT = /* @__PURE__ */ Symbol("short");
-    fetchOk = (url2, options, how) => fetchWith(url2, options, (r) => r, how);
+    announced = (r) => r.headers.get("Content-Encoding") ? 0 : Number(r.headers.get("Content-Length"));
     fetchBytes = (url2, options, { size, ...how } = {}) => fetchWith(url2, options, async (r) => {
       const bytes = new Uint8Array(await r.arrayBuffer());
-      if (size === void 0 || bytes.length === size) return bytes;
+      if (size === void 0) return bytes.length < announced(r) ? SHORT : bytes;
+      if (bytes.length === size) return bytes;
       if (bytes.length < size) return SHORT;
       throw new Error(`${url2}: ${bytes.length} bytes instead of ${size}`);
     }, how);
@@ -431,9 +432,9 @@ var init_fetch_retry = __esm({
       }
     }, how);
     fetchWasm = (url2, options, how) => fetchWith(url2, options, async (r) => {
+      const bytes = await r.arrayBuffer();
       try {
-        if (WebAssembly.compileStreaming && r.headers.get("Content-Type") === "application/wasm") return await WebAssembly.compileStreaming(r);
-        return await WebAssembly.compile(await r.arrayBuffer());
+        return await WebAssembly.compile(bytes);
       } catch (e) {
         if (e instanceof WebAssembly.CompileError) return SHORT;
         throw e;
@@ -35525,8 +35526,7 @@ var init_sound = __esm({
           p = (async () => {
             const c = this.getContext();
             if (!c) return null;
-            const r = await fetchOk(assetUrl(base + key + ".wav"));
-            const data = await r.arrayBuffer();
+            const data = (await fetchBytes(assetUrl(base + key + ".wav"))).buffer;
             const bytes = data.byteLength;
             const audio = await c.decodeAudioData(data);
             return { audio, bytes };
@@ -36940,7 +36940,7 @@ function balloonOutline(W, H) {
   ];
 }
 function loadHelp(rt) {
-  helpFile ||= fetchOk(assetUrl(rt.assets.base + "menu-help.json")).then((r) => r.json()).catch((e) => {
+  helpFile ||= fetchJson(assetUrl(rt.assets.base + "menu-help.json")).catch((e) => {
     helpFile = null;
     throw e;
   });
