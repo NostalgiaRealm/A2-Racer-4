@@ -352,3 +352,11 @@ Plainly: these have had no check. Implemented does not mean they work.
 - **Pictures.** With a 3D card, against the original: three frames on Amsterdam at 640x480 from reference-wine, by eye and by mean colour, not a pixel comparison. Against the owner's patched game: the first race frame by eye, and the port's window shape for it is not recorded. Traffic, cops, damage, pickups and other tracks were never looked at against the original. The only pictures of the original menu are the intro and the CD dialog from the Wine runs; forms were judged by themselves.
 - **Save compatibility.** No original `SaveGame*.RCR` exists to test against. Switching, deleting and Annuleren-restoring players did not run in a listed check.
 - **Windows, period hardware, real vsync.** The original ran under Wine with software rendering and, on the 8-bit path only, on an emulated Windows 98 machine, where only its screen was read and its rate was not measured. So what a real machine of the period showed, and what its `Flip` gave, is not established.
+
+## Downloads that end early (26 December 2026)
+
+- Symptom: A download that ended early (a 200 or 206 with too few bytes, or a broken connection) was not asked for again by itself. The port stopped with an error, asked the player or used the short data. Servers that limit requests cause this: Chromium joins a cached piece with a refused one and reports no error.
+- Correction: Too few bytes now count as a refusal: all downloads wait 1, 2, 4, 8, 16 and 30 seconds (or as long as Retry-After asks) and the file is asked for again, past the browser's cache. The player is asked only after the last attempt. Synchronous reads add `retry=...` to the address, because they cannot pass the cache in every browser.
+- Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
+- In the game: A race with every fifth data answer cut in half, local server, Chromium: Dutch edition 54 answers cut, German edition 86. Both races started and kept running, and the archive parts matched the files.
+- Not released yet.

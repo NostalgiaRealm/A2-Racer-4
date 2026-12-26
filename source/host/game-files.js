@@ -3,7 +3,7 @@
 // race downloads only what it reads. The game reads synchronously, so everything it needs
 // must be in memory before it boots; a member missing from the lists falls back to one
 // synchronous request.
-import { fetchOk, syncGet } from '../fetch-retry.js';
+import { fetchBytes, fetchJson, fetchWith, SHORT, syncGet } from '../fetch-retry.js';
 import { assetUrl, archiveLayout } from '../edition.js';
 
 const url = (name) => assetUrl('game/' + name);
@@ -19,7 +19,7 @@ function syncRange(url, start, length) {
     request.setRequestHeader('Range', `bytes=${start}-${start + length - 1}`);
     // Past the browser's HTTP cache, as fetchRange below.
     request.setRequestHeader('Cache-Control', 'no-cache');
-  });
+  }, (request) => request.responseText.length >= (request.status === 206 ? length : start + length));
   const s = x.responseText;
   // The server ignored the range: use the part we asked for.
   const from = x.status === 206 ? 0 : start;
@@ -35,11 +35,13 @@ function syncRange(url, start, length) {
  * no-cache, so the cache only revalidated these parts anyway. docs/parity/host.md.
  */
 async function fetchRange(url, start, length, how) {
-  const r = await fetchOk(url, { cache: 'no-store', headers: { Range: `bytes=${start}-${start + length - 1}` } }, how);
-  if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
-  // The server ignored the range: use the part we asked for.
-  const all = new Uint8Array(await r.arrayBuffer());
-  return all.subarray(start, start + length);
+  return fetchWith(url, { cache: 'no-store', headers: { Range: `bytes=${start}-${start + length - 1}` } }, async (r) => {
+    const all = new Uint8Array(await r.arrayBuffer());
+    // The server ignored the range: use the part we asked for.
+    const part = r.status === 206 ? all : all.subarray(start, start + length);
+    if (part.length > length) throw new Error(`${url}: ${part.length} bytes for a range of ${length}`);
+    return part.length < length ? SHORT : part;
+  }, how);
 }
 
 /**
@@ -189,15 +191,14 @@ export class GameFiles {
 
   /** Loads the INI files and everything else small and shared. */
   async loadBase(progress) {
-    this.list = await (await fetchOk(url('files.json'))).json();
+    this.list = await fetchJson(url('files.json'));
     const eager = this.list.filter((f) => !/^etappe\d\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
     let done = 0;
     const queue = [...eager];
     await Promise.all(Array.from({ length: 12 }, async () => {
       while (queue.length) {
         const f = queue.shift();
-        const r = await fetchOk(url(f.name));
-        this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
+        this.vfs.add(f.name, await fetchBytes(url(f.name), undefined, { size: f.size }));
         progress(++done, eager.length);
       }
     }));
@@ -213,7 +214,7 @@ export class GameFiles {
       }
     }
     try {
-      this.lists = await (await fetchOk(url('race-files.json'))).json();
+      this.lists = await fetchJson(url('race-files.json'));
     } catch {
       this.lists = null;
     }
@@ -237,8 +238,7 @@ export class GameFiles {
       if (progress) progress(done, total);
     };
     const jobs = want.map(async (f) => {
-      const r = await fetchOk(url(f.name));
-      this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
+      this.vfs.add(f.name, await fetchBytes(url(f.name), undefined, { size: f.size }));
       tick(f.size);
     });
     const ranges = [];

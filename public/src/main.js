@@ -58,9 +58,9 @@ function choose(id) {
   } catch {
   }
 }
-async function prepare(fetchJson) {
+async function prepare(fetchJson2) {
   if (edition.id === "nl") return;
-  const map = await fetchJson("editions/de/assets.json");
+  const map = await fetchJson2("editions/de/assets.json");
   assetMap = map.files;
   edition.layouts = map.archives;
 }
@@ -318,40 +318,62 @@ async function send(url2, options) {
   try {
     for (let left = resumeAt - Date.now(); left > 0; left = resumeAt - Date.now()) await sleep(left);
     const at2 = Date.now();
-    return { at: at2, r: await fetch(url2, options) };
+    try {
+      return { at: at2, r: await fetch(url2, options) };
+    } catch (e) {
+      if (!(e instanceof TypeError)) throw e;
+      return { at: at2 };
+    }
   } finally {
     running--;
     const next = queue.shift();
     if (next) next();
   }
 }
-async function fetchOk(url2, options, { quiet = false } = {}) {
+async function fetchWith(url2, options, read, { quiet = false } = {}) {
+  let ask = options;
   for (let tries = 1; ; tries++) {
-    const { at: at2, r } = await send(url2, options);
-    if (r.ok) {
-      rounds = 0;
-      return r;
-    }
-    if (!BUSY.has(r.status)) throw new Error(`${url2}: HTTP ${r.status}`);
+    const { at: at2, r } = await send(url2, ask);
+    let why = r ? `HTTP ${r.status}` : "no connection";
+    if (r && r.ok) {
+      let body = SHORT;
+      try {
+        body = await read(r);
+      } catch (e) {
+        if (!(e instanceof TypeError) && (e?.name !== "AbortError" || options?.signal?.aborted)) throw e;
+      }
+      if (body !== SHORT) {
+        rounds = 0;
+        return body;
+      }
+      why = "incomplete download";
+    } else if (r && !BUSY.has(r.status)) throw new Error(`${url2}: ${why}`);
+    if (!r || r.ok) ask = { ...options, cache: options?.cache === "no-store" ? "no-store" : "reload" };
     limited = true;
     if (at2 >= resumeAt) {
-      const ms = waitTime(r.headers.get("Retry-After"), rounds++, MAX_WAIT_MS);
+      const ms = waitTime(r && r.headers.get("Retry-After"), rounds++, MAX_WAIT_MS);
       resumeAt = Date.now() + ms;
       if (!quiet && busyNotice && rounds < ROUNDS) busyNotice(ms);
     }
-    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url2}: HTTP ${r.status}`);
+    if (rounds >= ROUNDS || tries >= TRIES) throw new Error(`${url2}: ${why}`);
   }
 }
-function syncGet(url2, prepare2) {
+function syncGet(url2, prepare2, complete = () => true) {
   for (let attempt = 0; ; attempt++) {
     const x = new XMLHttpRequest();
-    x.open("GET", url2, false);
+    x.open("GET", attempt ? askAgain(url2) : url2, false);
     prepare2(x);
-    x.send();
-    if (x.status < 400) return x;
-    if (!BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url2}: HTTP ${x.status}`);
+    let sent = true;
+    try {
+      x.send();
+    } catch {
+      sent = false;
+    }
+    if (sent && x.status < 400 && complete(x)) return x;
+    const refusal = sent && x.status >= 400;
+    if (refusal && !BUSY.has(x.status) || attempt + 1 >= SYNC_TRIES) throw new Error(`${url2}: ${refusal ? `HTTP ${x.status}` : "incomplete download"}`);
     limited = true;
-    const until = performance.now() + waitTime(x.getResponseHeader("Retry-After"), attempt, SYNC_MAX_WAIT_MS);
+    const until = performance.now() + waitTime(refusal && x.getResponseHeader("Retry-After"), attempt, SYNC_MAX_WAIT_MS);
     while (performance.now() < until) ;
   }
 }
@@ -372,7 +394,7 @@ function loadImage(img, src, failed = () => {
   img.onerror = waitForIt;
   img.src = src;
 }
-var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep;
+var BUSY, ROUNDS, TRIES, BUSY_AT_ONCE, MAX_WAIT_MS, SYNC_TRIES, SYNC_MAX_WAIT_MS, resumeAt, rounds, limited, running, queue, busyNotice, sleep, SHORT, fetchOk, fetchBytes, fetchJson, fetchWasm, askAgain;
 var init_fetch_retry = __esm({
   "source/fetch-retry.js"() {
     BUSY = /* @__PURE__ */ new Set([429, 503]);
@@ -391,6 +413,33 @@ var init_fetch_retry = __esm({
     sleep = (ms) => new Promise((resolve) => {
       setTimeout(resolve, ms);
     });
+    SHORT = /* @__PURE__ */ Symbol("short");
+    fetchOk = (url2, options, how) => fetchWith(url2, options, (r) => r, how);
+    fetchBytes = (url2, options, { size, ...how } = {}) => fetchWith(url2, options, async (r) => {
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (size === void 0 || bytes.length === size) return bytes;
+      if (bytes.length < size) return SHORT;
+      throw new Error(`${url2}: ${bytes.length} bytes instead of ${size}`);
+    }, how);
+    fetchJson = (url2, options, how) => fetchWith(url2, options, async (r) => {
+      if (/text\/html/i.test(r.headers.get("Content-Type") || "")) throw new Error(`${url2}: a web page instead of the file`);
+      const text2 = await r.text();
+      try {
+        return JSON.parse(text2);
+      } catch {
+        return SHORT;
+      }
+    }, how);
+    fetchWasm = (url2, options, how) => fetchWith(url2, options, async (r) => {
+      try {
+        if (WebAssembly.compileStreaming && r.headers.get("Content-Type") === "application/wasm") return await WebAssembly.compileStreaming(r);
+        return await WebAssembly.compile(await r.arrayBuffer());
+      } catch (e) {
+        if (e instanceof WebAssembly.CompileError) return SHORT;
+        throw e;
+      }
+    }, how);
+    askAgain = (url2) => `${url2}${String(url2).includes("?") ? "&" : "?"}retry=${Date.now().toString(36)}`;
   }
 });
 
@@ -33538,16 +33587,8 @@ var init_race_runner = __esm({
         this.resultScreen = false;
       }
       async loadCode() {
-        if (!this.meta) this.meta = await (await fetchOk(edition.game + "spel.meta.json")).json();
-        if (!this.wasmModule) {
-          const r = await fetchOk(edition.game + "spel.wasm");
-          try {
-            this.wasmModule = await WebAssembly.compileStreaming(r);
-          } catch {
-            const again = r.bodyUsed ? await fetchOk(edition.game + "spel.wasm") : r;
-            this.wasmModule = await WebAssembly.compile(await again.arrayBuffer());
-          }
-        }
+        if (!this.meta) this.meta = await fetchJson(edition.game + "spel.meta.json");
+        if (!this.wasmModule) this.wasmModule = await fetchWasm(edition.game + "spel.wasm");
       }
       layout() {
         if (!this.renderer) return;
@@ -34069,7 +34110,7 @@ function syncRange(url2, start, length) {
     request.overrideMimeType("text/plain; charset=x-user-defined");
     request.setRequestHeader("Range", `bytes=${start}-${start + length - 1}`);
     request.setRequestHeader("Cache-Control", "no-cache");
-  });
+  }, (request) => request.responseText.length >= (request.status === 206 ? length : start + length));
   const s = x.responseText;
   const from = x.status === 206 ? 0 : start;
   const out = new Uint8Array(Math.max(0, Math.min(length, s.length - from)));
@@ -34077,10 +34118,12 @@ function syncRange(url2, start, length) {
   return out;
 }
 async function fetchRange(url2, start, length, how) {
-  const r = await fetchOk(url2, { cache: "no-store", headers: { Range: `bytes=${start}-${start + length - 1}` } }, how);
-  if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
-  const all = new Uint8Array(await r.arrayBuffer());
-  return all.subarray(start, start + length);
+  return fetchWith(url2, { cache: "no-store", headers: { Range: `bytes=${start}-${start + length - 1}` } }, async (r) => {
+    const all = new Uint8Array(await r.arrayBuffer());
+    const part = r.status === 206 ? all : all.subarray(start, start + length);
+    if (part.length > length) throw new Error(`${url2}: ${part.length} bytes for a range of ${length}`);
+    return part.length < length ? SHORT : part;
+  }, how);
 }
 function mergeRanges(ranges, gap = MERGE_GAP) {
   const out = [];
@@ -34211,15 +34254,14 @@ var init_game_files = __esm({
       }
       /** Loads the INI files and everything else small and shared. */
       async loadBase(progress) {
-        this.list = await (await fetchOk(url("files.json"))).json();
+        this.list = await fetchJson(url("files.json"));
         const eager = this.list.filter((f) => !/^etappe\d\./i.test(f.name) && !/^(rcs|rc)\.img$/i.test(f.name));
         let done = 0;
         const queue2 = [...eager];
         await Promise.all(Array.from({ length: 12 }, async () => {
           while (queue2.length) {
             const f = queue2.shift();
-            const r = await fetchOk(url(f.name));
-            this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
+            this.vfs.add(f.name, await fetchBytes(url(f.name), void 0, { size: f.size }));
             progress(++done, eager.length);
           }
         }));
@@ -34237,7 +34279,7 @@ var init_game_files = __esm({
           }
         }
         try {
-          this.lists = await (await fetchOk(url("race-files.json"))).json();
+          this.lists = await fetchJson(url("race-files.json"));
         } catch {
           this.lists = null;
         }
@@ -34259,8 +34301,7 @@ var init_game_files = __esm({
           if (progress) progress(done, total);
         };
         const jobs = want.map(async (f) => {
-          const r = await fetchOk(url(f.name));
-          this.vfs.add(f.name, new Uint8Array(await r.arrayBuffer()));
+          this.vfs.add(f.name, await fetchBytes(url(f.name), void 0, { size: f.size }));
           tick(f.size);
         });
         const ranges = [];
@@ -34384,7 +34425,7 @@ var init_framework = __esm({
         this.index = null;
       }
       async init() {
-        this.index = await (await fetchOk(assetUrl(this.base + "index.json"))).json();
+        this.index = await fetchJson(assetUrl(this.base + "index.json"));
       }
       has(name) {
         return Object.prototype.hasOwnProperty.call(this.index, name.toLowerCase());
@@ -40294,7 +40335,7 @@ var init_app = __esm({
         this.data = new GameData(this.vfs, { files: this.files });
         await this.data.load();
         this.menu = new MenuRuntime({ canvas: this.canvasMenu, overlay: this.overlay, assets, data: this.data, sound });
-        this.menu.forms = await (await fetchOk(assetUrl("menu/forms.json"))).json();
+        this.menu.forms = await fetchJson(assetUrl("menu/forms.json"));
         this.data.app = this;
         this.runner = new RaceRunner(this);
         this.menuPad = new GamepadInput(() => this.settings.get("deadzone"));
@@ -40537,7 +40578,7 @@ init_fetch_retry();
 async function main() {
   if (!edition.chosen) choose(await chooseEdition(document.body, storedChoice()));
   applyPage();
-  await prepare(async (url2) => (await fetchOk(url2)).json());
+  await prepare((url2) => fetchJson(url2));
   const { App: App2 } = await Promise.resolve().then(() => (init_app(), app_exports));
   const app = new App2();
   window.__app = app;

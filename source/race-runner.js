@@ -1,7 +1,7 @@
 // Runs one race on the page: loads its files, boots a fresh recompiled instance, then
 // drives the fixed simulation tick and presents frames at the browser's rate.
 import { Race } from './host/race.js';
-import { fetchOk, loadImage } from './fetch-retry.js';
+import { fetchJson, fetchWasm, loadImage } from './fetch-retry.js';
 import { GameExit } from './host/machine.js';
 import { D3DRenderer } from './render/d3d-renderer.js';
 import { HudLayout } from './host/hud-layout.js';
@@ -49,17 +49,8 @@ export class RaceRunner {
   }
 
   async loadCode() {
-    if (!this.meta) this.meta = await (await fetchOk(edition.game + 'spel.meta.json')).json();
-    if (!this.wasmModule) {
-      const r = await fetchOk(edition.game + 'spel.wasm');
-      try {
-        this.wasmModule = await WebAssembly.compileStreaming(r);
-      } catch {
-        // A server that does not send application/wasm. The body is then mostly still unread.
-        const again = r.bodyUsed ? await fetchOk(edition.game + 'spel.wasm') : r;
-        this.wasmModule = await WebAssembly.compile(await again.arrayBuffer());
-      }
-    }
+    if (!this.meta) this.meta = await fetchJson(edition.game + 'spel.meta.json');
+    if (!this.wasmModule) this.wasmModule = await fetchWasm(edition.game + 'spel.wasm');
   }
 
   layout() {

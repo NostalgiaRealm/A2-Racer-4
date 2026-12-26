@@ -9,7 +9,7 @@ import { pinRace } from './host/race-setup.js';
 import { MenuAssets, MenuRuntime } from './menu/framework.js';
 import { MenuSound } from './menu/sound.js';
 import { GameData } from './menu/data.js';
-import { fetchOk, onServerBusy } from './fetch-retry.js';
+import { fetchJson, onServerBusy } from './fetch-retry.js';
 import { Settings, fullscreenElement } from './settings.js';
 import { GamepadInput } from './input/gamepad.js';
 import * as forms from './menu/forms/index.js';
@@ -76,7 +76,7 @@ export class App {
     this.data = new GameData(this.vfs, { files: this.files });
     await this.data.load();
     this.menu = new MenuRuntime({ canvas: this.canvasMenu, overlay: this.overlay, assets, data: this.data, sound });
-    this.menu.forms = await (await fetchOk(assetUrl('menu/forms.json'))).json();
+    this.menu.forms = await fetchJson(assetUrl('menu/forms.json'));
     this.data.app = this;
     this.runner = new RaceRunner(this);
     this.menuPad = new GamepadInput(() => this.settings.get('deadzone'));

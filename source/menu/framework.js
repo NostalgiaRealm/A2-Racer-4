@@ -4,7 +4,7 @@
 // write a form.
 
 import { safeAreaInsets } from '../ui/safe-area.js';
-import { fetchOk, loadImage } from '../fetch-retry.js';
+import { fetchJson, loadImage } from '../fetch-retry.js';
 import { assetUrl } from '../edition.js';
 export const SCREEN_W = 800;
 export const SCREEN_H = 600;
@@ -25,7 +25,7 @@ export class MenuAssets {
   }
 
   async init() {
-    this.index = await (await fetchOk(assetUrl(this.base + 'index.json'))).json();
+    this.index = await fetchJson(assetUrl(this.base + 'index.json'));
   }
 
   has(name) {

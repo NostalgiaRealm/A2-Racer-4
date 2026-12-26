@@ -2,14 +2,14 @@
 // texts and file locations when they load, so they are imported only after that.
 import { edition, storedChoice, choose, prepare, applyPage, at } from './edition.js';
 import { chooseEdition } from './ui/edition-chooser.js';
-import { fetchOk } from './fetch-retry.js';
+import { fetchJson } from './fetch-retry.js';
 
 async function main() {
   // Every visit asks, as Laura's Happy Adventures does, so another edition is one click away; the
   // last choice is picked in advance. `?edition=` and Options' switch go straight in.
   if (!edition.chosen) choose(await chooseEdition(document.body, storedChoice()));
   applyPage();
-  await prepare(async (url) => (await fetchOk(url)).json());
+  await prepare((url) => fetchJson(url));
   const { App } = await import('./app.js');
   const app = new App();
   window.__app = app;
