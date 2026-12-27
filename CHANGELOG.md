@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 — 2026-12-27
+
+- **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.
+
+[Release notes](docs/releases/1.4.1.md).
+
 ## 1.4.0 — 2026-12-25
 
 The police can arrest you, if you want. [Release notes](docs/releases/1.4.0.md).

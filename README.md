@@ -4,7 +4,7 @@
 
 **Play it: <https://games.nostalgiarealm.com/a2racer4/>**
 
-Version 1.4.0. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.4.0.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4).
+Version 1.4.1. [Changelog](CHANGELOG.md), [release notes](docs/releases/1.4.1.md). Downloads: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4/-/releases). Repositories: [GitHub](https://github.com/NostalgiaRealm/A2-Racer-4), [GitLab](https://gitlab.com/Nostalgia_Realm/A2-Racer-4).
 
 A port of the Dutch racing game from 2000 to WebGL and Three.js, built from the original game files, together with its German edition, *Autobahn Raser III – Die Polizei schlägt zurück!*. The race itself is the original code: each edition's `spel.dat` is recompiled from x86 to WebAssembly, so its physics, AI, rules and HUD logic run as shipped. The menu is rewritten by hand from the original forms and code. All artwork, music, speech and text are the originals, in Dutch or in German.
 
