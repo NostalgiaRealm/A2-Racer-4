@@ -928,7 +928,7 @@ if (section('gamepad')) {
 if (section('failure')) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = watch(await context.newPage());
-  await page.route('**/game/spel.wasm', (r) => r.abort());
+  await page.route('**/game/spel*.wasm', (r) => r.abort());
   await page.goto(ed(`${base}?form=TfrmMainScreen`));
   await page.waitForFunction(() => window.__app && window.__app.menu && window.__app.menu.screen, null, { timeout: 120000 });
   // startRace goes on into the menu's flow, which waits for the player: not awaited here.

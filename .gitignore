@@ -1,6 +1,7 @@
 node_modules/
 dist/
 release/
+work/
 tools/recomp/out/
 __pycache__/
 *.pyc

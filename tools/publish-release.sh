@@ -5,9 +5,8 @@
 #   tools/publish-release.sh VERSION --gitlab         only the GitLab part, after GitHub is published
 #   tools/publish-release.sh VERSION --check-gitlab   only compare the files on GitLab
 #
-# Needs the tag pushed to both hosts, a draft GitHub release for it, and the macOS workflow
-# finished (its .dmg files are fetched from that draft). Writes SHA256SUMS.txt, uploads every
-# file to the GitHub release and publishes it with docs/releases/VERSION.md as notes, links made
+# Needs the tag pushed to both hosts and a draft GitHub release for it. Writes SHA256SUMS.txt,
+# uploads every file to the GitHub release and publishes it with docs/releases/VERSION.md as notes, links made
 # absolute. Then GitLab straight away, without waiting for the owner's mirror: the files go to the
 # generic package registry under a2-racer-4/<tag> and a release links them (an existing GitLab release
 # for the tag is kept). Every file there is downloaded without signing in and compared with SHA256SUMS.txt.
@@ -36,9 +35,7 @@ trap 'rm -rf "$work"' EXIT
 cd "$dir"
 if [ -z "$check_only" ]; then
 if [ -z "$gitlab_only" ]; then
-# A2R4_SKIP_MAC=1 publishes without waiting for the macOS workflow; its upload adds the .dmg files later.
-[ -n "${A2R4_SKIP_MAC:-}" ] || gh release download "v$version" --repo NostalgiaRealm/A2-Racer-4 --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
-ls -1 | grep -v -e '^SHA256SUMS.txt$' -e '\.blockmap$' -e '\.yml$' -e '\.zip$' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
+ls -1 | grep -v -e '^SHA256SUMS.txt$' -e '\.blockmap$' -e '\.yml$' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
 echo "$version: $(wc -l < SHA256SUMS.txt) files, $(grep -h Tree integrity-*.json | sort -u | wc -l) distinct game tree hash"
 fi
 

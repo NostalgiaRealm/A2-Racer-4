@@ -198,6 +198,12 @@ REPLACEMENTS = {
     0x0041BDE0: {'hook': 'voiceLists', 'pop': 0, 'keep_body': True},
     # The player's shadow (FUN_00443770): the host hands the renderer the car's pose it is built from.
     0x00443770: {'hook': 'playerShadow', 'pop': 0, 'keep_body': True},
+    # Vehicles on a fixed path (FUN_00415e40): the host keeps them on their line and their nose up before
+    # a climb, owner's A2-Racer-4-Fixes 1.5.10, part 21. See source/host/race.js.
+    0x00415E40: {'hook': 'pathGuide', 'pop': 0, 'keep_body': True},
+    # A body's corner against an edge (FUN_005055c0): the host turns the contact upright on flat road,
+    # owner's A2-Racer-4-Fixes 1.5.11, part 22. See source/host/race.js.
+    0x005055C0: {'hook': 'cornerOnEdge', 'pop': 20, 'keep_body': True},
     0x0051E7A0: {'hook': 'setjmpGuardA', 'pop': 0, 'keep_body': True},
     0x005251C0: {'hook': 'setjmpGuardB', 'pop': 0, 'keep_body': True},
     # WinMain: its loop must not block the browser. race.js runs the same steps per tick.

@@ -1,5 +1,5 @@
 import {createReadStream} from 'node:fs';
-import {readFile,realpath,stat} from 'node:fs/promises';
+import {readdir,readFile,realpath,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {Readable} from 'node:stream';
 import path from 'node:path';
@@ -79,11 +79,14 @@ export async function createGameProtocolHandler({root}){
 
 export async function assertGameRuntime({root}){
   const missing=[];
-  for(const name of ['index.html','src/main.js','src/style.css','game/spel.wasm','game/spel.meta.json',
+  for(const name of ['index.html','src/main.js','src/style.css',
     'assets/game/files.json','assets/game/rcs.img','assets/menu/forms.json']){
     const file=path.join(root,name);
     try{if(!(await stat(file)).isFile())missing.push(file);}catch{missing.push(file);}
   }
+  // A build names the race program by its contents: spel-<hash>.wasm.
+  const program=await readdir(path.join(root,'game')).catch(()=>[]);
+  for(const end of ['.wasm','.meta.json'])if(!program.some((name)=>name.startsWith('spel')&&name.endsWith(end)))missing.push(path.join(root,'game/spel'+end));
   if(missing.length)throw Error('Required game files are missing:\n'+missing.join('\n')+
     '\nFor a checkout, run npm ci and npm run bundle.');
 }

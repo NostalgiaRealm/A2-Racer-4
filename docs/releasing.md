@@ -19,15 +19,15 @@ Kept from the disc: `Data/`, `Handleiding/`, the read-me and help files. `tools/
 
 ## Assets
 
-No `.zip` copies: they held the same files as the installer, the `.dmg` and the source. Since 1.1.1 the Windows installer, the `.dmg` and the AppImage are the desktop downloads, and the web build comes from the source with `npm run build`. Each release uploads about 1.5 GB less per host.
+No `.zip` copies of a file that is already there. The two macOS packages are the only zips, since 1.4.2. The Windows installer, the macOS zips and the AppImage are the desktop downloads, and the web build comes from the source with `npm run build`. Each release uploads about 1.5 GB less per host.
 
 | Asset | Made by |
 |---|---|
 | AppImage, Linux `.tar.gz`, Windows installer, `integrity-*.json` | `npm run desktop:linux`, `npm run desktop:win` on Linux. Wine is on the path for the Windows resource step. Each package holds both editions; the chooser decides at the first start |
-| macOS `.dmg`, `integrity-darwin-*.json` | `.github/workflows/macos-release.yml` on an existing tag and draft release. On GitLab they are the same files |
+| macOS `-mac-arm64.zip`, `-mac-x64.zip`, `integrity-darwin-*.json` | `npm run desktop:mac-on-linux`, into `release/mac/`: the port kit's `tools/kit/dist-mac.mjs` builds, signs ad hoc and reads the signatures back (Rick, 2026-12-29: no waiting for GitHub's Macs). `.github/workflows/macos-release.yml` still makes `.dmg` files if they are ever needed |
 | `-source.tar.gz`, `CHANGELOG-*.md`, `BUILD-INFO-*.json` | `npm run release:archives` |
 | `-original-game-decompiled.tar.gz` with `.manifest.json` and `.sha256` | `npm run release:archives -- --decompile`, only in a release where `original-game-decompiled/` changed. Other releases link to the last release that has it: 1.1.1 |
-| `SHA256SUMS.txt`, and publishing on both hosts | `tools/publish-release.sh <version>`, last: it fetches the `.dmg` files from the draft, writes the sums, uploads to GitHub, publishes with the release notes, then uploads to GitLab and compares every file there |
+| `SHA256SUMS.txt`, and publishing on both hosts | `tools/publish-release.sh <version>`, last: it writes the sums, uploads to GitHub, publishes with the release notes, then uploads to GitLab and compares every file there |
 
 GitHub takes them as release assets. Right after that the script puts them into GitLab's generic package registry under `a2-racer-4/<tag>` and makes the release, linking them as `/-/releases/<tag>/downloads/<file>`. It does not wait for the owner's mirror (decided 2026-12-16); if a GitLab release for the tag already exists, the script keeps it and only compares the files. 1.1.x to 1.2.3 were uploaded the same way; 1.2.x releases the mirror copied keep their files under `github-release-assets`. Push the branch and tag to GitLab yourself (step 2).
 
@@ -35,8 +35,8 @@ GitHub takes them as release assets. Right after that the script puts them into 
 
 1. Set the version in `package.json` and `package-lock.json`. Write the section in `CHANGELOG.md` and `docs/releases/<version>.md`. Update the version line in `README.md`. If the project's state changes (a new target, paused, finished), update `.recomp.json` too: [recomp.board](https://recomp.fyi/spec) and other lists read it as the project's own word.
 2. Commit. Tag `v<version>`. Push the branch and tag to `origin` (GitHub) and `gitlab`. Same commit on both.
-3. From that commit: `npm ci`, `npm run desktop:linux`, `npm run desktop:win`, launch check, `npm run release:archives`. Move the packages into `release/<version>/`.
-4. Make a draft release on GitHub, run the macOS workflow on the tag, fetch its files into `release/<version>/`.
+3. From that commit: `npm ci`, `npm run desktop:linux`, `npm run desktop:win`, `npm run desktop:mac-on-linux` (one after another: each rebuilds `dist/`), launch check, `npm run release:archives`. Move the packages into `release/<version>/`.
+4. Make a draft release on GitHub for the tag.
 5. `tools/publish-release.sh <version>`. If only the GitLab part failed, repeat it with `--gitlab`.
 6. Check each host on its own: a fresh clone at the tag, the commit, the file list, every asset downloaded and compared with `SHA256SUMS.txt`, without being signed in.
 

@@ -48,9 +48,11 @@ export class RaceRunner {
     this.resultScreen = false;
   }
 
+  // RACE_BUILD, set by tools/bundle.mjs: a site build names the race program by its contents, since a tab
+  // left open fetches it at its first race and its code only fits the program it was built with.
   async loadCode() {
-    if (!this.meta) this.meta = await fetchJson(edition.game + 'spel.meta.json');
-    if (!this.wasmModule) this.wasmModule = await fetchWasm(edition.game + 'spel.wasm');
+    if (!this.meta) this.meta = await fetchJson(`${edition.game}spel${RACE_BUILD}.meta.json`);
+    if (!this.wasmModule) this.wasmModule = await fetchWasm(`${edition.game}spel${RACE_BUILD}.wasm`);
   }
 
   layout() {

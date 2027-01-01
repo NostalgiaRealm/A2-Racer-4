@@ -623,6 +623,43 @@ Run on 2026-11-01 from this machine against <https://games.nostalgiarealm.com/a2
 | `tools/check-flow.mjs --url` again on 2026-11-03, on 1.1.0, after `tools/deploy-website.sh` | Pass, 0 console errors or warnings. `TRACKTIME` 603433, laps 307617 and 295816, the same as locally. 1.1.1 only adds `favicon.ico` and its link, and was deployed without a check, at the owner's request: the deploy script compared the live `index.html`, `src/main.js` and `spel.wasm` with the build |
 | Other games on the host after the change | `redcatsuperkarts`, `kao`, `bookwormdutch`, `redcatspookkasteel` answer 200. Not played |
 
+### Cars on a fixed path
+
+Hook `pathGuide`, 2027-01-01, released in 1.4.2. Node, no renderer, the port's 60 ticks per second unless noted. Measured with hook `cornerOnEdge` in, except the column "First rule": the nose push of the owner's 1.5.10, measured on 2026-12-31 before that hook. The port has the rule of 1.5.11, which pushes only at a speed of 10 or more with the gas under 50.
+
+| Check | Without the hook | First rule | The port |
+|---|---|---|---|
+| `tools/check-path-cars.mjs`, etappe 8, the two ramp cars, 5 start moments each: over the top on their wheels. Both editions | 2 of 10 | 10 of 10 | 10 of 10, also at 20, 25 and 30 ticks |
+| The same, etappe 1, paths 0 and 2, 3 trigger sections, at full gas: on their wheels | 6 of 6 | 0 of 6, measured with `cornerOnEdge` in | 6 of 6 in both editions, also at 20, 25 and 30 ticks |
+| Path 5 of etappe 8, level ground: distance from the last point at the end | 25 to 32 units, before `cornerOnEdge` | 1 to 7 units | 4 to 6 units |
+| Sweep, all paths of etappes 0 to 4, 8 and 9 set off together, 10 start moments, 650 cars: never at the end of their path | 65 | 23 | 16 |
+| The same: tipped over on the path, tipped over after it | 51, 35 | 31, 68 | 21, 46 |
+| Sweep of etappe 1, 20 other start moments, tipped or never at the end: paths 0, 2, 6, 15 | 3, 0, 0, 4 | 14, 20, 20, 8 | 2, 1, 8, 2 |
+| The same, etappe 8 paths 6 and 7, tipping after the landing included | 20, 13 | 4, 11 | 3, 16 |
+| Etappe 2 path 2, of 10: it hits something 25 units past its last point | 0 | 7 | 4 |
+
+With the first rule, only the line push got 6 of 10 ramp cars over (path 6 fails 4 of 5) and only the nose push 7 of 10 (path 7 fails 3 of 5). The sweeps start the cars by hand, in the Dutch edition, not by driving into their section, so their rates are not those of a race.
+
+### Traffic on road seams
+
+Hook `cornerOnEdge`, 2027-01-01, released in 1.4.2. `tools/check-road-seams.mjs`: the player stands still at twelve start sections, traffic drives by itself. A jolt is an upright car, no other within 100 units, that loses 3.5 or more of its speed in 0.1 s. Car-seconds count cars that drive.
+
+| Etappe, ticks, seconds per start | Jolts without the hook, per 1000 car-seconds | With it | Cars that fell over, without and with |
+|---|---|---|---|
+| 7, Bodensee, 60, 120 s, the same in both editions | 29, 6.3 | 14, 2.8 | 6 of 290, 2 of 297 |
+| 7, Bodensee, 30, 120 s, the same in both editions | 58, 12.1 | 16, 3.1 | 4 of 293, 1 of 302 |
+| The other nine, 60, 60 s, Dutch | 102 | 46 | 46 of 1455, 25 of 1466 |
+
+The owner measured 7.5 and 2.7 on Bodensee under Wine at 240 FPS. Per stage the jolts went down or stayed equal; falls went up by one on etappes 5 and 9, which is within chance at these numbers. Most of what was left on Bodensee in a shorter run was at sections 65, 324 and 325, real faults in the level by the owner's notes. Processor time per tick on Bodensee with the autopilot: 0.93 and 0.97 ms with the hook, 0.99 and 1.25 without, so no measurable cost.
+
+Also run with both hooks: `npm run test:headless`, `check-truck-log`, `check-arrests` and `check-radio-lines` in both editions, `check-voices`, `check-owner-fixes`, `check-driving` and `check-traffic` for the Dutch one, and the autopilot for up to 240 s on all ten etappes in both editions: pass. `check-race-ui` in both editions, every section but `failure`: 77 of 77. `failure` times out, on the build before these hooks as well. Not run: other browsers, Android, the desktop packages, a race driven by hand.
+
+### Website update 1.4.1 → 1.4.2 (staging), 2027-01-01
+
+The live 1.4.1 folder, copied with its file times, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.4.2/`), Chromium. The switch with the deploy's rsync options changed `src/main.js` and added the four `spel-2c968d159d.*` files; the old `spel.wasm` and `spel.meta.json` stayed. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; open tab that had not raced yet (`--unraced`) 6 of 6, on the old race program; clean profile 5 of 5. Server log: 2,651 requests, 316 exact `206`, no `If-Range`, no `404`.
+
+Why the name changed: 1.4.1's code with the new `spel.wasm` stops with an error at the first race (Node), because the new program calls two hooks the old code does not have. A tab reads the program at its first race, so one opened before the update would have hit it. New validators on the same bytes were not tried again.
+
 ## Known discrepancies
 
 | Item | Against | Size | Status |

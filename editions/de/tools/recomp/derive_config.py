@@ -42,6 +42,8 @@ FUNCS_A2 = {
     'CxxThrowException': (0x005593C0, 'hook'), 'longjmp': (0x0055B100, 'hook'), 'updateClock': (0x004A6700, 'hook: frame clock'),
     'pauseBegin': (0x0044CA80, 'hook: pause and quit dialogs'), 'hudDraw': (0x00484FC0, 'hook: HUD draw'),
     'playerShadow': (0x00443770, 'hook: player shadow'), 'voiceLists': (0x0041BDE0, "hook: the radio's voice lists"),
+    'pathGuide': (0x00415E40, 'hook: vehicles on a fixed path'),
+    'cornerOnEdge': (0x005055C0, "hook: a body's corner against an edge"),
     'setjmpGuardA': (0x0051E7A0, 'hook: qhull setjmp caller'),
     'setjmpGuardB': (0x005251C0, 'hook: qhull setjmp caller'), 'WinMain': (0x00458270, 'hook: WinMain'),
     '_CIacos': (0x00558550, 'inline'), '_CIasin': (0x00559E50, 'inline'), '_CIpow': (0x00559960, 'inline'),

@@ -211,6 +211,12 @@ REPLACEMENTS = {
     F('voiceLists'): {'hook': 'voiceLists', 'pop': 0, 'keep_body': True},
     # The player's shadow (FUN_00443770): the host hands the renderer the car's pose it is built from.
     F('playerShadow'): {'hook': 'playerShadow', 'pop': 0, 'keep_body': True},
+    # Vehicles on a fixed path (FUN_00415f10, A2's FUN_00415e40): the host keeps them on their line and their nose up before
+    # a climb, owner's A2-Racer-4-Fixes 1.5.10, part 21. See source/host/race.js.
+    F('pathGuide'): {'hook': 'pathGuide', 'pop': 0, 'keep_body': True},
+    # A body's corner against an edge (FUN_00540700, A2's FUN_005055c0): the host turns the contact upright
+    # on flat road, owner's A2-Racer-4-Fixes 1.5.11, part 22. See source/host/race.js.
+    F('cornerOnEdge'): {'hook': 'cornerOnEdge', 'pop': 20, 'keep_body': True},
     F('setjmpGuardA'): {'hook': 'setjmpGuardA', 'pop': 0, 'keep_body': True},
     F('setjmpGuardB'): {'hook': 'setjmpGuardB', 'pop': 0, 'keep_body': True},
     # WinMain: its loop must not block the browser. race.js runs the same steps per tick.

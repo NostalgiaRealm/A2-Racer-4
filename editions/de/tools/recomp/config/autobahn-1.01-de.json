@@ -66,6 +66,18 @@
    "match": "function start, exact",
    "note": "hook: the radio's voice lists"
   },
+  "pathGuide": {
+   "addr": "0x00415F10",
+   "a2": "0x00415E40",
+   "match": "function start, exact",
+   "note": "hook: vehicles on a fixed path"
+  },
+  "cornerOnEdge": {
+   "addr": "0x00540700",
+   "a2": "0x005055C0",
+   "match": "function start, exact",
+   "note": "hook: a body's corner against an edge"
+  },
   "setjmpGuardA": {
    "addr": "0x00565360",
    "a2": "0x0051E7A0",

@@ -20,6 +20,14 @@ const DATA = { RUNNING: at(0x006fb89c), COP_RADIO_OBJ: at(0x005d3118), SETTINGS_
 // The radio's lists of passing remarks, CPAnn_mm.WAV: 7 of 16 bytes at +0xec of the radio object.
 const PASSING_LISTS = 0xec;
 const VOICE_LISTS = 7;
+// Vehicles on a fixed path, hook pathGuide: a climb is a point this far above the car, before which
+// the nose (forward.y) is held up to CLIMB_NOSE by a push of CLIMB_PUSH per unit of mass and height,
+// CLIMB_ARM ahead of the middle. Only at CLIMB_SPEED or faster with the gas under CLIMB_GAS: a car that
+// stands or pulls away would rear up and go over. The values of the owner's patch.
+const CLIMB = 20, CLIMB_NOSE = 0.2, CLIMB_PUSH = 40, CLIMB_ARM = 15, CLIMB_SPEED = 10, CLIMB_GAS = 50;
+const UPRIGHT = Math.fround(0.9);
+// Hook cornerOnEdge: a track triangle whose normal has at least this vertical part is ground.
+const SEAM_FLOOR = Math.fround(0.7);
 // The ring's first two samples: the counter's value at clock init (0x004581c1, after the level
 // load at 0x004581aa), and the time from init to the first tick, 8.4 ms in the reference runs of
 // the original (evidence/reference-wine/results.md). Ticks 1 to 3 then read 0.1 and tick 4 does
@@ -125,6 +133,74 @@ export class Race {
         m.call(at(0x0041c660), [16], ecx + PASSING_LISTS + car * 16);
         for (let number = 0; number < 16; number++) m.call(at(0x0041b9d0), [car, number, 1], ecx);
       }
+      return out;
+    });
+    // FUN_00415e40 pushes the cars of a road block or a ramp along their path. They drift off the line
+    // to their next point, and once they hold their speed the nose drops and catches the foot of a
+    // ramp. As path_guide does in the owner's patch 1.5.10, part 21: before those pushes, take away the
+    // speed across the line at the car's middle, and hold the nose up while the next point is a climb.
+    const bits = new DataView(new ArrayBuffer(4));
+    const push = (car, force, ahead) => m.call(at(0x004a9830), [...force, 0, 0, ahead].map((x) => {
+      bits.setFloat32(0, x);
+      return bits.getUint32(0);
+    }), car);
+    m.bindRaw('hook!pathGuide', 0, (esp, ecx, edx, eax) => {
+      const v = m.view, f32 = (a) => v.getFloat32(a, true), i32 = (a) => v.getInt32(a, true);
+      const car = i32(at(0x00715e50)) + i32(esp + 4) * 0xf0, controls = i32(esp + 8);
+      const obj = i32(at(0x0073b0d0)) + i32(car + 0x24) * 0xa9;
+      const path = at(0x00709f10) + i32(controls - 0x10) * 0x340, next = i32(controls - 0x14);
+      if (next < i32(path + 0xc) && f32(obj + 0x24) >= UPRIGHT) {
+        const point = path + 0x14 + next * 16;
+        const dx = f32(point) - f32(obj + 0x50), dz = f32(point + 8) - f32(obj + 0x58), length2 = dx * dx + dz * dz;
+        if (length2 >= 1) {
+          const speed = (axis) => [0, 1, 2].reduce((sum, k) => sum + f32(car + 0xbc + k * 4) * f32(obj + 0x10 + k * 16 + axis * 4), 0);
+          // The push routine applies a tenth of what it gets. +0xb0 is 1 / mass.
+          const share = m.f32[DATA.TRAFFIC_SHARE >> 2] / f32(car + 0xb0);
+          const across = (-10 * share * (speed(2) * dx - speed(0) * dz)) / length2;
+          const low = CLIMB_NOSE - f32(obj + 0x34);
+          const holds = f32(car + 0xc4) >= CLIMB_SPEED && f32(controls + 4) < CLIMB_GAS;
+          const lift = holds && low > 0 && f32(point + 4) - f32(obj + 0x54) >= CLIMB ? low * CLIMB_PUSH * share : 0;
+          push(car, [-dz * across, 0, dx * across], 0);
+          if (lift) {
+            push(car, [0, -lift, 0], -CLIMB_ARM);
+            push(car, [0, lift, 0], CLIMB_ARM);
+          }
+        }
+      }
+      return m.__call(at(0x00415e40), esp, eax, ecx, edx);
+    });
+    // FUN_005055c0 works out the contact of a body's corner with an edge: its direction runs from the edge
+    // to the corner. Every triangle of the track is a loose plate to the engine, so a car that slides over
+    // the seam of two triangles in one plane runs into an edge that is not there, and can go over. As
+    // seam_normal does in the owner's patch 1.5.11, part 22: for an edge of a fixed body, when its triangle
+    // is ground and the corner is not under it, take the direction straight into that triangle.
+    m.bindRaw('hook!cornerOnEdge', 20, (esp, ecx, edx, eax) => {
+      const v = m.view, f32 = (a) => v.getFloat32(a, true), u32 = (a) => v.getUint32(a, true);
+      const edge = u32(esp + 8), frame = u32(esp + 12), result = u32(esp + 16);
+      const out = m.__call(at(0x005055c0), esp, eax, ecx, edx);
+      // The kinds of the two parts, 0 a corner and 1 an edge, and whether the second body can move.
+      if (m.u8[ecx + 0x16] !== 0 || m.u8[ecx + 0x2a] !== 1 || !(m.u8[u32(u32(ecx + 0x24) + 0xa4)] & 0x0c)) return out;
+      const saved = m.esp, corner = (saved - 96) & ~7;
+      m.esp = corner;
+      const [p, q, r] = [4, 8, 12].map((k) => {
+        m.call(at(0x0050a110), [(edge & ~15) + k, frame, corner]);
+        return [0, 8, 16].map((o) => v.getFloat64(corner + o, true));
+      });
+      m.esp = saved;
+      const a = q.map((x, k) => x - p[k]), b = r.map((x, k) => x - p[k]);
+      const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const length = Math.hypot(...n);
+      if (!(Math.abs(n[1]) >= SEAM_FLOOR * length) || length === 0) return out;
+      // The engine's y axis points down, and so does the direction of a body that lies on the ground.
+      const down = n.map((x) => x / (n[1] < 0 ? -length : length));
+      const depth = down.reduce((sum, x, k) => sum + x * (v.getFloat64(result + 0x20 + k * 8, true) - p[k]), 0);
+      if (depth > 0) return out;
+      // The first friction direction at +0x80 stays square to it; the engine brings it back to length 1.
+      const along = down.reduce((sum, x, k) => sum + x * f32(result + 0x80 + k * 4), 0);
+      down.forEach((x, k) => {
+        v.setFloat32(result + k * 4, x, true);
+        v.setFloat32(result + 0x80 + k * 4, f32(result + 0x80 + k * 4) - along * x, true);
+      });
       return out;
     });
     // The radio lines the original never sends, while the setting is on (host.radioLines()).

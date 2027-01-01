@@ -34,10 +34,13 @@ esac
 cd "$root"
 echo "== Building the website in dist/"
 npm run --silent build
-for file in index.html src/main.js src/style.css game/spel.wasm assets/game/rcs.img assets/menu/forms.json \
-    editions/de/assets.json editions/de/game/spel.wasm editions/de/assets/game/rcs.img.own; do
+for file in index.html src/main.js src/style.css assets/game/rcs.img assets/menu/forms.json \
+    editions/de/assets.json editions/de/assets/game/rcs.img.own; do
   [ -s "dist/$file" ] || { echo "Build incomplete: dist/$file is missing" >&2; exit 1; }
 done
+# The race program carries its build in its name: spel-<hash>.wasm.
+cd dist; program=(game/spel-*.wasm editions/de/game/spel-*.wasm); cd ..
+for file in "${program[@]}"; do [ -s "dist/$file" ] || { echo "Build incomplete: dist/$file is missing" >&2; exit 1; }; done
 du -sh dist | cut -f1 | sed 's/^/   size: /'
 
 echo "== Uploading to $host:$dest/${dry:+ (dry run)}"
@@ -46,7 +49,8 @@ else report=(--info=progress2,stats1); fi
 # Every build stamps dist/ with new file times, so compare contents instead, and leave the times of
 # files with the same bytes alone (no -t): Nginx makes ETag and Last-Modified from them, and a new
 # ETag on the same bytes turns a cached range read of an open tab into a download of the whole file.
-rsync -rlpz --checksum --no-owner --no-group --delete-delay --delay-updates --chmod=D755,F644 --mkpath "${report[@]}" dist/ "$host:$dest/"
+# The race programs of earlier builds stay (P): a tab left open fetches its own at its first race.
+rsync -rlpz --checksum --filter='P spel*.wasm' --filter='P spel*.meta.json' --no-owner --no-group --delete-delay --delay-updates --chmod=D755,F644 --mkpath "${report[@]}" dist/ "$host:$dest/"
 
 if [ -n "$dry" ] || [ -z "$url" ]; then exit 0; fi
 echo "== Checking $url"
@@ -55,7 +59,7 @@ failed=
 want=$(sha256sum < dist/index.html | cut -d' ' -f1)
 if [ "$(ssh "$host" "sha256sum < '$dest/index.html'" | cut -d' ' -f1)" = "$want" ]; then echo "   index.html: the file on the server matches"
 else echo "   Warning: index.html on the server differs from the upload" >&2; failed=1; fi
-for file in src/main.js game/spel.wasm editions/de/assets.json editions/de/game/spel.wasm; do
+for file in src/main.js editions/de/assets.json "${program[@]}"; do
   want=$(sha256sum < "dist/$file" | cut -d' ' -f1)
   live=$(curl -fsSL --max-time 120 -H 'Cache-Control: no-cache' "${url%/}/$file" | sha256sum | cut -d' ' -f1) || live=unreachable
   if [ "$live" = "$want" ]; then echo "   $file: live copy matches"

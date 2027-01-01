@@ -329,6 +329,9 @@ E0..E9 are `etappe0..9`. E9 came with the track update, and a row that lists eta
 | E4: 18 type 17 | `etappe4.pth` | yes (recompiled) | boot only: boot-all | 6 with lap field 2, 4 with lap field 1 |
 | E8: 6 type 17, 1 type 18 | `etappe8.pth` | yes (recompiled) | boot only: boot-all | |
 | Drive at full gas, stop as an obstacle at the last point | `0x4161d0`, `0x465d00` | yes (recompiled) | not verified | |
+| Ramp cars of etappe 8, paths 6 and 7 | `0x4161d0`, `0x415e40`; owner's `A2-Racer-4-Fixes` part 21, with the nose rule of 1.5.11 | fixed in the port | `tools/check-path-cars.mjs`, both editions | Original: they stop at the foot of the ramp or tip over beside it. Reported 2026-12-31. Status: fixed, unreleased |
+| Cars that tip over after a jump or past their last point: etappe 1 path 6; etappe 2 path 2 | The same fix | open | Sweep in `docs/validation.md`, Cars on a fixed path | More often than in the original since that fix: 8 of 20 against 0, and 4 of 10 against 0. Etappe 2 comes from the line push. Etappe 1 paths 0, 2 and 15 did so too with the rule of 1.5.10; the speed and gas limits solved that |
+| Ordinary traffic that trips over the seams of the road and falls over | `0x5055c0`, `0x505cc0`; owner's `A2-Racer-4-Fixes` 1.5.11 part 22 | fixed in the port | `tools/check-road-seams.mjs`, both editions | Original: a jolt on flat road with nothing near. Reported 2026-12-31. Status: fixed, unreleased. Left: real faults in a level, and a small part of the seams |
 | Type 18 becomes ordinary traffic | `0x421f50` | yes (recompiled) | not verified | |
 | Types 13, 15, 16, 19, 20, 21 | `0x4658e0`; no `.pth` uses them | n/a | not verified | |
 | FSM roadblock | `0x408520`, `0x40894a`, `0x40d640`, `0x409070` no reference | n/a | not verified | |

@@ -16,7 +16,8 @@
 //   --step tab     old build: player "Tab", a race on Amsterdam, back to the Dutch menu, then kept
 //                  open through the switch (--wait-file). Without a reload: the Tour's first etappe (unvisited) to
 //                  its results, from the old build's files only. Then closed and reopened: the new
-//                  build, the player kept, the Tour to the Garage
+//                  build, the player kept, the Tour to the Garage. With --unraced it has not raced
+//                  before the switch
 //   --step clean   a clean profile on the new build: Dutch and German Quick races on Amsterdam
 //   --step relaunch  --player NAME: the profile opens on the new build at the chooser, its player kept
 //   --step validators  a profile that raced on the new build, after the server gave rcs.img new
@@ -365,8 +366,11 @@ try {
     await page.goto(raceUrl);
     const start = await toMain('Tab');
     check('old build, fresh profile: a new player', build() === 'old' && start.asked === 'TfrmNewPlayer', { build: build(), start });
-    const before = await quickRace('amsterdam', 0);
-    check('old build: a race on Amsterdam, back to the Dutch menu', before.finished && (await form()) === 'TfrmMainScreen', before);
+    // --unraced: the tab fetches the race program only after the switch, and has to get the old one.
+    if (!process.argv.includes('--unraced')) {
+      const before = await quickRace('amsterdam', 0);
+      check('old build: a race on Amsterdam, back to the Dutch menu', before.finished && (await form()) === 'TfrmMainScreen', before);
+    }
     phase('before');
     await shot('waiting');
     // A mark on this document: still there after the switch means the tab was never reloaded.

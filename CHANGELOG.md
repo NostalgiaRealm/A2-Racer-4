@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.2 — 2027-01-01
+
+- **Fixed:** on the highway stage the two police cars that should jump off a ramp towards you often stopped at its foot or fell over beside it. They now stay on their path and get over the ramp. A fault of the original, in both editions. It applies to every car on a fixed path, on all stages; on stages 1 and 2 two such cars can now tip over where they did not before. Reported by GamerXYZ2 for the Windows patch ([issue 5](https://github.com/NostalgiaRealm/A2-Racer-4-Fixes/issues/5)). [Intentional differences](docs/intentional-differences.md#time).
+- **Fixed:** traffic fell over on a straight, empty road. A car that slid over the seam between two pieces of the road ran into an edge that is not there, lost speed and could tip over. That now happens less than half as often; cars still trip over real faults in a level. Also a fault of the original, in both editions, and part of the same report. [Intentional differences](docs/intentional-differences.md#time).
+- **Changed:** the website names the race program after its contents, `game/spel-<hash>.wasm`. A tab left open during an update could otherwise fetch the new program at its first race and stop with an error, because the new program needs the new code. Your own copy of the site: keep the old `spel*` files next to the new ones ([hosting](docs/hosting.md)).
+- The macOS packages are zips from now on, made and signed (ad hoc) on Linux: `npm run desktop:mac-on-linux`.
+- `tools/check-path-cars.mjs` and `tools/check-road-seams.mjs` are new, for both editions. `tools/check-upgrade.mjs --unraced` covers the open tab that has not raced yet.
+
+[Release notes](docs/releases/1.4.2.md).
+
 ## 1.4.1 — 2026-12-27
 
 - **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.

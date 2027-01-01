@@ -1,6 +1,6 @@
 {
   "name": "a2racer4-port",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "type": "module",
   "description": "Browser port of A2 Racer 4 - De politie slaat terug!, recompiled from the original race executable",
@@ -29,6 +29,7 @@
     "desktop:linux": "npm run desktop:prepare && electron-builder --linux --x64 --publish never",
     "desktop:win": "npm run desktop:prepare && electron-builder --win --x64 --publish never",
     "desktop:mac": "npm run desktop:prepare && electron-builder --mac --publish never",
+    "desktop:mac-on-linux": "npm run desktop:prepare && node tools/kit/dist-mac.mjs --name A2-Racer-4-$npm_package_version",
     "check:desktop": "node tools/check-desktop.mjs",
     "release:archives": "node tools/package-release.mjs",
     "share": "node tools/share-editions.mjs",

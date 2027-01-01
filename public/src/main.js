@@ -117,6 +117,11 @@ var init_edition = __esm({
       4490144: 4491168,
       4383904: 4384176,
       4876352: 4891152,
+      4283968: 4284176,
+      4888624: 4905168,
+      7380752: 7752896,
+      5264832: 5506816,
+      5284112: 5529328,
       // hooks.js: the two setjmp guards (function, jmp_buf, resume) and the char * type descriptor
       5367712: 5657440,
       7652628: 8024772,
@@ -2743,7 +2748,7 @@ var init_arrests = __esm({
 });
 
 // source/host/race.js
-var BootDone, FN, DATA, PASSING_LISTS, VOICE_LISTS, INIT_TO_FIRST_TICK, PAUSED_CLOCKS, VK, Race;
+var BootDone, FN, DATA, PASSING_LISTS, VOICE_LISTS, CLIMB, CLIMB_NOSE, CLIMB_PUSH, CLIMB_ARM, CLIMB_SPEED, CLIMB_GAS, UPRIGHT, SEAM_FLOOR, INIT_TO_FIRST_TICK, PAUSED_CLOCKS, VK, Race;
 var init_race = __esm({
   "source/host/race.js"() {
     init_machine();
@@ -2769,6 +2774,14 @@ var init_race = __esm({
     DATA = { RUNNING: at(7321756), COP_RADIO_OBJ: at(6107416), SETTINGS_OBJ: at(7316824), PAUSE_KIND: at(7321816), OVERLAY_STATE: at(7415676), CLOCK: at(7415984), CLOCK_RING: at(7415912), CLOCK_INDEX: at(7416e3), TRAFFIC_SHARE: 4132864, PLAYER_CAR: at(7322204), NR_OPPONENTS: at(6105776) };
     PASSING_LISTS = 236;
     VOICE_LISTS = 7;
+    CLIMB = 20;
+    CLIMB_NOSE = 0.2;
+    CLIMB_PUSH = 40;
+    CLIMB_ARM = 15;
+    CLIMB_SPEED = 10;
+    CLIMB_GAS = 50;
+    UPRIGHT = Math.fround(0.9);
+    SEAM_FLOOR = Math.fround(0.7);
     INIT_TO_FIRST_TICK = 84e-4;
     PAUSED_CLOCKS = [0, 3, 11];
     VK = { P: 80, ESC: 27, J: 74, Y: 89, N: 78 };
@@ -2853,6 +2866,61 @@ var init_race = __esm({
             m.call(at(4310624), [16], ecx + PASSING_LISTS + car * 16);
             for (let number = 0; number < 16; number++) m.call(at(4307408), [car, number, 1], ecx);
           }
+          return out;
+        });
+        const bits = new DataView(new ArrayBuffer(4));
+        const push = (car, force, ahead) => m.call(at(4888624), [...force, 0, 0, ahead].map((x) => {
+          bits.setFloat32(0, x);
+          return bits.getUint32(0);
+        }), car);
+        m.bindRaw("hook!pathGuide", 0, (esp, ecx, edx, eax) => {
+          const v = m.view, f32 = (a) => v.getFloat32(a, true), i32 = (a) => v.getInt32(a, true);
+          const car = i32(at(7429712)) + i32(esp + 4) * 240, controls = i32(esp + 8);
+          const obj = i32(at(7581904)) + i32(car + 36) * 169;
+          const path = at(7380752) + i32(controls - 16) * 832, next = i32(controls - 20);
+          if (next < i32(path + 12) && f32(obj + 36) >= UPRIGHT) {
+            const point = path + 20 + next * 16;
+            const dx = f32(point) - f32(obj + 80), dz = f32(point + 8) - f32(obj + 88), length2 = dx * dx + dz * dz;
+            if (length2 >= 1) {
+              const speed = (axis) => [0, 1, 2].reduce((sum, k) => sum + f32(car + 188 + k * 4) * f32(obj + 16 + k * 16 + axis * 4), 0);
+              const share = m.f32[DATA.TRAFFIC_SHARE >> 2] / f32(car + 176);
+              const across = -10 * share * (speed(2) * dx - speed(0) * dz) / length2;
+              const low = CLIMB_NOSE - f32(obj + 52);
+              const holds = f32(car + 196) >= CLIMB_SPEED && f32(controls + 4) < CLIMB_GAS;
+              const lift = holds && low > 0 && f32(point + 4) - f32(obj + 84) >= CLIMB ? low * CLIMB_PUSH * share : 0;
+              push(car, [-dz * across, 0, dx * across], 0);
+              if (lift) {
+                push(car, [0, -lift, 0], -CLIMB_ARM);
+                push(car, [0, lift, 0], CLIMB_ARM);
+              }
+            }
+          }
+          return m.__call(at(4283968), esp, eax, ecx, edx);
+        });
+        m.bindRaw("hook!cornerOnEdge", 20, (esp, ecx, edx, eax) => {
+          const v = m.view, f32 = (a2) => v.getFloat32(a2, true), u32 = (a2) => v.getUint32(a2, true);
+          const edge2 = u32(esp + 8), frame = u32(esp + 12), result = u32(esp + 16);
+          const out = m.__call(at(5264832), esp, eax, ecx, edx);
+          if (m.u8[ecx + 22] !== 0 || m.u8[ecx + 42] !== 1 || !(m.u8[u32(u32(ecx + 36) + 164)] & 12)) return out;
+          const saved = m.esp, corner = saved - 96 & ~7;
+          m.esp = corner;
+          const [p, q, r] = [4, 8, 12].map((k) => {
+            m.call(at(5284112), [(edge2 & ~15) + k, frame, corner]);
+            return [0, 8, 16].map((o) => v.getFloat64(corner + o, true));
+          });
+          m.esp = saved;
+          const a = q.map((x, k) => x - p[k]), b = r.map((x, k) => x - p[k]);
+          const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+          const length = Math.hypot(...n);
+          if (!(Math.abs(n[1]) >= SEAM_FLOOR * length) || length === 0) return out;
+          const down = n.map((x) => x / (n[1] < 0 ? -length : length));
+          const depth = down.reduce((sum, x, k) => sum + x * (v.getFloat64(result + 32 + k * 8, true) - p[k]), 0);
+          if (depth > 0) return out;
+          const along = down.reduce((sum, x, k) => sum + x * f32(result + 128 + k * 4), 0);
+          down.forEach((x, k) => {
+            v.setFloat32(result + k * 4, x, true);
+            v.setFloat32(result + 128 + k * 4, f32(result + 128 + k * 4) - along * x, true);
+          });
           return out;
         });
         if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);
@@ -33587,9 +33655,11 @@ var init_race_runner = __esm({
         this.pauseKind = 0;
         this.resultScreen = false;
       }
+      // RACE_BUILD, set by tools/bundle.mjs: a site build names the race program by its contents, since a tab
+      // left open fetches it at its first race and its code only fits the program it was built with.
       async loadCode() {
-        if (!this.meta) this.meta = await fetchJson(edition.game + "spel.meta.json");
-        if (!this.wasmModule) this.wasmModule = await fetchWasm(edition.game + "spel.wasm");
+        if (!this.meta) this.meta = await fetchJson(`${edition.game}spel${""}.meta.json`);
+        if (!this.wasmModule) this.wasmModule = await fetchWasm(`${edition.game}spel${""}.wasm`);
       }
       layout() {
         if (!this.renderer) return;

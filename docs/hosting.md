@@ -15,7 +15,7 @@ The game asks only for files relative to its page, so the address must end in `/
 What the game needs from the server:
 
 - Byte ranges on `assets/game/rcs.img` and `rc.img`. The race reads pieces of them.
-- `application/wasm` for `game/spel.wasm`. Debian's `mime.types` has it. With another type the game falls back to a slower compile.
+- `application/wasm` for `game/spel-<hash>.wasm`. Debian's `mime.types` has it. With another type the game falls back to a slower compile.
 - `.wav` as `audio/wav`, from the site's own `types` block.
 - Keep gzip off `application/octet-stream` in this location: `rcs.img` and `rc.img` have that type.
 - HTTPS. Browsers allow the gamepad API only on a secure page.
@@ -30,7 +30,7 @@ tools/deploy-website.sh --dry-run
 tools/deploy-website.sh
 ```
 
-It builds `dist/`, sends what changed with rsync and compares the live `index.html`, `src/main.js` and `game/spel.wasm` with the build. A browser keeps a player's saves per host name, in the origin `games.nostalgiarealm.com`, so moving the game to another name would leave them behind. Moving to another folder on this host would not.
+It builds `dist/`, sends what changed with rsync and compares the live `index.html`, `src/main.js` and the race programs with the build. The race program is named by its contents, `game/spel-<hash>.wasm` with its `.meta.json`, since 1.4.2. The ones of earlier builds stay on the server: a tab left open fetches its own at its first race, and another build's crashes it. A browser keeps a player's saves per host name, in the origin `games.nostalgiarealm.com`, so moving the game to another name would leave them behind. Moving to another folder on this host would not.
 
 ## First setup
 
@@ -87,7 +87,7 @@ npm run build
 | Path in `dist/` | What |
 |---|---|
 | `index.html`, `favicon.ico`, `src/` | The page, the bundled code and styles |
-| `game/spel.wasm`, `game/spel.meta.json` | The Dutch race program, recompiled |
+| `game/spel-<hash>.wasm`, `game/spel-<hash>.meta.json` | The Dutch race program, recompiled |
 | `assets/` | The Dutch game files, menus, media and the race archives `assets/game/rcs.img` and `rc.img` |
 | `editions/de/` | Autobahn Raser III: its race program, `assets.json` and its own files. It reads every file it shares with the Dutch edition from `assets/`, the race archive member by member |
 
@@ -104,7 +104,7 @@ The server must:
 
 No cross-origin isolation headers are needed: the game uses no `SharedArrayBuffer` and no workers.
 
-Caching: `index.html` and `src/` should be revalidated on each visit (`Cache-Control: no-cache`, with `ETag` or `Last-Modified`). Other files may be cached by validators too. Upload a release as a whole, so a visitor never gets the code of one release with the files of another: copy `dist/` to a new folder and switch the site's folder or symlink to it in one step, or let rsync put the files in place at the end (`--delay-updates`). Keep a validator only while the bytes stay the same; a server that derives `ETag` from size and time, as Nginx and Apache do, does that by itself.
+Caching: `index.html` and `src/` should be revalidated on each visit (`Cache-Control: no-cache`, with `ETag` or `Last-Modified`). Other files may be cached by validators too. Upload a release as a whole, so a visitor never gets the code of one release with the files of another: copy `dist/` to a new folder and switch the site's folder or symlink to it in one step, or let rsync put the files in place at the end (`--delay-updates`). Keep the old `game/spel*` and `editions/de/game/spel*` files in place for tabs that are still open. Keep a validator only while the bytes stay the same; a server that derives `ETag` from size and time, as Nginx and Apache do, does that by itself.
 
 A minimal Nginx location, as on the live site:
 
