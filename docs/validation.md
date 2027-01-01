@@ -654,6 +654,12 @@ The owner measured 7.5 and 2.7 on Bodensee under Wine at 240 FPS. Per stage the 
 
 Also run with both hooks: `npm run test:headless`, `check-truck-log`, `check-arrests` and `check-radio-lines` in both editions, `check-voices`, `check-owner-fixes`, `check-driving` and `check-traffic` for the Dutch one, and the autopilot for up to 240 s on all ten etappes in both editions: pass. `check-race-ui` in both editions, every section but `failure`: 77 of 77. `failure` times out, on the build before these hooks as well. Not run: other browsers, Android, the desktop packages, a race driven by hand.
 
+### The communicator's photo and late messages
+
+Hooks `communicatorPhoto` and `communicatorNext`, 2027-01-01, released in 1.4.3. `tools/check-communicator.mjs` writes a message into the game's queue on Amsterdam, presses 5 twice while it shows, and sends a second one a second after the panel starts to leave. Without the hooks (`--original`) the photo stays away and the second message never comes on screen with its photo; with them all 8 steps pass. The same in both editions.
+
+In Chromium, both editions: the photo is there, gone with the dashboard, and back (`evidence/communicator/dashboard-key.png`, Dutch above, German below). Also run in both editions: `run-headless`, `check-radio-lines`, `check-arrests`, `check-truck-log`, and `check-race-ui` sections touch, keyboard, results, gameover and gamepad, 73 of 73; `check-voices` for the Dutch one. Not run: other browsers, Android, the desktop packages, listening to the speech, a race driven by hand. Whether the first fault is the one in the report's screenshot is not known: the reporter said no key was pressed.
+
 ### Website update 1.4.1 → 1.4.2 (staging), 2027-01-01
 
 The live 1.4.1 folder, copied with its file times, served by the stand-in for the live Nginx at the real address through a browser-only host mapping (`evidence/upgrade/staging-1.4.2/`), Chromium. The switch with the deploy's rsync options changed `src/main.js` and added the four `spel-2c968d159d.*` files; the old `spel.wasm` and `spel.meta.json` stayed. Returning player 4 of 4 before and 9 of 9 after; open tab 7 of 7 without a reload; open tab that had not raced yet (`--unraced`) 6 of 6, on the old race program; clean profile 5 of 5. Server log: 2,651 requests, 316 exact `206`, no `If-Range`, no `404`.

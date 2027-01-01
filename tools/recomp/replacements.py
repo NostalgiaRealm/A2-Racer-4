@@ -204,6 +204,10 @@ REPLACEMENTS = {
     # A body's corner against an edge (FUN_005055c0): the host turns the contact upright on flat road,
     # owner's A2-Racer-4-Fixes 1.5.11, part 22. See source/host/race.js.
     0x005055C0: {'hook': 'cornerOnEdge', 'pop': 20, 'keep_body': True},
+    # The communicator's messages (FUN_0048a010, FUN_0048a230): the host lets a message wait while the panel
+    # leaves, and brings the photo back after the dashboard key, owner's A2-Racer-4-Fixes 1.6.1, part 24.
+    0x0048A010: {'hook': 'communicatorNext', 'pop': 0, 'keep_body': True},
+    0x0048A230: {'hook': 'communicatorPhoto', 'pop': 0, 'keep_body': True},
     0x0051E7A0: {'hook': 'setjmpGuardA', 'pop': 0, 'keep_body': True},
     0x005251C0: {'hook': 'setjmpGuardB', 'pop': 0, 'keep_body': True},
     # WinMain: its loop must not block the browser. race.js runs the same steps per tick.

@@ -44,6 +44,8 @@ FUNCS_A2 = {
     'playerShadow': (0x00443770, 'hook: player shadow'), 'voiceLists': (0x0041BDE0, "hook: the radio's voice lists"),
     'pathGuide': (0x00415E40, 'hook: vehicles on a fixed path'),
     'cornerOnEdge': (0x005055C0, "hook: a body's corner against an edge"),
+    'communicatorNext': (0x0048A010, "hook: the communicator's next message"),
+    'communicatorPhoto': (0x0048A230, "hook: the communicator's messages and photo"),
     'setjmpGuardA': (0x0051E7A0, 'hook: qhull setjmp caller'),
     'setjmpGuardB': (0x005251C0, 'hook: qhull setjmp caller'), 'WinMain': (0x00458270, 'hook: WinMain'),
     '_CIacos': (0x00558550, 'inline'), '_CIasin': (0x00559E50, 'inline'), '_CIpow': (0x00559960, 'inline'),

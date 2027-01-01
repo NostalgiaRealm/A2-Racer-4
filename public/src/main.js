@@ -122,6 +122,8 @@ var init_edition = __esm({
       7380752: 7752896,
       5264832: 5506816,
       5284112: 5529328,
+      4759568: 4765968,
+      4760112: 4766512,
       // hooks.js: the two setjmp guards (function, jmp_buf, resume) and the char * type descriptor
       5367712: 5657440,
       7652628: 8024772,
@@ -2921,6 +2923,13 @@ var init_race = __esm({
             v.setFloat32(result + k * 4, x, true);
             v.setFloat32(result + 128 + k * 4, f32(result + 128 + k * 4) - along * x, true);
           });
+          return out;
+        });
+        m.bindRaw("hook!communicatorNext", 0, (esp, ecx, edx, eax) => m.i32[ecx + 864 >> 2] !== 0 && m.i32[ecx + 52 >> 2] === 16777218 ? 0 : m.__call(at(4759568), esp, eax, ecx, edx));
+        m.bindRaw("hook!communicatorPhoto", 0, (esp, ecx, edx, eax) => {
+          const out = m.__call(at(4760112), esp, eax, ecx, edx);
+          const photo = m.u32[ecx + 592 >> 2];
+          if (photo && !m.u8[ecx + 536] && m.i32[ecx + 52 >> 2] === 2) m.call(m.u32[m.u32[photo >> 2] + 32 >> 2], [1], photo);
           return out;
         });
         if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);

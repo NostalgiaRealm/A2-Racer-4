@@ -78,6 +78,18 @@
    "match": "function start, exact",
    "note": "hook: a body's corner against an edge"
   },
+  "communicatorNext": {
+   "addr": "0x0048B910",
+   "a2": "0x0048A010",
+   "match": "function start, exact",
+   "note": "hook: the communicator's next message"
+  },
+  "communicatorPhoto": {
+   "addr": "0x0048BB30",
+   "a2": "0x0048A230",
+   "match": "function start, exact",
+   "note": "hook: the communicator's messages and photo"
+  },
   "setjmpGuardA": {
    "addr": "0x00565360",
    "a2": "0x0051E7A0",

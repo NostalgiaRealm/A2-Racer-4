@@ -110,6 +110,8 @@ What the verification words mean here. A check covers only what it says.
 | `STRING_3_COMMUNICATOR` | `overlay0.ini` | yes (recompiled) | not verified | |
 | Message wrap, `chars_per_line=20`, `@` comma, `#` new line | `communi.ini`, `0x0048ae80` | yes (recompiled) | not verified | |
 | Queue of 10, priority insert | `0x0048a910`, `0x00489ec0` | yes (recompiled) | not verified | |
+| Photo after the dashboard key, 5, pressed twice during a message | `0x0048a230`, `0x0048ad2a`; owner's `A2-Racer-4-Fixes` 1.6.1 part 24 | fixed in the port | `tools/check-communicator.mjs`, both editions; seen in Chromium | Original: the photo window stays empty until the next message. Status: fixed in 1.4.3 |
+| Message that arrives while the panel slides away | `0x0048a010`; the same part 24 | fixed in the port | `tools/check-communicator.mjs`, both editions | Original: never seen or spoken, and the queue waits 11 s behind it. Status: fixed in 1.4.3 |
 | Message speech samples, 151 entries in `[SAMPLES]` | `communi.ini`, `audio.md` 12 | yes (recompiled) | not verified | Sound checked by state only; `source/audio/game-audio.js` |
 | Photo `OVL_PORTRAITS_SHADOW`, 4 messages | `communi.ini [SHADOW]`, `ovl_fac8` | yes (recompiled) | not verified | |
 | Photo `OVL_PORTRAITS_HONNEY`, 14 messages | `communi.ini [HONNEY]`, `ovl_fac7` | yes (recompiled) | not verified | |

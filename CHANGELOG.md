@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.3 — 2027-01-01
+
+- **Fixed:** pressing 5 twice during a radio message, dashboard off and on again, brought the message back without the sender's photo. The photo now comes back too.
+- **Fixed:** a radio message that arrived while the communicator was sliding away was never shown or spoken, and held up the next ones for 11 seconds. It now waits until the panel is away and then comes in as usual.
+- Both are faults of the original, in both editions, found for the Windows patch ([issue 3](https://github.com/NostalgiaRealm/A2-Racer-4-Fixes/issues/3)). [Intentional differences](docs/intentional-differences.md#picture). `tools/check-communicator.mjs` is new.
+
+[Release notes](docs/releases/1.4.3.md).
+
 ## 1.4.2 — 2027-01-01
 
 - **Fixed:** on the highway stage the two police cars that should jump off a ramp towards you often stopped at its foot or fell over beside it. They now stay on their path and get over the ramp. A fault of the original, in both editions. It applies to every car on a fixed path, on all stages; on stages 1 and 2 two such cars can now tip over where they did not before. Reported by GamerXYZ2 for the Windows patch ([issue 5](https://github.com/NostalgiaRealm/A2-Racer-4-Fixes/issues/5)). [Intentional differences](docs/intentional-differences.md#time).

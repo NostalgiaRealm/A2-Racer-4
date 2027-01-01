@@ -203,6 +203,20 @@ export class Race {
       });
       return out;
     });
+    // FUN_0048a010 takes the communicator's next message, also while the panel slides away (state 0x1000002).
+    // It only slides back in from "away", so that message stayed out of sight for its whole time and held up
+    // the rest. As msg_wait does in the owner's patch 1.6.1, part 24: leave it in the queue until then.
+    m.bindRaw('hook!communicatorNext', 0, (esp, ecx, edx, eax) =>
+      m.i32[(ecx + 0x360) >> 2] !== 0 && m.i32[(ecx + 0x34) >> 2] === 0x1000002 ? 0 : m.__call(at(0x0048a010), esp, eax, ecx, edx));
+    // FUN_0048a230 shows the sender's photo once per message; the dashboard key, 5, hides it and brings back
+    // only the panel. As photo_back does there: show it while its message is up. With the dashboard off the
+    // caller, FUN_0048abe0, hides it again right after this.
+    m.bindRaw('hook!communicatorPhoto', 0, (esp, ecx, edx, eax) => {
+      const out = m.__call(at(0x0048a230), esp, eax, ecx, edx);
+      const photo = m.u32[(ecx + 0x250) >> 2];
+      if (photo && !m.u8[ecx + 0x218] && m.i32[(ecx + 0x34) >> 2] === 2) m.call(m.u32[(m.u32[photo >> 2] + 0x20) >> 2], [1], photo);
+      return out;
+    });
     // The radio lines the original never sends, while the setting is on (host.radioLines()).
     if (host.radioLines) this.radioLines = new RadioLines(m, host, host.radioLines, host.onRadioLine);
     // The police arresting a player who stops, while the setting is on (host.arrests()).
