@@ -668,6 +668,10 @@ Why the name changed: 1.4.1's code with the new `spel.wasm` stops with an error 
 
 Live switch, 2027-01-01, `tools/deploy-website.sh`, same five files (`evidence/upgrade/live-1.4.2/`), Chromium: a tab opened on 1.4.1 that had not raced stayed open through the switch, then raced an unvisited etappe to its results on the old program and kept its player after relaunch on 1.4.2, 6 of 6. Clean profile, both editions: 5 of 5. The returning player was not repeated live.
 
+### Website update 1.4.2 → 1.4.3 (live), 2027-01-01
+
+Live switch with `tools/deploy-website.sh`, Chromium (`evidence/upgrade/live-1.4.3/`): `src/main.js` changed and four `spel-7fe0a1b66d.*` files were added; the files of 1.4.2 and 1.4.1 stayed. A tab opened on 1.4.2 that had not raced stayed open through the switch, raced an unvisited etappe to its results on the old program and kept its player after relaunch on 1.4.3, 6 of 6. Clean profile, both editions: 5 of 5. Not run: a rehearsal on a local copy, a returning player with a partly filled cache, new validators on the same bytes. No media file changed.
+
 ## Known discrepancies
 
 | Item | Against | Size | Status |

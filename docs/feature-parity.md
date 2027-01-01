@@ -369,3 +369,9 @@ Plainly: these have had no check. Implemented does not mean they work.
 - Changes: ramp cars and traffic on road seams ([race rules](parity/race-rules.md)); the site names the race program by its contents.
 - Desktop packages: the Linux app and the Windows app (Wine 11.23, fresh prefix) opened the chooser and both editions' menus and drove on Amsterdam under the bot with sound, without errors: Linux in both editions, Windows in the German one (`evidence/release-1.4.2/`). The Windows check used the unpacked app, not the installer. All four packages hold the same 1,213 game files. The macOS zips were built on Linux, signatures and sealed files read back, not started on a Mac.
 - Website update: on a local copy and across the live switch in Chromium ([validation](validation.md)). All checks passed.
+
+## Release 1.4.3 (1 January 2027)
+
+- Changes: the communicator's photo after the dashboard key, and messages that arrive while it slides away ([HUD](parity/hud.md#communicator)).
+- Desktop packages: the Linux app and the Windows app (Wine 11.23, fresh prefix) opened the chooser and menus and drove on Amsterdam under the bot with sound, without errors: Linux in both editions, Windows in the German one, with both menus (`evidence/release-1.4.3/`). The Windows check used the unpacked app, not the installer. All four packages hold the same game files. The macOS zips were built on Linux, signatures and sealed files read back, not started on a Mac.
+- Website update: across the live switch in Chromium ([validation](validation.md)). All checks passed. Not rehearsed on a local copy this time.
