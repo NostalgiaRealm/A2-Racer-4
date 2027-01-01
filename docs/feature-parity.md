@@ -363,3 +363,9 @@ Plainly: these have had no check. Implemented does not mean they work.
 - Released in 1.4.1 on 27 December 2026.
 - Desktop packages of 1.4.1: The Linux app started and played under Xvfb. The Windows installer showed the language chooser in two starts (Wine 11.23, fresh prefixes, first screen photographed without input). No race was driven in it. Native Windows and the macOS packages were not started by hand.
 - Website update to 1.4.1, on a local copy of the live site in Chromium: All checks passed: open tab, returning player and new player.
+
+## Release 1.4.2 (1 January 2027)
+
+- Changes: ramp cars and traffic on road seams ([race rules](parity/race-rules.md)); the site names the race program by its contents.
+- Desktop packages: the Linux app and the Windows app (Wine 11.23, fresh prefix) opened the chooser and both editions' menus and drove on Amsterdam under the bot with sound, without errors: Linux in both editions, Windows in the German one (`evidence/release-1.4.2/`). The Windows check used the unpacked app, not the installer. All four packages hold the same 1,213 game files. The macOS zips were built on Linux, signatures and sealed files read back, not started on a Mac.
+- Website update: on a local copy and across the live switch in Chromium ([validation](validation.md)). All checks passed.

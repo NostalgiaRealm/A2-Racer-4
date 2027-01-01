@@ -23,7 +23,7 @@ No `.zip` copies of a file that is already there. The two macOS packages are the
 
 | Asset | Made by |
 |---|---|
-| AppImage, Linux `.tar.gz`, Windows installer, `integrity-*.json` | `npm run desktop:linux`, `npm run desktop:win` on Linux. Wine is on the path for the Windows resource step. Each package holds both editions; the chooser decides at the first start |
+| AppImage, Linux `.tar.gz`, Windows installer, `integrity-*.json` | `npm run desktop:linux`, `npm run desktop:win` on Linux. Wine is on the path for the Windows resource step. If that step hangs (`wine process failed`, exit code null), give Wine a fresh `WINEPREFIX` and a private Xvfb as `DISPLAY`: with the desktop's display it hung on 2027-01-01. Each package holds both editions; the chooser decides at the first start |
 | macOS `-mac-arm64.zip`, `-mac-x64.zip`, `integrity-darwin-*.json` | `npm run desktop:mac-on-linux`, into `release/mac/`: the port kit's `tools/kit/dist-mac.mjs` builds, signs ad hoc and reads the signatures back (Rick, 2026-12-29: no waiting for GitHub's Macs). `.github/workflows/macos-release.yml` still makes `.dmg` files if they are ever needed |
 | `-source.tar.gz`, `CHANGELOG-*.md`, `BUILD-INFO-*.json` | `npm run release:archives` |
 | `-original-game-decompiled.tar.gz` with `.manifest.json` and `.sha256` | `npm run release:archives -- --decompile`, only in a release where `original-game-decompiled/` changed. Other releases link to the last release that has it: 1.1.1 |

@@ -660,6 +660,8 @@ The live 1.4.1 folder, copied with its file times, served by the stand-in for th
 
 Why the name changed: 1.4.1's code with the new `spel.wasm` stops with an error at the first race (Node), because the new program calls two hooks the old code does not have. A tab reads the program at its first race, so one opened before the update would have hit it. New validators on the same bytes were not tried again.
 
+Live switch, 2027-01-01, `tools/deploy-website.sh`, same five files (`evidence/upgrade/live-1.4.2/`), Chromium: a tab opened on 1.4.1 that had not raced stayed open through the switch, then raced an unvisited etappe to its results on the old program and kept its player after relaunch on 1.4.2, 6 of 6. Clean profile, both editions: 5 of 5. The returning player was not repeated live.
+
 ## Known discrepancies
 
 | Item | Against | Size | Status |
